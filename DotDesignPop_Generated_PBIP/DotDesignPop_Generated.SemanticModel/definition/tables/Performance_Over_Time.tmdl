@@ -1,0 +1,12 @@
+table 'Performance_Over_Time'
+  lineageTag: b51d9c0a-99e0-40df-9946-0a44a99cb28e
+
+  partition 'Performance_Over_Time' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Performance_Over_Time_Sheet = Source{[Item="Performance_Over_Time",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Performance_Over_Time_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

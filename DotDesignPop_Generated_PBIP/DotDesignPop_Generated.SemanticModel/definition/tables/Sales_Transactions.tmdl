@@ -1,0 +1,12 @@
+table 'Sales_Transactions'
+  lineageTag: 3f2c97c3-b1f8-4695-b926-514d4cd0259c
+
+  partition 'Sales_Transactions' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Sales_Transactions_Sheet = Source{[Item="Sales_Transactions",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Sales_Transactions_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

@@ -1,0 +1,36 @@
+table 'Performance_Over_Time'
+  lineageTag: 1cf35357-10f0-4326-b4cd-e9399ebca0bb
+
+  column 'Performance_ID'
+    dataType: int64
+    lineageTag: 9a67e6e9-6ac8-4058-89d8-6df9f7fa7f86
+    summarizeBy: none
+    sourceColumn: Performance_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: f0fca8a5-3037-4ea5-b251-077a72308fef
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Revenue'
+    dataType: double
+    lineageTag: 2ed46bb1-e66e-4b08-b9f1-07bfd9f809a5
+    summarizeBy: none
+    sourceColumn: Revenue
+
+  column 'Units_Sold'
+    dataType: int64
+    lineageTag: ee85ad15-a20a-4807-b413-99e4510d9ae4
+    summarizeBy: none
+    sourceColumn: Units_Sold
+
+  partition 'Performance_Over_Time' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Performance_Over_Time_Sheet = Source{[Item="Performance_Over_Time",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Performance_Over_Time_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

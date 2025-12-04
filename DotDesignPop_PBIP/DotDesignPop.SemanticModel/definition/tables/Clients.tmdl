@@ -1,0 +1,69 @@
+table Clients
+	lineageTag: d4e5f6a7-4444-4444-4444-444444444444
+
+	column Client_ID
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-444444444445
+		summarizeBy: none
+		sourceColumn: Client_ID
+
+	column Client_Name
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-444444444446
+		summarizeBy: none
+		sourceColumn: Client_Name
+
+	column Client_Type
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-444444444447
+		summarizeBy: none
+		sourceColumn: Client_Type
+
+	column Location_ID
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-444444444448
+		summarizeBy: none
+		sourceColumn: Location_ID
+
+	column Account_Manager
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-444444444449
+		summarizeBy: none
+		sourceColumn: Account_Manager
+
+	column Credit_Limit
+		dataType: int64
+		formatString: \$#,##0
+		lineageTag: d4e5f6a7-4444-4444-4444-44444444444a
+		summarizeBy: sum
+		sourceColumn: Credit_Limit
+
+	column Payment_Terms_Days
+		dataType: int64
+		formatString: 0
+		lineageTag: d4e5f6a7-4444-4444-4444-44444444444b
+		summarizeBy: sum
+		sourceColumn: Payment_Terms_Days
+
+	column Customer_Since
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d4e5f6a7-4444-4444-4444-44444444444c
+		summarizeBy: none
+		sourceColumn: Customer_Since
+
+	column VIP_Status
+		dataType: string
+		lineageTag: d4e5f6a7-4444-4444-4444-44444444444d
+		summarizeBy: none
+		sourceColumn: VIP_Status
+
+	partition Clients = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Clients_Sheet = Source{[Item="Clients",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Clients_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

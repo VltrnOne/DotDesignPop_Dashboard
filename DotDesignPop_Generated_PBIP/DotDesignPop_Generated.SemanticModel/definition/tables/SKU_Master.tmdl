@@ -1,0 +1,12 @@
+table 'SKU_Master'
+  lineageTag: a88fa13b-f0b2-45ad-ad4c-b6cdc4917306
+
+  partition 'SKU_Master' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        SKU_Master_Sheet = Source{[Item="SKU_Master",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(SKU_Master_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

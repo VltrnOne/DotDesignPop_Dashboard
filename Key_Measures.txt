@@ -1,0 +1,51 @@
+COPY EACH MEASURE ONE AT A TIME INTO POWER BI
+==============================================
+In Power BI: Select Measures table > Home > New Measure > Paste > Enter
+
+---
+
+Total Revenue = SUM('Performance_Over_Time'[Revenue])
+
+---
+
+Total Net Price = SUM('Sales_Transactions'[Net_Price])
+
+---
+
+Total Shipping Cost = SUM('Shipments'[Shipping_Cost])
+
+---
+
+Total Job Value = SUM('Jobs'[Job_Value])
+
+---
+
+Total Service Cost = SUM('Service_Records'[Total_Cost])
+
+---
+
+Customer Satisfaction = AVERAGE('Service_Records'[Customer_Satisfaction])
+
+---
+
+Total Clients = COUNTROWS('Clients')
+
+---
+
+Total Shipments = COUNTROWS('Shipments')
+
+---
+
+Avg Delivery Rating = AVERAGE('Shipments'[Delivery_Rating])
+
+---
+
+Service Completion Rate = AVERAGE('Performance_Over_Time'[Service_Completion_Rate])
+
+---
+
+Total Target Revenue = SUM('Budget_Targets'[Target_Revenue])
+
+---
+
+Profit Margin % = AVERAGE('Sales_Transactions'[Profit_Margin_Percent])

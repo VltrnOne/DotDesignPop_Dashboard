@@ -1,0 +1,48 @@
+table 'Inventory'
+  lineageTag: 94e35c8c-245b-4405-ae5c-b31ce71f4b9a
+
+  column 'Inventory_ID'
+    dataType: int64
+    lineageTag: 90a09063-1dfe-40bd-ac57-1c60881ae16a
+    summarizeBy: none
+    sourceColumn: Inventory_ID
+
+  column 'SKU_ID'
+    dataType: int64
+    lineageTag: f4ac8d4c-5d25-4120-bcce-fcea54ba19d5
+    summarizeBy: none
+    sourceColumn: SKU_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: bc31089d-6223-4b99-9c02-6ce13c137b1e
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Warehouse_Location'
+    dataType: string
+    lineageTag: fb7eb44f-38bc-4511-91e0-d91f47b16dfc
+    summarizeBy: none
+    sourceColumn: Warehouse_Location
+
+  column 'Stock_Level'
+    dataType: int64
+    lineageTag: 110422ba-a454-4cac-80f4-a0bbcff7c1d4
+    summarizeBy: none
+    sourceColumn: Stock_Level
+
+  column 'Inventory_Value'
+    dataType: double
+    lineageTag: fe795149-ad34-4987-8452-6fcc967624c7
+    summarizeBy: none
+    sourceColumn: Inventory_Value
+
+  partition 'Inventory' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Inventory_Sheet = Source{[Item="Inventory",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Inventory_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

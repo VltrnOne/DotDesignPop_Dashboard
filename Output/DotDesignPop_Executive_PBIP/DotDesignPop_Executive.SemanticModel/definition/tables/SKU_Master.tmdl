@@ -1,0 +1,42 @@
+table 'SKU_Master'
+  lineageTag: f8f7f90d-bad3-4ec6-b07c-ba07c0f73a44
+
+  column 'SKU_ID'
+    dataType: int64
+    lineageTag: 0214ebbb-3364-4cf7-bfa9-a709b3ebc15b
+    summarizeBy: none
+    sourceColumn: SKU_ID
+
+  column 'Product_Name'
+    dataType: string
+    lineageTag: 02de6bb1-d256-4fd0-8cd9-90b2b70d1bbb
+    summarizeBy: none
+    sourceColumn: Product_Name
+
+  column 'Category'
+    dataType: string
+    lineageTag: f2b48277-761a-475c-b429-9eef3fe69ced
+    summarizeBy: none
+    sourceColumn: Category
+
+  column 'Subcategory'
+    dataType: string
+    lineageTag: 6c0ee832-a643-4e6b-83cd-375031d9853c
+    summarizeBy: none
+    sourceColumn: Subcategory
+
+  column 'Unit_Price'
+    dataType: double
+    lineageTag: 7cf2ba0f-d557-405d-b73a-27ea146e7bc9
+    summarizeBy: none
+    sourceColumn: Unit_Price
+
+  partition 'SKU_Master' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        SKU_Master_Sheet = Source{[Item="SKU_Master",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(SKU_Master_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

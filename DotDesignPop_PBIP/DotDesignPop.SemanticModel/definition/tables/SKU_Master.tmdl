@@ -1,0 +1,64 @@
+table SKU_Master
+	lineageTag: c3d4e5f6-3333-3333-3333-333333333333
+
+	column SKU_Code
+		dataType: string
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333334
+		summarizeBy: none
+		sourceColumn: SKU_Code
+
+	column Product_Name
+		dataType: string
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333335
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+	column Category
+		dataType: string
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333336
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Product_Line
+		dataType: string
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333337
+		summarizeBy: none
+		sourceColumn: Product_Line
+
+	column Unit_Cost
+		dataType: int64
+		formatString: \$#,##0
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333338
+		summarizeBy: sum
+		sourceColumn: Unit_Cost
+
+	column Unit_Price
+		dataType: int64
+		formatString: \$#,##0
+		lineageTag: c3d4e5f6-3333-3333-3333-333333333339
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+	column Margin_Percent
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c3d4e5f6-3333-3333-3333-33333333333a
+		summarizeBy: average
+		sourceColumn: Margin_Percent
+
+	column Warranty_Period_Days
+		dataType: int64
+		formatString: 0
+		lineageTag: c3d4e5f6-3333-3333-3333-33333333333b
+		summarizeBy: sum
+		sourceColumn: Warranty_Period_Days
+
+	partition SKU_Master = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    SKU_Master_Sheet = Source{[Item="SKU_Master",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(SKU_Master_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

@@ -1,0 +1,5155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "DotDesignPop",
+      "reportVersionAtImport": "5.51",
+      "type": "SharedResources"
+    }
+  },
+  "datasetBinding": {
+    "byConnection": {
+      "connectionString": "Data Source=\"DotDesignPop_Executive.SemanticModel\";",
+      "pbiModelDatabaseName": "DotDesignPop_Executive"
+    }
+  },
+  "defaultDrillFilterOtherVisuals": true,
+  "pages": [
+    {
+      "name": "ExecutiveDashboard",
+      "displayName": "Executive Dashboard",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "b66bed7922d94c5cad1b82a674a22035",
+          "title": "Total Revenue",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 150,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Total Revenue'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1b4b9932fd424457becbcf596705f1e1",
+          "title": "Net Price",
+          "visualType": "card",
+          "position": {
+            "x": 320,
+            "y": 90,
+            "width": 150,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Net Price"
+                },
+                "Name": "Measures.Total Net Price"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Net Price"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Net Price'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "139948a362174e8e9bba71b0696d01f5",
+          "title": "Shipping Cost",
+          "visualType": "card",
+          "position": {
+            "x": 490,
+            "y": 90,
+            "width": 150,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipping Cost"
+                },
+                "Name": "Measures.Total Shipping Cost"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipping Cost"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Shipping Cost'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "a354f42e41d24133ace646da31110457",
+          "title": "Achievement",
+          "visualType": "card",
+          "position": {
+            "x": 660,
+            "y": 90,
+            "width": 150,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue Achievement %"
+                },
+                "Name": "Measures.Revenue Achievement %"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Revenue Achievement %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Achievement'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "f3e472df50914768b83ef555be7724a7",
+          "title": "Revenue Trend",
+          "visualType": "areaChart",
+          "position": {
+            "x": 830,
+            "y": 90,
+            "width": 400,
+            "height": 180,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "areaChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue Trend'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "68fbce62f8d341a2a123f909ec2ffed2",
+          "title": "Revenue by Region",
+          "visualType": "pivotTable",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 580,
+            "height": 260,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Geography",
+                "Entity": "Geography",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "Region"
+                },
+                "Name": "Geography.Region"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "Country"
+                },
+                "Name": "Geography.Country"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue Achievement %"
+                },
+                "Name": "Measures.Revenue Achievement %"
+              }
+            ],
+            "projections": {
+              "Rows": [
+                {
+                  "queryRef": "Geography.Region"
+                },
+                {
+                  "queryRef": "Geography.Country"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                },
+                {
+                  "queryRef": "Measures.Revenue Achievement %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "pivotTable",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue by Region'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2a3fc959ee00449ab052048c419c2a85",
+          "title": "By Category",
+          "visualType": "donutChart",
+          "position": {
+            "x": 750,
+            "y": 290,
+            "width": 230,
+            "height": 170,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "SKU_Master",
+                "Entity": "SKU_Master",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SKU_Master"
+                    }
+                  },
+                  "Property": "Category"
+                },
+                "Name": "SKU_Master.Category"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "SKU_Master.Category"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "donutChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Category'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "994220bc195e4a0583ca713601afc23b",
+          "title": "By Client Type",
+          "visualType": "donutChart",
+          "position": {
+            "x": 1000,
+            "y": 290,
+            "width": 230,
+            "height": 170,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Clients",
+                "Entity": "Clients",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Client_Type"
+                },
+                "Name": "Clients.Client_Type"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Clients.Client_Type"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "donutChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Client Type'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "917a2025e3fb44bda17dfe9951bb5653",
+          "title": "Top Clients",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 750,
+            "y": 480,
+            "width": 230,
+            "height": 180,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Clients",
+                "Entity": "Clients",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Client_Name"
+                },
+                "Name": "Clients.Client_Name"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Clients.Client_Name"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top Clients'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4aea1cc936164be59fcf704215ded547",
+          "title": "Top Products",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 1000,
+            "y": 480,
+            "width": 230,
+            "height": 180,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "SKU_Master",
+                "Entity": "SKU_Master",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SKU_Master"
+                    }
+                  },
+                  "Property": "Product_Name"
+                },
+                "Name": "SKU_Master.Product_Name"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Net Price"
+                },
+                "Name": "Measures.Total Net Price"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "SKU_Master.Product_Name"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Net Price"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top Products'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "b26ebdc62b9b4d6d8e2f6a94780d6788",
+          "title": "",
+          "visualType": "slicer",
+          "position": {
+            "x": 150,
+            "y": 480,
+            "width": 580,
+            "height": 50,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Date"
+                },
+                "Name": "Date_Dimension.Date"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Date"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "slicer",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "InventoryAnalytics",
+      "displayName": "Inventory",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "75770cd1285840a5be4fbc7e39941fa2",
+          "title": "Inventory Value",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Value"
+                },
+                "Name": "Measures.Total Inventory Value"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Value"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Inventory Value'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "d3e23d820a5c435bb7a0d9673091339b",
+          "title": "Records",
+          "visualType": "card",
+          "position": {
+            "x": 350,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Records"
+                },
+                "Name": "Measures.Total Inventory Records"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Records"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Records'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ded36e7a7b5d435592540223cb4f2869",
+          "title": "Avg Stock",
+          "visualType": "card",
+          "position": {
+            "x": 550,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Stock Level"
+                },
+                "Name": "Measures.Avg Stock Level"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Stock Level"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Avg Stock'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2e9686e4891445fba056f113b414a772",
+          "title": "By Warehouse",
+          "visualType": "clusteredColumnChart",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 400,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Inventory",
+                "Entity": "Inventory",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventory"
+                    }
+                  },
+                  "Property": "Warehouse_Location"
+                },
+                "Name": "Inventory.Warehouse_Location"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Value"
+                },
+                "Name": "Measures.Total Inventory Value"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Inventory.Warehouse_Location"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Value"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredColumnChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Warehouse'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "81f10e8562ab4288a6bb03a849644d4d",
+          "title": "Inventory Details",
+          "visualType": "tableEx",
+          "position": {
+            "x": 580,
+            "y": 90,
+            "width": 650,
+            "height": 360,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Inventory",
+                "Entity": "Inventory",
+                "Type": 0
+              },
+              {
+                "Name": "SKU_Master",
+                "Entity": "SKU_Master",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SKU_Master"
+                    }
+                  },
+                  "Property": "Product_Name"
+                },
+                "Name": "SKU_Master.Product_Name"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inventory"
+                    }
+                  },
+                  "Property": "Warehouse_Location"
+                },
+                "Name": "Inventory.Warehouse_Location"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Value"
+                },
+                "Name": "Measures.Total Inventory Value"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Stock Level"
+                },
+                "Name": "Measures.Avg Stock Level"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "SKU_Master.Product_Name"
+                },
+                {
+                  "queryRef": "Inventory.Warehouse_Location"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Value"
+                },
+                {
+                  "queryRef": "Measures.Avg Stock Level"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Inventory Details'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "d61b17e6bd784491b4321c439bf501bd",
+          "title": "By Category",
+          "visualType": "donutChart",
+          "position": {
+            "x": 150,
+            "y": 470,
+            "width": 250,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "SKU_Master",
+                "Entity": "SKU_Master",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SKU_Master"
+                    }
+                  },
+                  "Property": "Category"
+                },
+                "Name": "SKU_Master.Category"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Value"
+                },
+                "Name": "Measures.Total Inventory Value"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "SKU_Master.Category"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Value"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "donutChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Category'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "f9b257ede8944f8fa7a7ece4083d9fec",
+          "title": "Inventory Trend",
+          "visualType": "lineChart",
+          "position": {
+            "x": 420,
+            "y": 470,
+            "width": 400,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Inventory Value"
+                },
+                "Name": "Measures.Total Inventory Value"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Inventory Value"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "lineChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Inventory Trend'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ShipmentPerformance",
+      "displayName": "Shipments",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "0a9872ecfdd64083849d405aa5056224",
+          "title": "Shipments",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 160,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipments"
+                },
+                "Name": "Measures.Total Shipments"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipments"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Shipments'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "451445870b244204a7054d08787d3d9f",
+          "title": "Shipping Cost",
+          "visualType": "card",
+          "position": {
+            "x": 330,
+            "y": 90,
+            "width": 160,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipping Cost"
+                },
+                "Name": "Measures.Total Shipping Cost"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipping Cost"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Shipping Cost'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4e3557f49fd8453eb199d3d9dff4be1a",
+          "title": "Avg Rating",
+          "visualType": "card",
+          "position": {
+            "x": 510,
+            "y": 90,
+            "width": 160,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Delivery Rating"
+                },
+                "Name": "Measures.Avg Delivery Rating"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Delivery Rating"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Avg Rating'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "7be9526b163544c3807d5ebd0fda6ce4",
+          "title": "On-Time %",
+          "visualType": "card",
+          "position": {
+            "x": 690,
+            "y": 90,
+            "width": 160,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "On-Time Delivery %"
+                },
+                "Name": "Measures.On-Time Delivery %"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.On-Time Delivery %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'On-Time %'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "12d3bea932bb46e0ad6d67697d0bb2de",
+          "title": "By Carrier",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 350,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Shipments",
+                "Entity": "Shipments",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Carrier"
+                },
+                "Name": "Shipments.Carrier"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipments"
+                },
+                "Name": "Measures.Total Shipments"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Shipments.Carrier"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipments"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Carrier'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "6277b3d9cd4e481baac9097f36dbf632",
+          "title": "Cost Trend",
+          "visualType": "areaChart",
+          "position": {
+            "x": 520,
+            "y": 200,
+            "width": 450,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipping Cost"
+                },
+                "Name": "Measures.Total Shipping Cost"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipping Cost"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "areaChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Cost Trend'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "0f9a2f80cf5b414dbd7cc13f8cd1854c",
+          "title": "Delivery Status",
+          "visualType": "donutChart",
+          "position": {
+            "x": 990,
+            "y": 200,
+            "width": 240,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Shipments",
+                "Entity": "Shipments",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Delivery_Status"
+                },
+                "Name": "Shipments.Delivery_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipments"
+                },
+                "Name": "Measures.Total Shipments"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Shipments.Delivery_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipments"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "donutChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Delivery Status'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "804e6fd3e76e44f499070b605bc0cfc3",
+          "title": "Shipment Details",
+          "visualType": "tableEx",
+          "position": {
+            "x": 150,
+            "y": 470,
+            "width": 1080,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Shipments",
+                "Entity": "Shipments",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Shipment_ID"
+                },
+                "Name": "Shipments.Shipment_ID"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Carrier"
+                },
+                "Name": "Shipments.Carrier"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Shipments"
+                    }
+                  },
+                  "Property": "Delivery_Status"
+                },
+                "Name": "Shipments.Delivery_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Shipping Cost"
+                },
+                "Name": "Measures.Total Shipping Cost"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Delivery Rating"
+                },
+                "Name": "Measures.Avg Delivery Rating"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Shipments.Shipment_ID"
+                },
+                {
+                  "queryRef": "Shipments.Carrier"
+                },
+                {
+                  "queryRef": "Shipments.Delivery_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Shipping Cost"
+                },
+                {
+                  "queryRef": "Measures.Avg Delivery Rating"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Shipment Details'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ServiceAnalytics",
+      "displayName": "Service",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "6fc83830499b4bda902dfd0aa47266e0",
+          "title": "Service Records",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Service Records"
+                },
+                "Name": "Measures.Total Service Records"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Service Records"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Service Records'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "17494e61a0954e10978b4254b3b06709",
+          "title": "Completion Rate",
+          "visualType": "card",
+          "position": {
+            "x": 350,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Service Completion Rate"
+                },
+                "Name": "Measures.Service Completion Rate"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Service Completion Rate"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Completion Rate'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "072e856ef01a46a5bd0b1a5d55a1d0c9",
+          "title": "Avg Cost",
+          "visualType": "card",
+          "position": {
+            "x": 550,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Service Cost"
+                },
+                "Name": "Measures.Avg Service Cost"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Service Cost"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Avg Cost'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "e2bf7da5d8a144cd97b5c42af6cf3496",
+          "title": "By Type",
+          "visualType": "clusteredColumnChart",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 400,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Service_Records",
+                "Entity": "Service_Records",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Service_Records"
+                    }
+                  },
+                  "Property": "Service_Type"
+                },
+                "Name": "Service_Records.Service_Type"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Service Records"
+                },
+                "Name": "Measures.Total Service Records"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Service_Records.Service_Type"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Service Records"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredColumnChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Type'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "6c119e560c1d4c63bd8e76f2a5ed4be5",
+          "title": "Service Status",
+          "visualType": "donutChart",
+          "position": {
+            "x": 580,
+            "y": 200,
+            "width": 250,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Service_Records",
+                "Entity": "Service_Records",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Service_Records"
+                    }
+                  },
+                  "Property": "Service_Status"
+                },
+                "Name": "Service_Records.Service_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Service Records"
+                },
+                "Name": "Measures.Total Service Records"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Service_Records.Service_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Service Records"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "donutChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Service Status'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4242430b47b9443fb04f9bfcd1dcd34f",
+          "title": "Service Trend",
+          "visualType": "lineChart",
+          "position": {
+            "x": 850,
+            "y": 200,
+            "width": 380,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Service Records"
+                },
+                "Name": "Measures.Total Service Records"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Service Records"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "lineChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Service Trend'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "c48b75a820b74ac5b5f090560bdf0f52",
+          "title": "Service Details",
+          "visualType": "tableEx",
+          "position": {
+            "x": 150,
+            "y": 470,
+            "width": 1080,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Service_Records",
+                "Entity": "Service_Records",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Service_Records"
+                    }
+                  },
+                  "Property": "Service_ID"
+                },
+                "Name": "Service_Records.Service_ID"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Service_Records"
+                    }
+                  },
+                  "Property": "Service_Type"
+                },
+                "Name": "Service_Records.Service_Type"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Service_Records"
+                    }
+                  },
+                  "Property": "Service_Status"
+                },
+                "Name": "Service_Records.Service_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Service Cost"
+                },
+                "Name": "Measures.Avg Service Cost"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Service_Records.Service_ID"
+                },
+                {
+                  "queryRef": "Service_Records.Service_Type"
+                },
+                {
+                  "queryRef": "Service_Records.Service_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Service Cost"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Service Details'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CustomerInsights",
+      "displayName": "Customers",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "8bf9de694c9847b0b6b34d1a00e43ea4",
+          "title": "Total Clients",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Clients"
+                },
+                "Name": "Measures.Total Clients"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Clients"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Total Clients'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5743d1f267004d73966fc3872fd22ca3",
+          "title": "Avg Satisfaction",
+          "visualType": "card",
+          "position": {
+            "x": 350,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Customer Satisfaction"
+                },
+                "Name": "Measures.Avg Customer Satisfaction"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Customer Satisfaction"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Avg Satisfaction'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "388dbec705f847618016a6bc7bb9ca83",
+          "title": "Revenue",
+          "visualType": "card",
+          "position": {
+            "x": 550,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "c1c98698b31f4e2a81dcb5547d8a6c98",
+          "title": "By Type",
+          "visualType": "clusteredColumnChart",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 350,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Clients",
+                "Entity": "Clients",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Client_Type"
+                },
+                "Name": "Clients.Client_Type"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Clients"
+                },
+                "Name": "Measures.Total Clients"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Clients.Client_Type"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Clients"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredColumnChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Type'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "408f72ff53e54a8a90737d12bc988445",
+          "title": "By Region",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 520,
+            "y": 200,
+            "width": 350,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Geography",
+                "Entity": "Geography",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "Region"
+                },
+                "Name": "Geography.Region"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Clients"
+                },
+                "Name": "Measures.Total Clients"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Geography.Region"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Clients"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Region'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "f74feef0199e4015b8e04ae2ff8cbbac",
+          "title": "Top Clients",
+          "visualType": "tableEx",
+          "position": {
+            "x": 890,
+            "y": 90,
+            "width": 340,
+            "height": 360,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Clients",
+                "Entity": "Clients",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clients"
+                    }
+                  },
+                  "Property": "Client_Name"
+                },
+                "Name": "Clients.Client_Name"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Customer Satisfaction"
+                },
+                "Name": "Measures.Avg Customer Satisfaction"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Clients.Client_Name"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                },
+                {
+                  "queryRef": "Measures.Avg Customer Satisfaction"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top Clients'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "641ad137c54846b8a756d6adc9b421e9",
+          "title": "Satisfaction Trend",
+          "visualType": "lineChart",
+          "position": {
+            "x": 150,
+            "y": 470,
+            "width": 500,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Avg Customer Satisfaction"
+                },
+                "Name": "Measures.Avg Customer Satisfaction"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Avg Customer Satisfaction"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "lineChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Satisfaction Trend'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "JobsRevenue",
+      "displayName": "Jobs & Revenue",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "5deb9b7f29014e1cafe8695355be7090",
+          "title": "Total Jobs",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Jobs"
+                },
+                "Name": "Measures.Total Jobs"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Jobs"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Total Jobs'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "54d305196e91456eb7ebee8a3e777edc",
+          "title": "Revenue",
+          "visualType": "card",
+          "position": {
+            "x": 350,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "c8694ae3fa3f4fafac3a1b819a1da20d",
+          "title": "vs Target",
+          "visualType": "card",
+          "position": {
+            "x": 550,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue vs Target"
+                },
+                "Name": "Measures.Revenue vs Target"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Revenue vs Target"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'vs Target'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "95564634aa76410492f69cb1a34480ff",
+          "title": "Jobs by Status",
+          "visualType": "clusteredColumnChart",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 400,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Jobs",
+                "Entity": "Jobs",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jobs"
+                    }
+                  },
+                  "Property": "Job_Status"
+                },
+                "Name": "Jobs.Job_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Jobs"
+                },
+                "Name": "Measures.Total Jobs"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Jobs.Job_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Jobs"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredColumnChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Jobs by Status'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1727f6b1e32341c7a3ddefaef5be1dbf",
+          "title": "Revenue vs Target",
+          "visualType": "clusteredColumnChart",
+          "position": {
+            "x": 580,
+            "y": 200,
+            "width": 450,
+            "height": 250,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Target Revenue"
+                },
+                "Name": "Measures.Total Target Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                },
+                {
+                  "queryRef": "Measures.Total Target Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredColumnChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue vs Target'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "694fca61bd5647ab9d7122511a3fc551",
+          "title": "Job Details",
+          "visualType": "tableEx",
+          "position": {
+            "x": 150,
+            "y": 470,
+            "width": 1080,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Jobs",
+                "Entity": "Jobs",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jobs"
+                    }
+                  },
+                  "Property": "Job_ID"
+                },
+                "Name": "Jobs.Job_ID"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jobs"
+                    }
+                  },
+                  "Property": "Job_Type"
+                },
+                "Name": "Jobs.Job_Type"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jobs"
+                    }
+                  },
+                  "Property": "Job_Status"
+                },
+                "Name": "Jobs.Job_Status"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Jobs.Job_ID"
+                },
+                {
+                  "queryRef": "Jobs.Job_Type"
+                },
+                {
+                  "queryRef": "Jobs.Job_Status"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Job Details'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PerformanceOverview",
+      "displayName": "Performance",
+      "displayOption": 0,
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "name": "b91667cb59234135915c926d644de22b",
+          "title": "Revenue",
+          "visualType": "card",
+          "position": {
+            "x": 150,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "8efa2077cb684296b92cddece5aaa0a2",
+          "title": "Achievement",
+          "visualType": "card",
+          "position": {
+            "x": 350,
+            "y": 90,
+            "width": 180,
+            "height": 90,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue Achievement %"
+                },
+                "Name": "Measures.Revenue Achievement %"
+              }
+            ],
+            "projections": {
+              "Values": [
+                {
+                  "queryRef": "Measures.Revenue Achievement %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "card",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Achievement'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "cb78809be22a4f99af0d21470ae46be5",
+          "title": "Performance by Period",
+          "visualType": "pivotTable",
+          "position": {
+            "x": 150,
+            "y": 200,
+            "width": 580,
+            "height": 280,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Year"
+                },
+                "Name": "Date_Dimension.Year"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Quarter"
+                },
+                "Name": "Date_Dimension.Quarter"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue Achievement %"
+                },
+                "Name": "Measures.Revenue Achievement %"
+              }
+            ],
+            "projections": {
+              "Rows": [
+                {
+                  "queryRef": "Date_Dimension.Year"
+                },
+                {
+                  "queryRef": "Date_Dimension.Quarter"
+                },
+                {
+                  "queryRef": "Date_Dimension.Month"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                },
+                {
+                  "queryRef": "Measures.Revenue Achievement %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "pivotTable",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Performance by Period'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "e634dbb315af416b8af5c565ff9a8427",
+          "title": "Revenue Over Time",
+          "visualType": "areaChart",
+          "position": {
+            "x": 750,
+            "y": 90,
+            "width": 480,
+            "height": 200,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Date"
+                },
+                "Name": "Date_Dimension.Date"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Date"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "areaChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Revenue Over Time'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "c9449f0da7a14a31955ab1ebb5388b35",
+          "title": "By Region",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 750,
+            "y": 310,
+            "width": 230,
+            "height": 170,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Geography",
+                "Entity": "Geography",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "Region"
+                },
+                "Name": "Geography.Region"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Geography.Region"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Region'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "86029574227f46179f461b20f685c8a1",
+          "title": "By Category",
+          "visualType": "clusteredBarChart",
+          "position": {
+            "x": 1000,
+            "y": 310,
+            "width": 230,
+            "height": 170,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "SKU_Master",
+                "Entity": "SKU_Master",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SKU_Master"
+                    }
+                  },
+                  "Property": "Category"
+                },
+                "Name": "SKU_Master.Category"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "SKU_Master.Category"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "clusteredBarChart",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'By Category'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "c284f5470d4f4c85b0642f3957d7b76e",
+          "title": "Performance Details",
+          "visualType": "tableEx",
+          "position": {
+            "x": 150,
+            "y": 500,
+            "width": 1080,
+            "height": 170,
+            "tabOrder": 0
+          },
+          "prototypeQuery": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "Date_Dimension",
+                "Entity": "Date_Dimension",
+                "Type": 0
+              },
+              {
+                "Name": "Measures",
+                "Entity": "Measures",
+                "Type": 0
+              },
+              {
+                "Name": "Geography",
+                "Entity": "Geography",
+                "Type": 0
+              }
+            ],
+            "Select": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date_Dimension"
+                    }
+                  },
+                  "Property": "Month"
+                },
+                "Name": "Date_Dimension.Month"
+              },
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "Region"
+                },
+                "Name": "Geography.Region"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Revenue"
+                },
+                "Name": "Measures.Total Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Total Target Revenue"
+                },
+                "Name": "Measures.Total Target Revenue"
+              },
+              {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Revenue Achievement %"
+                },
+                "Name": "Measures.Revenue Achievement %"
+              }
+            ],
+            "projections": {
+              "Category": [
+                {
+                  "queryRef": "Date_Dimension.Month"
+                },
+                {
+                  "queryRef": "Geography.Region"
+                }
+              ],
+              "Values": [
+                {
+                  "queryRef": "Measures.Total Revenue"
+                },
+                {
+                  "queryRef": "Measures.Total Target Revenue"
+                },
+                {
+                  "queryRef": "Measures.Revenue Achievement %"
+                }
+              ]
+            }
+          },
+          "visualConfiguration": {
+            "visualType": "tableEx",
+            "drillFilterOtherVisuals": true,
+            "objects": {
+              "title": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "text": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Performance Details'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": "#00A1E4"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

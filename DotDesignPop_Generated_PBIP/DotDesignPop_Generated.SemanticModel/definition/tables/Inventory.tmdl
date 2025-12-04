@@ -1,0 +1,12 @@
+table 'Inventory'
+  lineageTag: cd2a35d1-1479-427e-b837-cae91ac21631
+
+  partition 'Inventory' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Inventory_Sheet = Source{[Item="Inventory",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Inventory_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

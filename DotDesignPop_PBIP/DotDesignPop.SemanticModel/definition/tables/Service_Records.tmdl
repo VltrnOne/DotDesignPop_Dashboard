@@ -1,0 +1,96 @@
+table Service_Records
+	lineageTag: a7b8c9d0-7777-7777-7777-777777777777
+
+	column Service_ID
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777778
+		summarizeBy: none
+		sourceColumn: Service_ID
+
+	column Serial_Number
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777779
+		summarizeBy: none
+		sourceColumn: Serial_Number
+
+	column SKU_Code
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777a
+		summarizeBy: none
+		sourceColumn: SKU_Code
+
+	column Service_Request_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777b
+		summarizeBy: none
+		sourceColumn: Service_Request_Date
+
+	column Service_Status
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777c
+		summarizeBy: none
+		sourceColumn: Service_Status
+
+	column Issue_Type
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777d
+		summarizeBy: none
+		sourceColumn: Issue_Type
+
+	column Priority
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777e
+		summarizeBy: none
+		sourceColumn: Priority
+
+	column Warranty_Status
+		dataType: string
+		lineageTag: a7b8c9d0-7777-7777-7777-77777777777f
+		summarizeBy: none
+		sourceColumn: Warranty_Status
+
+	column Labor_Hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777780
+		summarizeBy: sum
+		sourceColumn: Labor_Hours
+
+	column Labor_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777781
+		summarizeBy: sum
+		sourceColumn: Labor_Cost
+
+	column Parts_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777782
+		summarizeBy: sum
+		sourceColumn: Parts_Cost
+
+	column Total_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777783
+		summarizeBy: sum
+		sourceColumn: Total_Cost
+
+	column Customer_Satisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b8c9d0-7777-7777-7777-777777777784
+		summarizeBy: average
+		sourceColumn: Customer_Satisfaction
+
+	partition Service_Records = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Service_Records_Sheet = Source{[Item="Service_Records",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Service_Records_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

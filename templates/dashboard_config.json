@@ -1,0 +1,222 @@
+{
+  "$schema": "./dashboard_schema.json",
+  "name": "DataFlip Standard Dashboard Template",
+  "version": "1.0.0",
+  "description": "Reverse-engineered from Transportation & Logistics Analysis dashboard",
+
+  "layout": {
+    "canvas": {
+      "width": 1280,
+      "height": 720,
+      "gridSize": 10
+    },
+    "regions": {
+      "header": {"x": 0, "y": 0, "width": 1280, "height": 60},
+      "navPanel": {"x": 0, "y": 60, "width": 120, "height": 660},
+      "mainContent": {"x": 120, "y": 60, "width": 1160, "height": 660}
+    }
+  },
+
+  "theme": {
+    "name": "DataFlip Purple",
+    "colors": {
+      "primary": "#5B4B8A",
+      "primaryLight": "#7B68A6",
+      "primaryLighter": "#9D8EC2",
+      "primaryDark": "#3D3266",
+      "accent": "#00A1E4",
+      "background": "#1E1E3F",
+      "backgroundLight": "#2D2D5A",
+      "surface": "#FFFFFF",
+      "surfaceAlt": "#F5F5F5",
+      "textPrimary": "#333333",
+      "textSecondary": "#666666",
+      "textOnPrimary": "#FFFFFF",
+      "good": "#4CAF50",
+      "neutral": "#FFC107",
+      "bad": "#E57373",
+      "border": "#E0E0E0"
+    },
+    "dataColors": [
+      "#5B4B8A",
+      "#7B68A6",
+      "#9D8EC2",
+      "#4CAF50",
+      "#FFC107",
+      "#E57373",
+      "#00A1E4",
+      "#FF9800"
+    ],
+    "typography": {
+      "titleFont": "Segoe UI Semibold",
+      "headerFont": "Segoe UI Semibold",
+      "bodyFont": "Segoe UI",
+      "titleSize": 20,
+      "headerSize": 14,
+      "bodySize": 11,
+      "kpiValueSize": 28,
+      "kpiLabelSize": 10
+    }
+  },
+
+  "components": {
+    "navPanel": {
+      "type": "navigation",
+      "style": {
+        "background": "#1E1E3F",
+        "buttonActive": "#5B4B8A",
+        "buttonInactive": "transparent",
+        "textColor": "#FFFFFF",
+        "borderRadius": 8
+      },
+      "items": ["Overall", "Route", "Delay"],
+      "logo": {
+        "position": "bottom",
+        "size": 60
+      }
+    },
+
+    "header": {
+      "type": "header",
+      "style": {
+        "background": "#FFFFFF",
+        "titleColor": "#5B4B8A",
+        "fontSize": 20
+      },
+      "elements": {
+        "title": {"position": "left", "x": 140, "y": 20},
+        "userWelcome": {"position": "right", "x": 1100, "y": 20},
+        "resetButton": {"position": "right", "x": 1220, "y": 20}
+      }
+    },
+
+    "kpiCard": {
+      "type": "card",
+      "defaultSize": {"width": 140, "height": 90},
+      "style": {
+        "background": "#FFFFFF",
+        "borderRadius": 8,
+        "shadow": "0 2px 4px rgba(0,0,0,0.1)",
+        "iconSize": 24,
+        "valueSize": 28,
+        "labelSize": 10
+      },
+      "variants": {
+        "standard": {"icon": "top", "value": "center", "label": "bottom"},
+        "withGauge": {"gauge": "right", "value": "left", "label": "bottom"},
+        "iconLeft": {"icon": "left", "value": "center", "label": "top"}
+      }
+    },
+
+    "table": {
+      "type": "table",
+      "style": {
+        "headerBackground": "#5B4B8A",
+        "headerText": "#FFFFFF",
+        "rowBackground": "#FFFFFF",
+        "rowAltBackground": "#F9F9F9",
+        "borderColor": "#E0E0E0",
+        "fontSize": 11
+      },
+      "conditionalFormatting": {
+        "heatmap": {
+          "low": "#FFFFFF",
+          "mid": "#9D8EC2",
+          "high": "#5B4B8A"
+        },
+        "diverging": {
+          "negative": "#E57373",
+          "neutral": "#FFFFFF",
+          "positive": "#4CAF50"
+        }
+      }
+    },
+
+    "matrix": {
+      "type": "matrix",
+      "style": {
+        "headerBackground": "#5B4B8A",
+        "cellPadding": 4,
+        "fontSize": 10
+      },
+      "heatmapColors": ["#F5F5F5", "#D4C8E8", "#9D8EC2", "#7B68A6", "#5B4B8A"]
+    },
+
+    "barChart": {
+      "type": "clusteredBar",
+      "style": {
+        "barColor": "#5B4B8A",
+        "labelColor": "#333333",
+        "gridColor": "#E0E0E0"
+      },
+      "orientation": "vertical"
+    },
+
+    "lineChart": {
+      "type": "line",
+      "style": {
+        "lineColor": "#5B4B8A",
+        "fillColor": "rgba(91, 75, 138, 0.2)",
+        "markerSize": 6,
+        "lineWidth": 2
+      }
+    },
+
+    "donutChart": {
+      "type": "donut",
+      "style": {
+        "innerRadius": 0.6,
+        "colors": ["#5B4B8A", "#9D8EC2"],
+        "labelPosition": "center"
+      }
+    },
+
+    "buttonGroup": {
+      "type": "slicer",
+      "style": {
+        "activeBackground": "#5B4B8A",
+        "inactiveBackground": "#FFFFFF",
+        "activeText": "#FFFFFF",
+        "inactiveText": "#5B4B8A",
+        "borderRadius": 20,
+        "borderColor": "#5B4B8A"
+      }
+    }
+  },
+
+  "pageTemplates": {
+    "overview": {
+      "name": "Overview Page",
+      "description": "Main KPI summary with navigation",
+      "layout": [
+        {"component": "kpiRow", "region": "top", "count": "4-6"},
+        {"component": "trendChart", "region": "topRight"},
+        {"component": "heatmapMatrix", "region": "center"},
+        {"component": "donutCharts", "region": "centerRight", "count": 2},
+        {"component": "barCharts", "region": "bottomRight", "count": 2}
+      ]
+    },
+    "route": {
+      "name": "Route Analysis Page",
+      "description": "Route-based KPIs and supplier analysis",
+      "layout": [
+        {"component": "kpiRow", "region": "top", "count": 2},
+        {"component": "supplierChart", "region": "left"},
+        {"component": "routeTable", "region": "right"},
+        {"component": "trendChart", "region": "bottomLeft"},
+        {"component": "detailTable", "region": "bottom"}
+      ]
+    },
+    "delay": {
+      "name": "Delay Analysis Page",
+      "description": "Delay metrics and root cause analysis",
+      "layout": [
+        {"component": "kpiRow", "region": "top", "count": 3},
+        {"component": "donutCharts", "region": "topRight", "count": 2},
+        {"component": "trendChart", "region": "right"},
+        {"component": "heatmapTable", "region": "left"},
+        {"component": "horizontalBarChart", "region": "bottomRight"}
+      ]
+    }
+  }
+}

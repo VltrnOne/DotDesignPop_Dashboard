@@ -1,0 +1,12 @@
+table 'Shipments'
+  lineageTag: fbdae989-7a83-4186-a82e-bc8c0875b133
+
+  partition 'Shipments' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Shipments_Sheet = Source{[Item="Shipments",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Shipments_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

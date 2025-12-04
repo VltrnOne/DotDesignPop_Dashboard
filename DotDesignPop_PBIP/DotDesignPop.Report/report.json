@@ -1,0 +1,510 @@
+{
+  "id": "dotdesignpop-report-001",
+  "config": "{\"version\":\"5.50\",\"themeCollection\":{\"baseTheme\":{\"name\":\"DotDesignPop\",\"path\":\"BaseThemes/DotDesignPop.json\"}}}",
+  "layoutOptimization": 0,
+  "pods": [],
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ExecutiveDashboard",
+      "displayName": "Executive Dashboard",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Revenue\"},\"Name\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 180,
+          "y": 20,
+          "z": 1001,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":180,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Net Price\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Net Price\"},\"Name\":\"Measures.Total Net Price\"}]}}}"
+        },
+        {
+          "x": 340,
+          "y": 20,
+          "z": 1002,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":340,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Shipping Cost\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Shipping Cost\"},\"Name\":\"Measures.Total Shipping Cost\"}]}}}"
+        },
+        {
+          "x": 500,
+          "y": 20,
+          "z": 1003,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":500,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Customer Satisfaction\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Customer Satisfaction\"},\"Name\":\"Measures.Customer Satisfaction\"}]}}}"
+        },
+        {
+          "x": 660,
+          "y": 20,
+          "z": 1004,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Job Value\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Job Value\"},\"Name\":\"Measures.Total Job Value\"}]}}}"
+        },
+        {
+          "x": 820,
+          "y": 20,
+          "z": 1005,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card6\",\"layouts\":[{\"id\":0,\"position\":{\"x\":820,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Clients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Clients\"},\"Name\":\"Measures.Total Clients\"}]}}}"
+        },
+        {
+          "x": 980,
+          "y": 20,
+          "z": 1006,
+          "width": 150,
+          "height": 100,
+          "config": "{\"name\":\"card7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":980,\"y\":20,\"z\":0,\"width\":150,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Shipments\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Shipments\"},\"Name\":\"Measures.Total Shipments\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 600,
+          "height": 280,
+          "config": "{\"name\":\"lineChart1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":140,\"z\":0,\"width\":600,\"height\":280}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Date_Dimension.Month_Name\"}],\"Y\":[{\"queryRef\":\"Measures.Total Revenue\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Date_Dimension\",\"Type\":0},{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Month_Name\"},\"Name\":\"Date_Dimension.Month_Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Revenue\"},\"Name\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 640,
+          "y": 140,
+          "z": 2001,
+          "width": 400,
+          "height": 280,
+          "config": "{\"name\":\"barChart1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":140,\"z\":0,\"width\":400,\"height\":280}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Geography.Region\"}],\"Y\":[{\"queryRef\":\"Measures.Total Shipments\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"g\",\"Entity\":\"Geography\",\"Type\":0},{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"g\"}},\"Property\":\"Region\"},\"Name\":\"Geography.Region\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Shipments\"},\"Name\":\"Measures.Total Shipments\"}]}}}"
+        },
+        {
+          "x": 1060,
+          "y": 140,
+          "z": 3000,
+          "width": 200,
+          "height": 150,
+          "config": "{\"name\":\"slicer1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1060,\"y\":140,\"z\":0,\"width\":200,\"height\":150}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Date_Dimension.Year\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Date_Dimension\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Year\"},\"Name\":\"Date_Dimension.Year\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 4000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":440,\"z\":0,\"width\":1020,\"height\":260}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Clients.Client_Name\"},{\"queryRef\":\"Measures.Total Revenue\"},{\"queryRef\":\"Measures.Total Shipments\"},{\"queryRef\":\"Measures.Customer Satisfaction\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Clients\",\"Type\":0},{\"Name\":\"m\",\"Entity\":\"Measures\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Client_Name\"},\"Name\":\"Clients.Client_Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Revenue\"},\"Name\":\"Measures.Total Revenue\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Total Shipments\"},\"Name\":\"Measures.Total Shipments\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"Customer Satisfaction\"},\"Name\":\"Measures.Customer Satisfaction\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "InventoryAnalytics",
+      "displayName": "Inventory Analytics",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Inventory Records\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Job Value\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Shipments\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Avg Delivery Rating\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 500,
+          "height": 300,
+          "config": "{\"name\":\"barChart1\",\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Inventory.Status\"}],\"Y\":[{\"queryRef\":\"Inventory.Serial_Number\"}]}}}"
+        },
+        {
+          "x": 540,
+          "y": 140,
+          "z": 2001,
+          "width": 720,
+          "height": 300,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Inventory.Serial_Number\"},{\"queryRef\":\"Inventory.SKU_Code\"},{\"queryRef\":\"Inventory.Status\"},{\"queryRef\":\"Inventory.Location\"}]}}}"
+        },
+        {
+          "x": 1070,
+          "y": 20,
+          "z": 3000,
+          "width": 190,
+          "height": 100,
+          "config": "{\"name\":\"slicer1\",\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Inventory.Status\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "ShipmentPerformance",
+      "displayName": "Shipment Performance",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Shipments\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Shipping Cost\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Avg Delivery Rating\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Service Completion Rate\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 400,
+          "height": 280,
+          "config": "{\"name\":\"barChart1\",\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Shipments.Carrier\"}],\"Y\":[{\"queryRef\":\"Shipments.Shipment_ID\"}]}}}"
+        },
+        {
+          "x": 440,
+          "y": 140,
+          "z": 2001,
+          "width": 300,
+          "height": 280,
+          "config": "{\"name\":\"donutChart1\",\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Shipments.Delivery_Status\"}],\"Y\":[{\"queryRef\":\"Shipments.Shipment_ID\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 3000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Shipments.Shipment_ID\"},{\"queryRef\":\"Shipments.Client_Name\"},{\"queryRef\":\"Shipments.Carrier\"},{\"queryRef\":\"Shipments.Delivery_Status\"},{\"queryRef\":\"Shipments.Shipping_Cost\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "ServiceAnalytics",
+      "displayName": "Service Analytics",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Service Cost\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Customer Satisfaction\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Service Completion Rate\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Clients\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 400,
+          "height": 280,
+          "config": "{\"name\":\"barChart1\",\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Service_Records.Issue_Type\"}],\"Y\":[{\"queryRef\":\"Service_Records.Service_ID\"}]}}}"
+        },
+        {
+          "x": 440,
+          "y": 140,
+          "z": 2001,
+          "width": 300,
+          "height": 280,
+          "config": "{\"name\":\"pieChart1\",\"singleVisual\":{\"visualType\":\"pieChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Service_Records.Service_Status\"}],\"Y\":[{\"queryRef\":\"Service_Records.Service_ID\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 3000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Service_Records.Service_ID\"},{\"queryRef\":\"Service_Records.Issue_Type\"},{\"queryRef\":\"Service_Records.Service_Status\"},{\"queryRef\":\"Service_Records.Priority\"},{\"queryRef\":\"Service_Records.Total_Cost\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "CustomerInsights",
+      "displayName": "Customer Insights",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Clients\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Job Value\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Customer Satisfaction\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 400,
+          "height": 280,
+          "config": "{\"name\":\"barChart1\",\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Clients.Client_Name\"}],\"Y\":[{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 440,
+          "y": 140,
+          "z": 2001,
+          "width": 300,
+          "height": 280,
+          "config": "{\"name\":\"pieChart1\",\"singleVisual\":{\"visualType\":\"pieChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Clients.Client_Type\"}],\"Y\":[{\"queryRef\":\"Clients.Client_ID\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 3000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Clients.Client_Name\"},{\"queryRef\":\"Clients.Client_Type\"},{\"queryRef\":\"Clients.VIP_Status\"},{\"queryRef\":\"Clients.Account_Manager\"},{\"queryRef\":\"Clients.Credit_Limit\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "JobsRevenue",
+      "displayName": "Jobs & Revenue",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 5,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Job Value\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Net Price\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Target Revenue\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 400,
+          "height": 280,
+          "config": "{\"name\":\"barChart1\",\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Jobs.Job_Status\"}],\"Y\":[{\"queryRef\":\"Jobs.Job_Number\"}]}}}"
+        },
+        {
+          "x": 440,
+          "y": 140,
+          "z": 2001,
+          "width": 540,
+          "height": 280,
+          "config": "{\"name\":\"lineChart1\",\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Date_Dimension.Month_Name\"}],\"Y\":[{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 3000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Jobs.Job_Number\"},{\"queryRef\":\"Jobs.Client_Name\"},{\"queryRef\":\"Jobs.Job_Status\"},{\"queryRef\":\"Jobs.Job_Value\"},{\"queryRef\":\"Jobs.Order_Date\"}]}}}"
+        }
+      ]
+    },
+    {
+      "name": "PerformanceOverview",
+      "displayName": "Performance Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "ordinal": 6,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1000,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card1\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 20,
+          "z": 1001,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card2\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Service Completion Rate\"}]}}}"
+        },
+        {
+          "x": 400,
+          "y": 20,
+          "z": 1002,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card3\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Customer Satisfaction\"}]}}}"
+        },
+        {
+          "x": 590,
+          "y": 20,
+          "z": 1003,
+          "width": 180,
+          "height": 100,
+          "config": "{\"name\":\"card4\",\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Measures.Avg Delivery Rating\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "z": 2000,
+          "width": 500,
+          "height": 280,
+          "config": "{\"name\":\"lineChart1\",\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Performance_Over_Time.Week_Ending\"}],\"Y\":[{\"queryRef\":\"Performance_Over_Time.Revenue\"}]}}}"
+        },
+        {
+          "x": 540,
+          "y": 140,
+          "z": 2001,
+          "width": 480,
+          "height": 280,
+          "config": "{\"name\":\"columnChart1\",\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Budget_Targets.Month_Name\"}],\"Y\":[{\"queryRef\":\"Measures.Total Target Revenue\"},{\"queryRef\":\"Measures.Total Revenue\"}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 440,
+          "z": 3000,
+          "width": 1020,
+          "height": 260,
+          "config": "{\"name\":\"table1\",\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Performance_Over_Time.Week_Ending\"},{\"queryRef\":\"Performance_Over_Time.Units_Shipped\"},{\"queryRef\":\"Performance_Over_Time.Units_Delivered\"},{\"queryRef\":\"Performance_Over_Time.Service_Completion_Rate\"},{\"queryRef\":\"Performance_Over_Time.Customer_Satisfaction\"}]}}}"
+        }
+      ]
+    }
+  ]
+}

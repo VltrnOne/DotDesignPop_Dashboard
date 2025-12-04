@@ -1,0 +1,54 @@
+table 'Shipments'
+  lineageTag: 8aca7d89-4e35-4d6d-bef6-709662129845
+
+  column 'Shipment_ID'
+    dataType: int64
+    lineageTag: 3e641803-c3a9-4e04-9cab-13e60307e577
+    summarizeBy: none
+    sourceColumn: Shipment_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: b7fafdef-5b04-4bb9-ac06-72bf85bf2a26
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Client_ID'
+    dataType: int64
+    lineageTag: d6bf5445-25ce-4fa0-aa20-f1aca51f27eb
+    summarizeBy: none
+    sourceColumn: Client_ID
+
+  column 'Carrier'
+    dataType: string
+    lineageTag: 32fe33dd-c808-4bbd-93d0-6099b0974242
+    summarizeBy: none
+    sourceColumn: Carrier
+
+  column 'Shipping_Cost'
+    dataType: double
+    lineageTag: d472d1e8-5175-475e-b5f5-40fe632f7705
+    summarizeBy: none
+    sourceColumn: Shipping_Cost
+
+  column 'Delivery_Status'
+    dataType: string
+    lineageTag: db19034c-8bdb-498e-8219-e1da9248a236
+    summarizeBy: none
+    sourceColumn: Delivery_Status
+
+  column 'Delivery_Rating'
+    dataType: double
+    lineageTag: e6fa33c6-e3db-40c3-9059-edb9b73c3640
+    summarizeBy: none
+    sourceColumn: Delivery_Rating
+
+  partition 'Shipments' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Shipments_Sheet = Source{[Item="Shipments",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Shipments_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

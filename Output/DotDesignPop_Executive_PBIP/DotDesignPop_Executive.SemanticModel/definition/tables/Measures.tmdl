@@ -1,0 +1,102 @@
+table Measures
+  lineageTag: e1831f51-6a5d-4869-b34b-25a73fefad5b
+
+  measure 'Total Revenue' = SUM('Performance_Over_Time'[Revenue])
+    lineageTag: 6fb5ae81-4a64-44ea-bea6-d306190d18e9
+    displayFolder: Financial
+    formatString: $#,##0
+
+  measure 'Total Net Price' = SUM('Sales_Transactions'[Net_Price])
+    lineageTag: 2898aeb3-9dc8-43d2-afa8-ce773fd415c1
+    displayFolder: Financial
+    formatString: $#,##0
+
+  measure 'Total Shipping Cost' = SUM('Shipments'[Shipping_Cost])
+    lineageTag: a0ae2df0-3f7d-4abb-8157-c2210c7a7f1d
+    displayFolder: Financial
+    formatString: $#,##0
+
+  measure 'Total Target Revenue' = SUM('Budget_Targets'[Target_Revenue])
+    lineageTag: 022f45f5-35e0-4b47-8465-7b7b9647aa53
+    displayFolder: Financial
+    formatString: $#,##0
+
+  measure 'Revenue vs Target' = [Total Revenue] - [Total Target Revenue]
+    lineageTag: d90b726d-90be-4447-bf5d-0f5433ab2473
+    displayFolder: Financial
+    formatString: $#,##0
+
+  measure 'Revenue Achievement %' = DIVIDE([Total Revenue], [Total Target Revenue], 0)
+    lineageTag: c3ef6758-f7eb-4c7e-afd6-4933fd9fbee9
+    displayFolder: Financial
+    formatString: 0.0%
+
+  measure 'Total Inventory Value' = SUM('Inventory'[Inventory_Value])
+    lineageTag: be363df6-b947-4a33-be7c-195a4baccd54
+    displayFolder: Inventory
+    formatString: $#,##0
+
+  measure 'Total Inventory Records' = COUNTROWS('Inventory')
+    lineageTag: b397b511-f7f4-4bec-8cb8-e4d4e4b867ab
+    displayFolder: Inventory
+
+  measure 'Avg Stock Level' = AVERAGE('Inventory'[Stock_Level])
+    lineageTag: a19e0833-81e0-43cc-88f8-2b3ca9ee838a
+    displayFolder: Inventory
+    formatString: #,##0
+
+  measure 'Total Shipments' = COUNTROWS('Shipments')
+    lineageTag: 4eb4ff4e-3280-4b7c-a132-bf7cf4355bff
+    displayFolder: Shipments
+
+  measure 'Avg Delivery Rating' = AVERAGE('Shipments'[Delivery_Rating])
+    lineageTag: ce42d8c3-0907-4827-b306-ecf0d06cfafb
+    displayFolder: Shipments
+    formatString: 0.0
+
+  measure 'On-Time Delivery %' = DIVIDE(COUNTROWS(FILTER('Shipments', 'Shipments'[Delivery_Status] = "On-Time")), COUNTROWS('Shipments'), 0)
+    lineageTag: fa19c7b7-9b90-46bd-b109-0db722aa0000
+    displayFolder: Shipments
+    formatString: 0.0%
+
+  measure 'Total Service Records' = COUNTROWS('Service_Records')
+    lineageTag: 84cffaf0-8cd6-4f43-8053-79e497f1907c
+    displayFolder: Service
+
+  measure 'Service Completion Rate' = DIVIDE(COUNTROWS(FILTER('Service_Records', 'Service_Records'[Service_Status] = "Completed")), COUNTROWS('Service_Records'), 0)
+    lineageTag: 25bc8aed-7ca4-43f5-bef3-9f4025d5bfbf
+    displayFolder: Service
+    formatString: 0.0%
+
+  measure 'Avg Service Cost' = AVERAGE('Service_Records'[Service_Cost])
+    lineageTag: 1e014526-3af7-44e6-a833-0f3bcbaf3bed
+    displayFolder: Service
+    formatString: $#,##0
+
+  measure 'Total Clients' = COUNTROWS('Clients')
+    lineageTag: 73939f86-cbb9-434e-981e-746a48099def
+    displayFolder: Customers
+
+  measure 'Avg Customer Satisfaction' = AVERAGE('Clients'[Customer_Satisfaction])
+    lineageTag: a15df7d5-8b76-4990-ade3-010db439aafd
+    displayFolder: Customers
+    formatString: 0.0
+
+  measure 'Total Jobs' = COUNTROWS('Jobs')
+    lineageTag: 626b6d1e-38a0-4f4a-a075-d6830c85747b
+    displayFolder: Jobs
+
+  column MeasuresColumn
+    dataType: int64
+    isHidden
+    lineageTag: 526bb5c5-35f7-4b23-8247-d7d99329cce9
+    summarizeBy: none
+    sourceColumn: MeasuresColumn
+
+  partition Measures = m
+    mode: import
+    source =
+      let
+        Source = #table({"MeasuresColumn"}, {{1}})
+      in
+        Source

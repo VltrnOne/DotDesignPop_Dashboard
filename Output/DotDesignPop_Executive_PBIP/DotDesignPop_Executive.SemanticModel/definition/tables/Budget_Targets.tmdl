@@ -1,0 +1,36 @@
+table 'Budget_Targets'
+  lineageTag: a46c3605-602c-46d9-a38c-80d9bd53cdd8
+
+  column 'Target_ID'
+    dataType: int64
+    lineageTag: f95afd59-3d13-4c40-b44f-775bd78f8f21
+    summarizeBy: none
+    sourceColumn: Target_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: c1b2dc03-f7da-4451-81a1-9167930613e7
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Target_Revenue'
+    dataType: double
+    lineageTag: 9245ff00-fa26-4fc4-a541-cc68f50e8641
+    summarizeBy: none
+    sourceColumn: Target_Revenue
+
+  column 'Target_Units'
+    dataType: int64
+    lineageTag: d6370eb6-e571-4ccb-aa79-fbde97f18eba
+    summarizeBy: none
+    sourceColumn: Target_Units
+
+  partition 'Budget_Targets' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Budget_Targets_Sheet = Source{[Item="Budget_Targets",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Budget_Targets_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

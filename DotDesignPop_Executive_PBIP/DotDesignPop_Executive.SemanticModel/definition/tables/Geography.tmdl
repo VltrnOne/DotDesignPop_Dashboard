@@ -1,0 +1,42 @@
+table 'Geography'
+  lineageTag: 3d8b93af-41b6-4dfc-ab8a-8239a968611d
+
+  column 'Geography_ID'
+    dataType: int64
+    lineageTag: 3900c908-5669-45ba-bd60-80391418ae3a
+    summarizeBy: none
+    sourceColumn: Geography_ID
+
+  column 'Region'
+    dataType: string
+    lineageTag: 6153c66b-77d6-428e-812c-d61e4de79814
+    summarizeBy: none
+    sourceColumn: Region
+
+  column 'Country'
+    dataType: string
+    lineageTag: 03db20cd-404c-4ca0-9eca-6cb1c094e6aa
+    summarizeBy: none
+    sourceColumn: Country
+
+  column 'State'
+    dataType: string
+    lineageTag: 9503567d-3dc4-425a-b5ca-68eea5b15f5a
+    summarizeBy: none
+    sourceColumn: State
+
+  column 'City'
+    dataType: string
+    lineageTag: 23b37983-77b9-4876-9ef2-1a6308949b3f
+    summarizeBy: none
+    sourceColumn: City
+
+  partition 'Geography' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Geography_Sheet = Source{[Item="Geography",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Geography_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

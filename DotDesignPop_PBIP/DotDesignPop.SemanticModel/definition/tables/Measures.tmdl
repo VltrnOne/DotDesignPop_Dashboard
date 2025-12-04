@@ -1,0 +1,125 @@
+table Measures
+	lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccccc
+
+	measure 'Total Revenue' = SUM('Performance_Over_Time'[Revenue])
+		formatString: \$#,##0.00
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc01
+
+	measure 'Total Net Price' = SUM('Sales_Transactions'[Net_Price])
+		formatString: \$#,##0.00
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc02
+
+	measure 'Total Unit Price' = SUM('Sales_Transactions'[Unit_Price])
+		formatString: \$#,##0.00
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc03
+
+	measure 'Total Unit Cost' = SUM('Sales_Transactions'[Unit_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc04
+
+	measure 'Total Discount' = SUM('Sales_Transactions'[Discount])
+		formatString: \$#,##0.00
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc05
+
+	measure 'Profit Margin %' = AVERAGE('Sales_Transactions'[Profit_Margin_Percent])
+		formatString: 0.00%
+		displayFolder: Revenue & Financial
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc06
+
+	measure 'Total Shipping Cost' = SUM('Shipments'[Shipping_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Shipments
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc07
+
+	measure 'Total Shipments' = COUNTROWS('Shipments')
+		formatString: #,##0
+		displayFolder: Shipments
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc08
+
+	measure 'Avg Delivery Rating' = AVERAGE('Shipments'[Delivery_Rating])
+		formatString: 0.00
+		displayFolder: Shipments
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc09
+
+	measure 'Total Service Cost' = SUM('Service_Records'[Total_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Service
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc10
+
+	measure 'Total Labor Cost' = SUM('Service_Records'[Labor_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Service
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc11
+
+	measure 'Total Parts Cost' = SUM('Service_Records'[Parts_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Service
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc12
+
+	measure 'Customer Satisfaction' = AVERAGE('Service_Records'[Customer_Satisfaction])
+		formatString: 0.00
+		displayFolder: Service
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc13
+
+	measure 'Service Completion Rate' =
+		DIVIDE(
+			COUNTROWS(FILTER('Service_Records', 'Service_Records'[Service_Status] = "Completed")),
+			COUNTROWS('Service_Records'),
+			0
+		)
+		formatString: 0.00%
+		displayFolder: Service
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc14
+
+	measure 'Total Job Value' = SUM('Jobs'[Job_Value])
+		formatString: \$#,##0.00
+		displayFolder: Jobs
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc15
+
+	measure 'Total Jobs' = COUNTROWS('Jobs')
+		formatString: #,##0
+		displayFolder: Jobs
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc16
+
+	measure 'Total Inventory Records' = COUNTROWS('Inventory')
+		formatString: #,##0
+		displayFolder: Inventory
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc17
+
+	measure 'Total Clients' = COUNTROWS('Clients')
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc18
+
+	measure 'Total Target Revenue' = SUM('Budget_Targets'[Target_Revenue])
+		formatString: \$#,##0.00
+		displayFolder: Budget
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc19
+
+	measure 'Total Budget Shipping Cost' = SUM('Budget_Targets'[Budget_Shipping_Cost])
+		formatString: \$#,##0.00
+		displayFolder: Budget
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc20
+
+	measure 'Revenue vs Target' = [Total Revenue] - [Total Target Revenue]
+		formatString: \$#,##0.00
+		displayFolder: Variance
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc21
+
+	measure 'Revenue Achievement %' = DIVIDE([Total Revenue], [Total Target Revenue], 0)
+		formatString: 0.00%
+		displayFolder: Variance
+		lineageTag: f2a3b4c5-cccc-cccc-cccc-cccccccccc22
+
+	partition Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table({"Column1"}, {})
+			in
+			    Source

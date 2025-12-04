@@ -1,0 +1,74 @@
+table Budget_Targets
+	lineageTag: c9d0e1f2-9999-9999-9999-999999999999
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999a
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999b
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Month_Name
+		dataType: string
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999c
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+	column Target_Shipments
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999d
+		summarizeBy: sum
+		sourceColumn: Target_Shipments
+
+	column Target_Revenue
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999e
+		summarizeBy: sum
+		sourceColumn: Target_Revenue
+
+	column Target_Service_Completion_Rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c9d0e1f2-9999-9999-9999-99999999999f
+		summarizeBy: average
+		sourceColumn: Target_Service_Completion_Rate
+
+	column Target_Customer_Satisfaction
+		dataType: double
+		formatString: 0.00
+		lineageTag: c9d0e1f2-9999-9999-9999-9999999999a0
+		summarizeBy: average
+		sourceColumn: Target_Customer_Satisfaction
+
+	column Budget_Shipping_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: c9d0e1f2-9999-9999-9999-9999999999a1
+		summarizeBy: sum
+		sourceColumn: Budget_Shipping_Cost
+
+	column Budget_Service_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: c9d0e1f2-9999-9999-9999-9999999999a2
+		summarizeBy: sum
+		sourceColumn: Budget_Service_Cost
+
+	partition Budget_Targets = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Budget_Targets_Sheet = Source{[Item="Budget_Targets",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Budget_Targets_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

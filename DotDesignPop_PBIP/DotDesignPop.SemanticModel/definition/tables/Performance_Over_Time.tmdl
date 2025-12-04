@@ -1,0 +1,75 @@
+table Performance_Over_Time
+	lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbbb
+
+	column Week_Ending
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbbc
+		summarizeBy: none
+		sourceColumn: Week_Ending
+
+	column Units_Shipped
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbbd
+		summarizeBy: sum
+		sourceColumn: Units_Shipped
+
+	column Units_Delivered
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbbe
+		summarizeBy: sum
+		sourceColumn: Units_Delivered
+
+	column Average_Delivery_Days
+		dataType: double
+		formatString: 0.00
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbbf
+		summarizeBy: average
+		sourceColumn: Average_Delivery_Days
+
+	column Service_Requests
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbc0
+		summarizeBy: sum
+		sourceColumn: Service_Requests
+
+	column Service_Completion_Rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbc1
+		summarizeBy: average
+		sourceColumn: Service_Completion_Rate
+
+	column Average_Service_Days
+		dataType: double
+		formatString: 0.00
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbc2
+		summarizeBy: average
+		sourceColumn: Average_Service_Days
+
+	column Customer_Satisfaction
+		dataType: double
+		formatString: 0.00
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbc3
+		summarizeBy: average
+		sourceColumn: Customer_Satisfaction
+
+	column Revenue
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: e1f2a3b4-bbbb-bbbb-bbbb-bbbbbbbbbbc4
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	partition Performance_Over_Time = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Performance_Over_Time_Sheet = Source{[Item="Performance_Over_Time",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Performance_Over_Time_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

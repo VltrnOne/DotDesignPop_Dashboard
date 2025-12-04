@@ -1,0 +1,60 @@
+table 'Date_Dimension'
+  lineageTag: a518ad34-47d0-4d27-9705-0901fc452f38
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: 37316deb-ad09-4959-8455-a7e57247743c
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Date'
+    dataType: dateTime
+    lineageTag: 394a543a-81ae-46a8-bfe0-9a3c7f6e3d92
+    summarizeBy: none
+    sourceColumn: Date
+
+  column 'Year'
+    dataType: int64
+    lineageTag: d5e49b8c-7e35-4152-99f4-930d8fed961e
+    summarizeBy: none
+    sourceColumn: Year
+
+  column 'Quarter'
+    dataType: string
+    lineageTag: 09288d7a-a329-4078-be61-0b697b2172bb
+    summarizeBy: none
+    sourceColumn: Quarter
+
+  column 'Month'
+    dataType: string
+    lineageTag: 12332a5d-10f7-4190-a613-5ebaa6e84487
+    summarizeBy: none
+    sourceColumn: Month
+
+  column 'MonthNum'
+    dataType: int64
+    lineageTag: d7e927fd-1fc2-4602-b879-4fad0fe13d75
+    summarizeBy: none
+    sourceColumn: MonthNum
+
+  column 'Week'
+    dataType: int64
+    lineageTag: 0da14ff4-f161-4897-bd1c-e055b38ebc57
+    summarizeBy: none
+    sourceColumn: Week
+
+  column 'DayOfWeek'
+    dataType: string
+    lineageTag: b604e511-2b1a-476b-9688-eed4908289d4
+    summarizeBy: none
+    sourceColumn: DayOfWeek
+
+  partition 'Date_Dimension' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Date_Dimension_Sheet = Source{[Item="Date_Dimension",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Date_Dimension_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

@@ -1,0 +1,67 @@
+table Geography
+	lineageTag: b2c3d4e5-2222-2222-2222-222222222222
+
+	column Location_ID
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222223
+		summarizeBy: none
+		sourceColumn: Location_ID
+
+	column City
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222224
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222225
+		summarizeBy: none
+		sourceColumn: State
+
+	column State_Code
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222226
+		summarizeBy: none
+		sourceColumn: State_Code
+
+	column Region
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222227
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Latitude
+		dataType: double
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222228
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		lineageTag: b2c3d4e5-2222-2222-2222-222222222229
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+	column Population
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b2c3d4e5-2222-2222-2222-22222222222a
+		summarizeBy: sum
+		sourceColumn: Population
+
+	column Market_Size
+		dataType: string
+		lineageTag: b2c3d4e5-2222-2222-2222-22222222222b
+		summarizeBy: none
+		sourceColumn: Market_Size
+
+	partition Geography = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Geography_Sheet = Source{[Item="Geography",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Geography_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

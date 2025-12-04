@@ -1,0 +1,54 @@
+table 'Sales_Transactions'
+  lineageTag: 17bec06b-082e-4b72-8a05-6accb691dc18
+
+  column 'Transaction_ID'
+    dataType: int64
+    lineageTag: 82f05152-a7ad-4f2e-8c48-a10e6564be81
+    summarizeBy: none
+    sourceColumn: Transaction_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: f1bdd7c9-6db9-4291-bdd7-42289cbf42f2
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Client_ID'
+    dataType: int64
+    lineageTag: 3f2280f6-fb1c-487e-b271-5dbe3b2d77fa
+    summarizeBy: none
+    sourceColumn: Client_ID
+
+  column 'SKU_ID'
+    dataType: int64
+    lineageTag: 45f6fff9-91f2-428d-ada0-1d34a216a4f8
+    summarizeBy: none
+    sourceColumn: SKU_ID
+
+  column 'Geography_ID'
+    dataType: int64
+    lineageTag: a894fb81-8df2-4488-b047-7f9de6e5bd13
+    summarizeBy: none
+    sourceColumn: Geography_ID
+
+  column 'Quantity'
+    dataType: int64
+    lineageTag: 94bb4a4c-233b-4b7d-adba-46ea87e8f54c
+    summarizeBy: none
+    sourceColumn: Quantity
+
+  column 'Net_Price'
+    dataType: double
+    lineageTag: 71090f0b-e254-4c3f-8f19-7517bf9e5937
+    summarizeBy: none
+    sourceColumn: Net_Price
+
+  partition 'Sales_Transactions' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Sales_Transactions_Sheet = Source{[Item="Sales_Transactions",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Sales_Transactions_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

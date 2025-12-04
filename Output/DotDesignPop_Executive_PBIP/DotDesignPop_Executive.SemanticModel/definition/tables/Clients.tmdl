@@ -1,0 +1,42 @@
+table 'Clients'
+  lineageTag: 68cae372-97a9-49e2-bf69-7a8d55afc0f5
+
+  column 'Client_ID'
+    dataType: int64
+    lineageTag: 5aeb82f8-6ab9-4571-984f-06d0109544d9
+    summarizeBy: none
+    sourceColumn: Client_ID
+
+  column 'Client_Name'
+    dataType: string
+    lineageTag: fe6afcbb-c317-4536-9d1d-50c0f68557a7
+    summarizeBy: none
+    sourceColumn: Client_Name
+
+  column 'Client_Type'
+    dataType: string
+    lineageTag: 3bd81a33-0abd-47ff-bad2-0d4be68b9440
+    summarizeBy: none
+    sourceColumn: Client_Type
+
+  column 'Geography_ID'
+    dataType: int64
+    lineageTag: c40e3202-fbac-4487-b00b-953fb20842cc
+    summarizeBy: none
+    sourceColumn: Geography_ID
+
+  column 'Customer_Satisfaction'
+    dataType: double
+    lineageTag: 00610c4a-238c-44c9-a6e3-0e844fd4846b
+    summarizeBy: none
+    sourceColumn: Customer_Satisfaction
+
+  partition 'Clients' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Clients_Sheet = Source{[Item="Clients",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Clients_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

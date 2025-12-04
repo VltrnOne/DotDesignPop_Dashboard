@@ -1,0 +1,1344 @@
+{
+  "name": "DotDesignPop Asset Intelligence Dashboard",
+  "pages": [
+    {
+      "name": "Executive_Summary",
+      "displayName": "Executive Summary",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "card",
+          "name": "kpi_Date_Dimension_Year",
+          "title": "Total Year",
+          "x": 20,
+          "y": 20,
+          "width": 200,
+          "height": 100,
+          "fields": {
+            "Values": [
+              "[Total Year]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Geography_Latitude",
+          "title": "Total Latitude",
+          "x": 240,
+          "y": 20,
+          "width": 200,
+          "height": 100,
+          "fields": {
+            "Values": [
+              "[Total Latitude]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_SKU_Master_Unit_Cost",
+          "title": "Total Unit Cost",
+          "x": 460,
+          "y": 20,
+          "width": 200,
+          "height": 100,
+          "fields": {
+            "Values": [
+              "[Total Unit Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Clients_Credit_Limit",
+          "title": "Total Credit Limit",
+          "x": 680,
+          "y": 20,
+          "width": 200,
+          "height": 100,
+          "fields": {
+            "Values": [
+              "[Total Credit Limit]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "lineChart",
+          "name": "trend_Date_Dimension",
+          "title": "Date Dimension Trend",
+          "x": 20,
+          "y": 140,
+          "width": 600,
+          "height": 300,
+          "fields": {
+            "Axis": [
+              "'Date_Dimension'[Date]"
+            ],
+            "Values": [
+              "[Total Year]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "clusteredBarChart",
+          "name": "category_breakdown",
+          "title": "Category Breakdown",
+          "x": 640,
+          "y": 140,
+          "width": 400,
+          "height": 300,
+          "fields": {},
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Date_Dimension",
+      "displayName": "Date Dimension",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Month_Name",
+          "title": "Month Name",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Date_Dimension'[Month_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Day_Name",
+          "title": "Day Name",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Date_Dimension'[Day_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Year",
+          "title": "Year",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Year]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Quarter",
+          "title": "Quarter",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Quarter]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Month",
+          "title": "Month",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Month]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Week",
+          "title": "Week",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Week]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Date_Dimension",
+          "title": "Date Dimension Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Date_Dimension'[Date]",
+              "'Date_Dimension'[Year]",
+              "'Date_Dimension'[Quarter]",
+              "'Date_Dimension'[Month]",
+              "'Date_Dimension'[Month_Name]",
+              "'Date_Dimension'[Week]",
+              "'Date_Dimension'[Day]",
+              "'Date_Dimension'[Day_Name]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Geography",
+      "displayName": "Geography",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Location_ID",
+          "title": "Location Id",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Geography'[Location_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_City",
+          "title": "City",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Geography'[City]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_State",
+          "title": "State",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Geography'[State]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Latitude",
+          "title": "Latitude",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Latitude]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Longitude",
+          "title": "Longitude",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Longitude]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Population",
+          "title": "Population",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Population]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Geography",
+          "title": "Geography Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Geography'[Location_ID]",
+              "'Geography'[City]",
+              "'Geography'[State]",
+              "'Geography'[State_Code]",
+              "'Geography'[Region]",
+              "'Geography'[Latitude]",
+              "'Geography'[Longitude]",
+              "'Geography'[Population]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "SKU_Master",
+      "displayName": "Sku Master",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_SKU_Code",
+          "title": "Sku Code",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'SKU_Master'[SKU_Code]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Product_Name",
+          "title": "Product Name",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'SKU_Master'[Product_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Category",
+          "title": "Category",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'SKU_Master'[Category]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Unit_Cost",
+          "title": "Unit Cost",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Unit Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Unit_Price",
+          "title": "Unit Price",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Unit Price]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Margin_Percent",
+          "title": "Margin Percent",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Margin Percent]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Warranty_Period_Days",
+          "title": "Warranty Period Days",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Warranty Period Days]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_SKU_Master",
+          "title": "Sku Master Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'SKU_Master'[SKU_Code]",
+              "'SKU_Master'[Product_Name]",
+              "'SKU_Master'[Category]",
+              "'SKU_Master'[Product_Line]",
+              "'SKU_Master'[Unit_Cost]",
+              "'SKU_Master'[Unit_Price]",
+              "'SKU_Master'[Margin_Percent]",
+              "'SKU_Master'[Warranty_Period_Days]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "displayName": "Clients",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_ID",
+          "title": "Client Id",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Clients'[Client_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_Name",
+          "title": "Client Name",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Clients'[Client_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_Type",
+          "title": "Client Type",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Clients'[Client_Type]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Credit_Limit",
+          "title": "Credit Limit",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Credit Limit]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Payment_Terms_Days",
+          "title": "Payment Terms Days",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Payment Terms Days]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Clients",
+          "title": "Clients Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Clients'[Client_ID]",
+              "'Clients'[Client_Name]",
+              "'Clients'[Client_Type]",
+              "'Clients'[Location_ID]",
+              "'Clients'[Account_Manager]",
+              "'Clients'[Credit_Limit]",
+              "'Clients'[Payment_Terms_Days]",
+              "'Clients'[Customer_Since]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "displayName": "Inventory",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_SKU_Code",
+          "title": "Sku Code",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Inventory'[SKU_Code]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Status",
+          "title": "Status",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Inventory'[Status]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Location",
+          "title": "Location",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Inventory'[Location]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Inventory",
+          "title": "Inventory Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Inventory'[Serial_Number]",
+              "'Inventory'[SKU_Code]",
+              "'Inventory'[Received_Date]",
+              "'Inventory'[Status]",
+              "'Inventory'[Outbound_Date]",
+              "'Inventory'[Location]",
+              "'Inventory'[Location_ID]",
+              "'Inventory'[Job_Number]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "displayName": "Shipments",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_SKU_Code",
+          "title": "Sku Code",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Shipments'[SKU_Code]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_ID",
+          "title": "Client Id",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Shipments'[Client_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_Name",
+          "title": "Client Name",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Shipments'[Client_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Shipping_Cost",
+          "title": "Shipping Cost",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Shipping Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Delivery_Rating",
+          "title": "Delivery Rating",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Delivery Rating]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Shipments",
+          "title": "Shipments Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Shipments'[Shipment_ID]",
+              "'Shipments'[Serial_Number]",
+              "'Shipments'[SKU_Code]",
+              "'Shipments'[Job_Number]",
+              "'Shipments'[Client_ID]",
+              "'Shipments'[Client_Name]",
+              "'Shipments'[Location_ID]",
+              "'Shipments'[Ship_Date]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Service_Records",
+      "displayName": "Service Records",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_SKU_Code",
+          "title": "Sku Code",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Service_Records'[SKU_Code]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Service_Status",
+          "title": "Service Status",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Service_Records'[Service_Status]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Issue_Type",
+          "title": "Issue Type",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Service_Records'[Issue_Type]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Labor_Hours",
+          "title": "Labor Hours",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Labor Hours]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Labor_Cost",
+          "title": "Labor Cost",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Labor Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Parts_Cost",
+          "title": "Parts Cost",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Parts Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Total_Cost",
+          "title": "Total Cost",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Total Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Service_Records",
+          "title": "Service Records Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Service_Records'[Service_ID]",
+              "'Service_Records'[Serial_Number]",
+              "'Service_Records'[SKU_Code]",
+              "'Service_Records'[Service_Request_Date]",
+              "'Service_Records'[Service_Status]",
+              "'Service_Records'[Issue_Type]",
+              "'Service_Records'[Priority]",
+              "'Service_Records'[Warranty_Status]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "displayName": "Jobs",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_ID",
+          "title": "Client Id",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Jobs'[Client_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_Name",
+          "title": "Client Name",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Jobs'[Client_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Location_ID",
+          "title": "Location Id",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Jobs'[Location_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Units_Ordered",
+          "title": "Units Ordered",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Units Ordered]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Job_Value",
+          "title": "Job Value",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Job Value]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Jobs",
+          "title": "Jobs Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Jobs'[Job_Number]",
+              "'Jobs'[Client_ID]",
+              "'Jobs'[Client_Name]",
+              "'Jobs'[Location_ID]",
+              "'Jobs'[Job_Description]",
+              "'Jobs'[Units_Ordered]",
+              "'Jobs'[Order_Date]",
+              "'Jobs'[Target_Delivery]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Budget_Targets",
+      "displayName": "Budget Targets",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Month_Name",
+          "title": "Month Name",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Budget_Targets'[Month_Name]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Year",
+          "title": "Year",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Year]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Month",
+          "title": "Month",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Month]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Target_Shipments",
+          "title": "Target Shipments",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Target Shipments]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Target_Revenue",
+          "title": "Target Revenue",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Target Revenue]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Budget_Targets",
+          "title": "Budget Targets Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Budget_Targets'[Year]",
+              "'Budget_Targets'[Month]",
+              "'Budget_Targets'[Month_Name]",
+              "'Budget_Targets'[Target_Shipments]",
+              "'Budget_Targets'[Target_Revenue]",
+              "'Budget_Targets'[Target_Service_Completion_Rate]",
+              "'Budget_Targets'[Target_Customer_Satisfaction]",
+              "'Budget_Targets'[Budget_Shipping_Cost]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Sales_Transactions",
+      "displayName": "Sales Transactions",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "slicer",
+          "name": "slicer_SKU_Code",
+          "title": "Sku Code",
+          "x": 20,
+          "y": 20,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Sales_Transactions'[SKU_Code]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Client_ID",
+          "title": "Client Id",
+          "x": 20,
+          "y": 180,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Sales_Transactions'[Client_ID]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "slicer",
+          "name": "slicer_Payment_Method",
+          "title": "Payment Method",
+          "x": 20,
+          "y": 340,
+          "width": 180,
+          "height": 140,
+          "fields": {
+            "Field": [
+              "'Sales_Transactions'[Payment_Method]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Unit_Price",
+          "title": "Unit Price",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Unit Price]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Discount",
+          "title": "Discount",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Discount]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Net_Price",
+          "title": "Net Price",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Net Price]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Unit_Cost",
+          "title": "Unit Cost",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Unit Cost]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Sales_Transactions",
+          "title": "Sales Transactions Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Sales_Transactions'[Transaction_ID]",
+              "'Sales_Transactions'[Shipment_ID]",
+              "'Sales_Transactions'[Serial_Number]",
+              "'Sales_Transactions'[SKU_Code]",
+              "'Sales_Transactions'[Client_ID]",
+              "'Sales_Transactions'[Transaction_Date]",
+              "'Sales_Transactions'[Unit_Price]",
+              "'Sales_Transactions'[Discount]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    },
+    {
+      "name": "Performance_Over_Time",
+      "displayName": "Performance Over Time",
+      "width": 1280,
+      "height": 720,
+      "background": "#F0F4F8",
+      "visuals": [
+        {
+          "visual_type": "card",
+          "name": "kpi_Units_Shipped",
+          "title": "Units Shipped",
+          "x": 220,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Units Shipped]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Units_Delivered",
+          "title": "Units Delivered",
+          "x": 420,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Units Delivered]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Average_Delivery_Days",
+          "title": "Average Delivery Days",
+          "x": 620,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Average Delivery Days]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "card",
+          "name": "kpi_Service_Requests",
+          "title": "Service Requests",
+          "x": 820,
+          "y": 20,
+          "width": 180,
+          "height": 90,
+          "fields": {
+            "Values": [
+              "[Total Service Requests]"
+            ]
+          },
+          "filters": []
+        },
+        {
+          "visual_type": "tableEx",
+          "name": "table_Performance_Over_Time",
+          "title": "Performance Over Time Details",
+          "x": 220,
+          "y": 130,
+          "width": 800,
+          "height": 350,
+          "fields": {
+            "Values": [
+              "'Performance_Over_Time'[Week_Ending]",
+              "'Performance_Over_Time'[Units_Shipped]",
+              "'Performance_Over_Time'[Units_Delivered]",
+              "'Performance_Over_Time'[Average_Delivery_Days]",
+              "'Performance_Over_Time'[Service_Requests]",
+              "'Performance_Over_Time'[Service_Completion_Rate]",
+              "'Performance_Over_Time'[Average_Service_Days]",
+              "'Performance_Over_Time'[Customer_Satisfaction]"
+            ]
+          },
+          "filters": []
+        }
+      ]
+    }
+  ]
+}

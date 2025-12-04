@@ -1,0 +1,90 @@
+table Sales_Transactions
+	lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaaa
+
+	column Transaction_ID
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaab
+		summarizeBy: none
+		sourceColumn: Transaction_ID
+
+	column Shipment_ID
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaac
+		summarizeBy: none
+		sourceColumn: Shipment_ID
+
+	column Serial_Number
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaad
+		summarizeBy: none
+		sourceColumn: Serial_Number
+
+	column SKU_Code
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaae
+		summarizeBy: none
+		sourceColumn: SKU_Code
+
+	column Client_ID
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaaaf
+		summarizeBy: none
+		sourceColumn: Client_ID
+
+	column Transaction_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab0
+		summarizeBy: none
+		sourceColumn: Transaction_Date
+
+	column Unit_Price
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab1
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+	column Discount
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab2
+		summarizeBy: sum
+		sourceColumn: Discount
+
+	column Net_Price
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab3
+		summarizeBy: sum
+		sourceColumn: Net_Price
+
+	column Unit_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab4
+		summarizeBy: sum
+		sourceColumn: Unit_Cost
+
+	column Profit_Margin_Percent
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab5
+		summarizeBy: average
+		sourceColumn: Profit_Margin_Percent
+
+	column Payment_Method
+		dataType: string
+		lineageTag: d0e1f2a3-aaaa-aaaa-aaaa-aaaaaaaaaab6
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+	partition Sales_Transactions = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Sales_Transactions_Sheet = Source{[Item="Sales_Transactions",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Sales_Transactions_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

@@ -1,0 +1,53 @@
+{
+  "name": "DotDesignPop",
+  "dataColors": [
+    "#00a1e4",
+    "#131515",
+    "#FFD400",
+    "#A1EF8B",
+    "#DB2B39",
+    "#152860",
+    "#104547"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#131515",
+  "tableAccent": "#00a1e4",
+  "good": "#A1EF8B",
+  "neutral": "#FFD400",
+  "bad": "#DB2B39",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#131515"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#131515"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#131515"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Light",
+      "color": "#00a1e4"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"solid": {"color": "#FFFFFF"}}],
+        "border": [{"solid": {"color": "#E0E0E0"}}],
+        "visualHeader": [{"foreground": {"solid": {"color": "#131515"}}}]
+      }
+    },
+    "card": {
+      "*": {
+        "background": [{"solid": {"color": "#FFFFFF"}}],
+        "*": {
+          "fontFamily": "Segoe UI"
+        }
+      }
+    }
+  }
+}

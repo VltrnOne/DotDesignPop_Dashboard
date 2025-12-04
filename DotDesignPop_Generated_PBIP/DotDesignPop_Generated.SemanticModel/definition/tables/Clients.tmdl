@@ -1,0 +1,12 @@
+table 'Clients'
+  lineageTag: e8d66e35-b232-48d0-98bb-74cb802927b2
+
+  partition 'Clients' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Clients_Sheet = Source{[Item="Clients",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Clients_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

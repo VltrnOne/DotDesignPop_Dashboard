@@ -1,0 +1,519 @@
+// =================================================
+// DAX Measures for DotDesignPop Asset Intelligence Dashboard
+// Generated: 2025-12-04 01:31:24
+// =================================================
+
+
+// === Date_Dimension Measures ===
+
+// Count of Month Name
+Count of Month Name = DISTINCTCOUNT('Date_Dimension'[Month_Name])
+// Format: #,##0
+
+// Count of Day Name
+Count of Day Name = DISTINCTCOUNT('Date_Dimension'[Day_Name])
+// Format: #,##0
+
+// Total Date Dimension Records
+Total Date Dimension Records = COUNTROWS('Date_Dimension')
+// Format: #,##0
+
+
+// === Geography Measures ===
+
+// Count of Location Id
+Count of Location Id = DISTINCTCOUNT('Geography'[Location_ID])
+// Format: #,##0
+
+// Count of City
+Count of City = DISTINCTCOUNT('Geography'[City])
+// Format: #,##0
+
+// Count of State
+Count of State = DISTINCTCOUNT('Geography'[State])
+// Format: #,##0
+
+// Count of State Code
+Count of State Code = DISTINCTCOUNT('Geography'[State_Code])
+// Format: #,##0
+
+// Count of Region
+Count of Region = DISTINCTCOUNT('Geography'[Region])
+// Format: #,##0
+
+// Latitude %
+Latitude % = AVERAGE('Geography'[Latitude])
+// Format: 0.0%
+
+// Count of Market Size
+Count of Market Size = DISTINCTCOUNT('Geography'[Market_Size])
+// Format: #,##0
+
+// Total Geography Records
+Total Geography Records = COUNTROWS('Geography')
+// Format: #,##0
+
+
+// === SKU_Master Measures ===
+
+// Count of Sku Code
+Count of Sku Code = DISTINCTCOUNT('SKU_Master'[SKU_Code])
+// Format: #,##0
+
+// Count of Product Name
+Count of Product Name = DISTINCTCOUNT('SKU_Master'[Product_Name])
+// Format: #,##0
+
+// Count of Category
+Count of Category = DISTINCTCOUNT('SKU_Master'[Category])
+// Format: #,##0
+
+// Count of Product Line
+Count of Product Line = DISTINCTCOUNT('SKU_Master'[Product_Line])
+// Format: #,##0
+
+// Total Unit Cost
+Total Unit Cost = SUM('SKU_Master'[Unit_Cost])
+// Format: $#,##0.00
+
+// Total Unit Price
+Total Unit Price = SUM('SKU_Master'[Unit_Price])
+// Format: $#,##0.00
+
+// Avg Unit Price
+Avg Unit Price = AVERAGE('SKU_Master'[Unit_Price])
+// Format: $#,##0.00
+
+// Margin Percent %
+Margin Percent % = AVERAGE('SKU_Master'[Margin_Percent])
+// Format: 0.0%
+
+// Count of Dimensions Cm
+Count of Dimensions Cm = DISTINCTCOUNT('SKU_Master'[Dimensions_CM])
+// Format: #,##0
+
+// Count of Energy Rating
+Count of Energy Rating = DISTINCTCOUNT('SKU_Master'[Energy_Rating])
+// Format: #,##0
+
+// Total Sku Master Records
+Total Sku Master Records = COUNTROWS('SKU_Master')
+// Format: #,##0
+
+
+// === Clients Measures ===
+
+// Count of Client Id
+Count of Client Id = DISTINCTCOUNT('Clients'[Client_ID])
+// Format: #,##0
+
+// Count of Client Name
+Count of Client Name = DISTINCTCOUNT('Clients'[Client_Name])
+// Format: #,##0
+
+// Count of Client Type
+Count of Client Type = DISTINCTCOUNT('Clients'[Client_Type])
+// Format: #,##0
+
+// Count of Location Id
+Count of Location Id = DISTINCTCOUNT('Clients'[Location_ID])
+// Format: #,##0
+
+// Count of Account Manager
+Count of Account Manager = DISTINCTCOUNT('Clients'[Account_Manager])
+// Format: #,##0
+
+// Total Payment Terms Days
+Total Payment Terms Days = SUM('Clients'[Payment_Terms_Days])
+// Format: $#,##0.00
+
+// Payment Terms Days YoY %
+Payment Terms Days YoY % = VAR CurrentValue = SUM('Clients'[Payment_Terms_Days])
+VAR PreviousValue = CALCULATE(SUM('Clients'[Payment_Terms_Days]), SAMEPERIODLASTYEAR('Clients'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Count of Vip Status
+Count of Vip Status = DISTINCTCOUNT('Clients'[VIP_Status])
+// Format: #,##0
+
+// Total Clients Records
+Total Clients Records = COUNTROWS('Clients')
+// Format: #,##0
+
+
+// === Inventory Measures ===
+
+// Count of Sku Code
+Count of Sku Code = DISTINCTCOUNT('Inventory'[SKU_Code])
+// Format: #,##0
+
+// Count of Status
+Count of Status = DISTINCTCOUNT('Inventory'[Status])
+// Format: #,##0
+
+// Count of Location
+Count of Location = DISTINCTCOUNT('Inventory'[Location])
+// Format: #,##0
+
+// Count of Location Id
+Count of Location Id = DISTINCTCOUNT('Inventory'[Location_ID])
+// Format: #,##0
+
+// Count of Condition
+Count of Condition = DISTINCTCOUNT('Inventory'[Condition])
+// Format: #,##0
+
+// Total Inventory Records
+Total Inventory Records = COUNTROWS('Inventory')
+// Format: #,##0
+
+
+// === Shipments Measures ===
+
+// Count of Sku Code
+Count of Sku Code = DISTINCTCOUNT('Shipments'[SKU_Code])
+// Format: #,##0
+
+// Count of Client Id
+Count of Client Id = DISTINCTCOUNT('Shipments'[Client_ID])
+// Format: #,##0
+
+// Count of Client Name
+Count of Client Name = DISTINCTCOUNT('Shipments'[Client_Name])
+// Format: #,##0
+
+// Count of Location Id
+Count of Location Id = DISTINCTCOUNT('Shipments'[Location_ID])
+// Format: #,##0
+
+// Count of Shipment Type
+Count of Shipment Type = DISTINCTCOUNT('Shipments'[Shipment_Type])
+// Format: #,##0
+
+// Count of Delivery Status
+Count of Delivery Status = DISTINCTCOUNT('Shipments'[Delivery_Status])
+// Format: #,##0
+
+// Count of Carrier
+Count of Carrier = DISTINCTCOUNT('Shipments'[Carrier])
+// Format: #,##0
+
+// Count of Tracking Number
+Count of Tracking Number = DISTINCTCOUNT('Shipments'[Tracking_Number])
+// Format: #,##0
+
+// Total Shipping Cost
+Total Shipping Cost = SUM('Shipments'[Shipping_Cost])
+// Format: $#,##0.00
+
+// Shipping Cost YoY %
+Shipping Cost YoY % = VAR CurrentValue = SUM('Shipments'[Shipping_Cost])
+VAR PreviousValue = CALCULATE(SUM('Shipments'[Shipping_Cost]), SAMEPERIODLASTYEAR('Shipments'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Count of Pod Received
+Count of Pod Received = DISTINCTCOUNT('Shipments'[POD_Received])
+// Format: #,##0
+
+// Avg Delivery Rating
+Avg Delivery Rating = AVERAGE('Shipments'[Delivery_Rating])
+// Format: #,##0.00
+
+// Delivery Rating %
+Delivery Rating % = AVERAGE('Shipments'[Delivery_Rating])
+// Format: 0.0%
+
+// Total Shipments Records
+Total Shipments Records = COUNTROWS('Shipments')
+// Format: #,##0
+
+
+// === Service_Records Measures ===
+
+// Count of Service Id
+Count of Service Id = DISTINCTCOUNT('Service_Records'[Service_ID])
+// Format: #,##0
+
+// Count of Serial Number
+Count of Serial Number = DISTINCTCOUNT('Service_Records'[Serial_Number])
+// Format: #,##0
+
+// Count of Sku Code
+Count of Sku Code = DISTINCTCOUNT('Service_Records'[SKU_Code])
+// Format: #,##0
+
+// Count of Service Status
+Count of Service Status = DISTINCTCOUNT('Service_Records'[Service_Status])
+// Format: #,##0
+
+// Count of Issue Type
+Count of Issue Type = DISTINCTCOUNT('Service_Records'[Issue_Type])
+// Format: #,##0
+
+// Count of Priority
+Count of Priority = DISTINCTCOUNT('Service_Records'[Priority])
+// Format: #,##0
+
+// Count of Warranty Status
+Count of Warranty Status = DISTINCTCOUNT('Service_Records'[Warranty_Status])
+// Format: #,##0
+
+// Count of Technician Assigned
+Count of Technician Assigned = DISTINCTCOUNT('Service_Records'[Technician_Assigned])
+// Format: #,##0
+
+// Labor Hours %
+Labor Hours % = AVERAGE('Service_Records'[Labor_Hours])
+// Format: 0.0%
+
+// Total Labor Cost
+Total Labor Cost = SUM('Service_Records'[Labor_Cost])
+// Format: $#,##0.00
+
+// Labor Cost YoY %
+Labor Cost YoY % = VAR CurrentValue = SUM('Service_Records'[Labor_Cost])
+VAR PreviousValue = CALCULATE(SUM('Service_Records'[Labor_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Total Parts Cost
+Total Parts Cost = SUM('Service_Records'[Parts_Cost])
+// Format: $#,##0.00
+
+// Parts Cost YoY %
+Parts Cost YoY % = VAR CurrentValue = SUM('Service_Records'[Parts_Cost])
+VAR PreviousValue = CALCULATE(SUM('Service_Records'[Parts_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Total Total Cost
+Total Total Cost = SUM('Service_Records'[Total_Cost])
+// Format: $#,##0.00
+
+// Total Cost YoY %
+Total Cost YoY % = VAR CurrentValue = SUM('Service_Records'[Total_Cost])
+VAR PreviousValue = CALCULATE(SUM('Service_Records'[Total_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Count of Escalated To Ddp
+Count of Escalated To Ddp = DISTINCTCOUNT('Service_Records'[Escalated_to_DDP])
+// Format: #,##0
+
+// Customer Satisfaction %
+Customer Satisfaction % = AVERAGE('Service_Records'[Customer_Satisfaction])
+// Format: 0.0%
+
+// Total Service Records Records
+Total Service Records Records = COUNTROWS('Service_Records')
+// Format: #,##0
+
+
+// === Jobs Measures ===
+
+// Count of Job Number
+Count of Job Number = DISTINCTCOUNT('Jobs'[Job_Number])
+// Format: #,##0
+
+// Count of Client Id
+Count of Client Id = DISTINCTCOUNT('Jobs'[Client_ID])
+// Format: #,##0
+
+// Count of Client Name
+Count of Client Name = DISTINCTCOUNT('Jobs'[Client_Name])
+// Format: #,##0
+
+// Count of Location Id
+Count of Location Id = DISTINCTCOUNT('Jobs'[Location_ID])
+// Format: #,##0
+
+// Count of Job Description
+Count of Job Description = DISTINCTCOUNT('Jobs'[Job_Description])
+// Format: #,##0
+
+// Count of Job Status
+Count of Job Status = DISTINCTCOUNT('Jobs'[Job_Status])
+// Format: #,##0
+
+// Count of Project Manager
+Count of Project Manager = DISTINCTCOUNT('Jobs'[Project_Manager])
+// Format: #,##0
+
+// Total Job Value
+Total Job Value = SUM('Jobs'[Job_Value])
+// Format: $#,##0.00
+
+// Job Value YoY %
+Job Value YoY % = VAR CurrentValue = SUM('Jobs'[Job_Value])
+VAR PreviousValue = CALCULATE(SUM('Jobs'[Job_Value]), SAMEPERIODLASTYEAR('Jobs'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Count of Payment Status
+Count of Payment Status = DISTINCTCOUNT('Jobs'[Payment_Status])
+// Format: #,##0
+
+// Total Jobs Records
+Total Jobs Records = COUNTROWS('Jobs')
+// Format: #,##0
+
+
+// === Budget_Targets Measures ===
+
+// Count of Month Name
+Count of Month Name = DISTINCTCOUNT('Budget_Targets'[Month_Name])
+// Format: #,##0
+
+// Total Target Revenue
+Total Target Revenue = SUM('Budget_Targets'[Target_Revenue])
+// Format: $#,##0.00
+
+// Avg Target Service Completion Rate
+Avg Target Service Completion Rate = AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])
+// Format: #,##0.00
+
+// Target Service Completion Rate %
+Target Service Completion Rate % = AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])
+// Format: 0.0%
+
+// Target Customer Satisfaction %
+Target Customer Satisfaction % = AVERAGE('Budget_Targets'[Target_Customer_Satisfaction])
+// Format: 0.0%
+
+// Total Budget Shipping Cost
+Total Budget Shipping Cost = SUM('Budget_Targets'[Budget_Shipping_Cost])
+// Format: $#,##0.00
+
+// Total Budget Service Cost
+Total Budget Service Cost = SUM('Budget_Targets'[Budget_Service_Cost])
+// Format: $#,##0.00
+
+// Total Budget Targets Records
+Total Budget Targets Records = COUNTROWS('Budget_Targets')
+// Format: #,##0
+
+
+// === Sales_Transactions Measures ===
+
+// Count of Transaction Id
+Count of Transaction Id = DISTINCTCOUNT('Sales_Transactions'[Transaction_ID])
+// Format: #,##0
+
+// Count of Shipment Id
+Count of Shipment Id = DISTINCTCOUNT('Sales_Transactions'[Shipment_ID])
+// Format: #,##0
+
+// Count of Serial Number
+Count of Serial Number = DISTINCTCOUNT('Sales_Transactions'[Serial_Number])
+// Format: #,##0
+
+// Count of Sku Code
+Count of Sku Code = DISTINCTCOUNT('Sales_Transactions'[SKU_Code])
+// Format: #,##0
+
+// Count of Client Id
+Count of Client Id = DISTINCTCOUNT('Sales_Transactions'[Client_ID])
+// Format: #,##0
+
+// Total Unit Price
+Total Unit Price = SUM('Sales_Transactions'[Unit_Price])
+// Format: $#,##0.00
+
+// Unit Price YoY %
+Unit Price YoY % = VAR CurrentValue = SUM('Sales_Transactions'[Unit_Price])
+VAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Avg Unit Price
+Avg Unit Price = AVERAGE('Sales_Transactions'[Unit_Price])
+// Format: $#,##0.00
+
+// Total Discount
+Total Discount = SUM('Sales_Transactions'[Discount])
+// Format: #,##0
+
+// Discount YoY %
+Discount YoY % = VAR CurrentValue = SUM('Sales_Transactions'[Discount])
+VAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Discount]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Total Net Price
+Total Net Price = SUM('Sales_Transactions'[Net_Price])
+// Format: $#,##0.00
+
+// Net Price YoY %
+Net Price YoY % = VAR CurrentValue = SUM('Sales_Transactions'[Net_Price])
+VAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Net_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Avg Net Price
+Avg Net Price = AVERAGE('Sales_Transactions'[Net_Price])
+// Format: $#,##0.00
+
+// Total Unit Cost
+Total Unit Cost = SUM('Sales_Transactions'[Unit_Cost])
+// Format: $#,##0.00
+
+// Unit Cost YoY %
+Unit Cost YoY % = VAR CurrentValue = SUM('Sales_Transactions'[Unit_Cost])
+VAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Cost]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Profit Margin Percent %
+Profit Margin Percent % = AVERAGE('Sales_Transactions'[Profit_Margin_Percent])
+// Format: 0.0%
+
+// Count of Payment Method
+Count of Payment Method = DISTINCTCOUNT('Sales_Transactions'[Payment_Method])
+// Format: #,##0
+
+// Count of Invoice Status
+Count of Invoice Status = DISTINCTCOUNT('Sales_Transactions'[Invoice_Status])
+// Format: #,##0
+
+// Total Sales Transactions Records
+Total Sales Transactions Records = COUNTROWS('Sales_Transactions')
+// Format: #,##0
+
+
+// === Performance_Over_Time Measures ===
+
+// Average Delivery Days %
+Average Delivery Days % = AVERAGE('Performance_Over_Time'[Average_Delivery_Days])
+// Format: 0.0%
+
+// Avg Service Completion Rate
+Avg Service Completion Rate = AVERAGE('Performance_Over_Time'[Service_Completion_Rate])
+// Format: #,##0.00
+
+// Service Completion Rate %
+Service Completion Rate % = AVERAGE('Performance_Over_Time'[Service_Completion_Rate])
+// Format: 0.0%
+
+// Average Service Days %
+Average Service Days % = AVERAGE('Performance_Over_Time'[Average_Service_Days])
+// Format: 0.0%
+
+// Customer Satisfaction %
+Customer Satisfaction % = AVERAGE('Performance_Over_Time'[Customer_Satisfaction])
+// Format: 0.0%
+
+// Total Revenue
+Total Revenue = SUM('Performance_Over_Time'[Revenue])
+// Format: $#,##0.00
+
+// Revenue YoY %
+Revenue YoY % = VAR CurrentValue = SUM('Performance_Over_Time'[Revenue])
+VAR PreviousValue = CALCULATE(SUM('Performance_Over_Time'[Revenue]), SAMEPERIODLASTYEAR('Performance_Over_Time'[Date]))
+RETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)
+// Format: 0.0%
+
+// Total Performance Over Time Records
+Total Performance Over Time Records = COUNTROWS('Performance_Over_Time')
+// Format: #,##0

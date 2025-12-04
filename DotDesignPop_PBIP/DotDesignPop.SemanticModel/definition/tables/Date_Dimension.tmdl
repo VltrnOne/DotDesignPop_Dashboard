@@ -1,0 +1,66 @@
+table Date_Dimension
+	lineageTag: a1b2c3d4-1111-1111-1111-111111111111
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111112
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111113
+		summarizeBy: sum
+		sourceColumn: Year
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111114
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111115
+		summarizeBy: sum
+		sourceColumn: Month
+
+	column Month_Name
+		dataType: string
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111116
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111117
+		summarizeBy: sum
+		sourceColumn: Week
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111118
+		summarizeBy: sum
+		sourceColumn: Day
+
+	column Day_Name
+		dataType: string
+		lineageTag: a1b2c3d4-1111-1111-1111-111111111119
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+	partition Date_Dimension = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Date_Dimension_Sheet = Source{[Item="Date_Dimension",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Date_Dimension_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

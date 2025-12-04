@@ -1,0 +1,44 @@
+{
+  "name": "DotDesignPop Brand Theme",
+  "dataColors": [
+    "#00a1e4",
+    "#131515",
+    "#FFD400",
+    "#A1EF8B",
+    "#DB2B39",
+    "#152860",
+    "#104547"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#131515",
+  "tableAccent": "#00a1e4",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "solid": {
+              "color": "#FFFFFF"
+            }
+          }
+        ],
+        "border": [
+          {
+            "solid": {
+              "color": "#F4F4F4"
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#131515"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

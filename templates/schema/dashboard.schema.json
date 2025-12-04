@@ -1,0 +1,362 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dotdesignpop.com/schemas/dashboard.schema.json",
+  "title": "Power BI Dashboard Definition",
+  "description": "JSON schema for defining Power BI dashboards - layout, visuals, and data bindings",
+  "type": "object",
+  "required": ["name", "version", "theme", "pages"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name for the dashboard"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of this dashboard definition"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the dashboard purpose"
+    },
+    "theme": {
+      "$ref": "#/definitions/theme"
+    },
+    "canvas": {
+      "$ref": "#/definitions/canvas"
+    },
+    "dataModel": {
+      "$ref": "#/definitions/dataModel"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/page"
+      },
+      "minItems": 1
+    },
+    "navigation": {
+      "$ref": "#/definitions/navigation"
+    }
+  },
+  "definitions": {
+    "theme": {
+      "type": "object",
+      "required": ["name", "colors"],
+      "properties": {
+        "name": {"type": "string"},
+        "colors": {
+          "type": "object",
+          "properties": {
+            "primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "primaryLight": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "primaryLighter": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "surface": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "textPrimary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "textSecondary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "good": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "neutral": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+            "bad": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+          },
+          "required": ["primary"]
+        },
+        "dataColors": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+        },
+        "typography": {
+          "type": "object",
+          "properties": {
+            "titleFont": {"type": "string"},
+            "bodyFont": {"type": "string"},
+            "titleSize": {"type": "number"},
+            "bodySize": {"type": "number"}
+          }
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {"type": "integer", "default": 1280},
+        "height": {"type": "integer", "default": 720},
+        "gridSize": {"type": "integer", "default": 10}
+      }
+    },
+    "dataModel": {
+      "type": "object",
+      "description": "Semantic model definition - tables, measures, relationships",
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/table"}
+        },
+        "measures": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/measure"}
+        },
+        "relationships": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/relationship"}
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "sourceSheet": {"type": "string"},
+        "isDateTable": {"type": "boolean", "default": false},
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "type": {"enum": ["string", "int64", "double", "dateTime", "boolean"]},
+              "format": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "required": ["name", "expression"],
+      "properties": {
+        "name": {"type": "string"},
+        "expression": {"type": "string"},
+        "displayFolder": {"type": "string"},
+        "formatString": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": {
+          "type": "object",
+          "properties": {
+            "table": {"type": "string"},
+            "column": {"type": "string"}
+          }
+        },
+        "to": {
+          "type": "object",
+          "properties": {
+            "table": {"type": "string"},
+            "column": {"type": "string"}
+          }
+        },
+        "isActive": {"type": "boolean", "default": true},
+        "crossFilterDirection": {"enum": ["single", "both"], "default": "single"}
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["name", "displayName", "visuals"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"},
+        "displayName": {"type": "string"},
+        "background": {"type": "string"},
+        "visuals": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/visual"}
+        }
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["type", "position"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {
+          "enum": [
+            "card", "multiRowCard",
+            "table", "matrix",
+            "clusteredBar", "clusteredColumn", "stackedBar", "stackedColumn",
+            "line", "area", "combo",
+            "pie", "donut", "treemap", "funnel",
+            "gauge", "kpi",
+            "slicer", "dateSlicer",
+            "map", "filledMap",
+            "textbox", "image", "shape",
+            "button", "bookmark"
+          ]
+        },
+        "position": {
+          "type": "object",
+          "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "width": {"type": "number"},
+            "height": {"type": "number"}
+          }
+        },
+        "title": {"type": "string"},
+        "subtitle": {"type": "string"},
+        "showTitle": {"type": "boolean", "default": true},
+        "data": {
+          "$ref": "#/definitions/visualData"
+        },
+        "formatting": {
+          "$ref": "#/definitions/visualFormatting"
+        },
+        "interactions": {
+          "type": "object",
+          "properties": {
+            "drillthrough": {"type": "boolean"},
+            "crossFilter": {"type": "boolean"},
+            "crossHighlight": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "visualData": {
+      "type": "object",
+      "description": "Data bindings for the visual",
+      "properties": {
+        "category": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Category/dimension fields (Table.Column format)"
+        },
+        "values": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Value/measure fields (Table.Measure format)"
+        },
+        "legend": {
+          "type": "string",
+          "description": "Legend field"
+        },
+        "tooltips": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "rows": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Row fields for matrix"
+        },
+        "columns": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Column fields for matrix"
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {"type": "string"},
+              "operator": {"enum": ["equals", "notEquals", "greaterThan", "lessThan", "contains", "startsWith", "in"]},
+              "value": {}
+            }
+          }
+        },
+        "topN": {
+          "type": "object",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "count": {"type": "integer"},
+            "by": {"type": "string"}
+          }
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "field": {"type": "string"},
+            "direction": {"enum": ["asc", "desc"]}
+          }
+        }
+      }
+    },
+    "visualFormatting": {
+      "type": "object",
+      "description": "Visual-specific formatting options",
+      "properties": {
+        "background": {
+          "type": "object",
+          "properties": {
+            "color": {"type": "string"},
+            "transparency": {"type": "number", "minimum": 0, "maximum": 100}
+          }
+        },
+        "border": {
+          "type": "object",
+          "properties": {
+            "show": {"type": "boolean"},
+            "color": {"type": "string"},
+            "radius": {"type": "number"}
+          }
+        },
+        "shadow": {"type": "boolean"},
+        "dataLabels": {
+          "type": "object",
+          "properties": {
+            "show": {"type": "boolean"},
+            "color": {"type": "string"},
+            "fontSize": {"type": "number"},
+            "position": {"enum": ["inside", "outside", "auto"]}
+          }
+        },
+        "legend": {
+          "type": "object",
+          "properties": {
+            "show": {"type": "boolean"},
+            "position": {"enum": ["top", "bottom", "left", "right"]}
+          }
+        },
+        "conditionalFormatting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {"type": "string"},
+              "type": {"enum": ["colorScale", "dataBar", "icons", "rules"]},
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "condition": {"type": "string"},
+                    "color": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "description": "Left navigation panel configuration",
+      "properties": {
+        "show": {"type": "boolean", "default": true},
+        "width": {"type": "number", "default": 120},
+        "position": {"enum": ["left", "top"], "default": "left"},
+        "style": {
+          "type": "object",
+          "properties": {
+            "background": {"type": "string"},
+            "activeColor": {"type": "string"},
+            "textColor": {"type": "string"}
+          }
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "url": {"type": "string"},
+            "position": {"enum": ["top", "bottom"]}
+          }
+        }
+      }
+    }
+  }
+}

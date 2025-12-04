@@ -1,0 +1,405 @@
+{
+  "$schema": "../schema/dashboard.schema.json",
+  "name": "DotDesignPop_Executive",
+  "version": "1.0.0",
+  "description": "DotDesignPop Executive Dashboard - Revenue, Operations, and Performance Analytics",
+
+  "theme": {
+    "name": "DotDesignPop",
+    "colors": {
+      "primary": "#00A1E4",
+      "primaryLight": "#33B4EA",
+      "primaryLighter": "#66C7F0",
+      "background": "#131515",
+      "surface": "#FFFFFF",
+      "textPrimary": "#131515",
+      "textSecondary": "#666666",
+      "good": "#A1EF8B",
+      "neutral": "#FFD400",
+      "bad": "#DB2B39"
+    },
+    "dataColors": ["#00A1E4", "#131515", "#FFD400", "#A1EF8B", "#DB2B39", "#152860", "#104547"],
+    "typography": {
+      "titleFont": "Segoe UI Semibold",
+      "bodyFont": "Segoe UI",
+      "titleSize": 20,
+      "bodySize": 11
+    }
+  },
+
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "gridSize": 10
+  },
+
+  "navigation": {
+    "show": true,
+    "width": 120,
+    "position": "left",
+    "style": {
+      "background": "#131515",
+      "activeColor": "#00A1E4",
+      "textColor": "#FFFFFF"
+    },
+    "logo": {
+      "position": "bottom"
+    }
+  },
+
+  "dataModel": {
+    "tables": [
+      {
+        "name": "Date_Dimension",
+        "isDateTable": true,
+        "sourceSheet": "Date_Dimension",
+        "columns": [
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Date", "type": "dateTime"},
+          {"name": "Year", "type": "int64"},
+          {"name": "Quarter", "type": "string"},
+          {"name": "Month", "type": "string"},
+          {"name": "MonthNum", "type": "int64"},
+          {"name": "Week", "type": "int64"},
+          {"name": "DayOfWeek", "type": "string"}
+        ]
+      },
+      {
+        "name": "Geography",
+        "sourceSheet": "Geography",
+        "columns": [
+          {"name": "Geography_ID", "type": "int64"},
+          {"name": "Region", "type": "string"},
+          {"name": "Country", "type": "string"},
+          {"name": "State", "type": "string"},
+          {"name": "City", "type": "string"}
+        ]
+      },
+      {
+        "name": "SKU_Master",
+        "sourceSheet": "SKU_Master",
+        "columns": [
+          {"name": "SKU_ID", "type": "int64"},
+          {"name": "Product_Name", "type": "string"},
+          {"name": "Category", "type": "string"},
+          {"name": "Subcategory", "type": "string"},
+          {"name": "Unit_Price", "type": "double"}
+        ]
+      },
+      {
+        "name": "Clients",
+        "sourceSheet": "Clients",
+        "columns": [
+          {"name": "Client_ID", "type": "int64"},
+          {"name": "Client_Name", "type": "string"},
+          {"name": "Client_Type", "type": "string"},
+          {"name": "Geography_ID", "type": "int64"},
+          {"name": "Customer_Satisfaction", "type": "double"}
+        ]
+      },
+      {
+        "name": "Inventory",
+        "sourceSheet": "Inventory",
+        "columns": [
+          {"name": "Inventory_ID", "type": "int64"},
+          {"name": "SKU_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Warehouse_Location", "type": "string"},
+          {"name": "Stock_Level", "type": "int64"},
+          {"name": "Inventory_Value", "type": "double"}
+        ]
+      },
+      {
+        "name": "Shipments",
+        "sourceSheet": "Shipments",
+        "columns": [
+          {"name": "Shipment_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Client_ID", "type": "int64"},
+          {"name": "Carrier", "type": "string"},
+          {"name": "Shipping_Cost", "type": "double"},
+          {"name": "Delivery_Status", "type": "string"},
+          {"name": "Delivery_Rating", "type": "double"}
+        ]
+      },
+      {
+        "name": "Service_Records",
+        "sourceSheet": "Service_Records",
+        "columns": [
+          {"name": "Service_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Client_ID", "type": "int64"},
+          {"name": "Service_Type", "type": "string"},
+          {"name": "Service_Status", "type": "string"},
+          {"name": "Service_Cost", "type": "double"}
+        ]
+      },
+      {
+        "name": "Jobs",
+        "sourceSheet": "Jobs",
+        "columns": [
+          {"name": "Job_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Client_ID", "type": "int64"},
+          {"name": "Job_Type", "type": "string"},
+          {"name": "Job_Status", "type": "string"}
+        ]
+      },
+      {
+        "name": "Budget_Targets",
+        "sourceSheet": "Budget_Targets",
+        "columns": [
+          {"name": "Target_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Target_Revenue", "type": "double"},
+          {"name": "Target_Units", "type": "int64"}
+        ]
+      },
+      {
+        "name": "Sales_Transactions",
+        "sourceSheet": "Sales_Transactions",
+        "columns": [
+          {"name": "Transaction_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Client_ID", "type": "int64"},
+          {"name": "SKU_ID", "type": "int64"},
+          {"name": "Geography_ID", "type": "int64"},
+          {"name": "Quantity", "type": "int64"},
+          {"name": "Net_Price", "type": "double"}
+        ]
+      },
+      {
+        "name": "Performance_Over_Time",
+        "sourceSheet": "Performance_Over_Time",
+        "columns": [
+          {"name": "Performance_ID", "type": "int64"},
+          {"name": "Date_ID", "type": "int64"},
+          {"name": "Revenue", "type": "double"},
+          {"name": "Units_Sold", "type": "int64"}
+        ]
+      }
+    ],
+
+    "measures": [
+      {
+        "name": "Total Revenue",
+        "expression": "SUM('Performance_Over_Time'[Revenue])",
+        "displayFolder": "Financial",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Total Net Price",
+        "expression": "SUM('Sales_Transactions'[Net_Price])",
+        "displayFolder": "Financial",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Total Shipping Cost",
+        "expression": "SUM('Shipments'[Shipping_Cost])",
+        "displayFolder": "Financial",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Total Target Revenue",
+        "expression": "SUM('Budget_Targets'[Target_Revenue])",
+        "displayFolder": "Financial",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Revenue vs Target",
+        "expression": "[Total Revenue] - [Total Target Revenue]",
+        "displayFolder": "Financial",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Revenue Achievement %",
+        "expression": "DIVIDE([Total Revenue], [Total Target Revenue], 0)",
+        "displayFolder": "Financial",
+        "formatString": "0.0%"
+      },
+      {
+        "name": "Total Inventory Value",
+        "expression": "SUM('Inventory'[Inventory_Value])",
+        "displayFolder": "Inventory",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Total Inventory Records",
+        "expression": "COUNTROWS('Inventory')",
+        "displayFolder": "Inventory"
+      },
+      {
+        "name": "Avg Stock Level",
+        "expression": "AVERAGE('Inventory'[Stock_Level])",
+        "displayFolder": "Inventory",
+        "formatString": "#,##0"
+      },
+      {
+        "name": "Total Shipments",
+        "expression": "COUNTROWS('Shipments')",
+        "displayFolder": "Shipments"
+      },
+      {
+        "name": "Avg Delivery Rating",
+        "expression": "AVERAGE('Shipments'[Delivery_Rating])",
+        "displayFolder": "Shipments",
+        "formatString": "0.0"
+      },
+      {
+        "name": "On-Time Delivery %",
+        "expression": "DIVIDE(COUNTROWS(FILTER('Shipments', 'Shipments'[Delivery_Status] = \"On-Time\")), COUNTROWS('Shipments'), 0)",
+        "displayFolder": "Shipments",
+        "formatString": "0.0%"
+      },
+      {
+        "name": "Total Service Records",
+        "expression": "COUNTROWS('Service_Records')",
+        "displayFolder": "Service"
+      },
+      {
+        "name": "Service Completion Rate",
+        "expression": "DIVIDE(COUNTROWS(FILTER('Service_Records', 'Service_Records'[Service_Status] = \"Completed\")), COUNTROWS('Service_Records'), 0)",
+        "displayFolder": "Service",
+        "formatString": "0.0%"
+      },
+      {
+        "name": "Avg Service Cost",
+        "expression": "AVERAGE('Service_Records'[Service_Cost])",
+        "displayFolder": "Service",
+        "formatString": "$#,##0"
+      },
+      {
+        "name": "Total Clients",
+        "expression": "COUNTROWS('Clients')",
+        "displayFolder": "Customers"
+      },
+      {
+        "name": "Avg Customer Satisfaction",
+        "expression": "AVERAGE('Clients'[Customer_Satisfaction])",
+        "displayFolder": "Customers",
+        "formatString": "0.0"
+      },
+      {
+        "name": "Total Jobs",
+        "expression": "COUNTROWS('Jobs')",
+        "displayFolder": "Jobs"
+      }
+    ],
+
+    "relationships": [
+      {"from": {"table": "Sales_Transactions", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Sales_Transactions", "column": "Client_ID"}, "to": {"table": "Clients", "column": "Client_ID"}},
+      {"from": {"table": "Sales_Transactions", "column": "SKU_ID"}, "to": {"table": "SKU_Master", "column": "SKU_ID"}},
+      {"from": {"table": "Sales_Transactions", "column": "Geography_ID"}, "to": {"table": "Geography", "column": "Geography_ID"}},
+      {"from": {"table": "Inventory", "column": "SKU_ID"}, "to": {"table": "SKU_Master", "column": "SKU_ID"}},
+      {"from": {"table": "Inventory", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Shipments", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Shipments", "column": "Client_ID"}, "to": {"table": "Clients", "column": "Client_ID"}},
+      {"from": {"table": "Service_Records", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Service_Records", "column": "Client_ID"}, "to": {"table": "Clients", "column": "Client_ID"}},
+      {"from": {"table": "Jobs", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Jobs", "column": "Client_ID"}, "to": {"table": "Clients", "column": "Client_ID"}},
+      {"from": {"table": "Budget_Targets", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Performance_Over_Time", "column": "Date_ID"}, "to": {"table": "Date_Dimension", "column": "Date_ID"}},
+      {"from": {"table": "Clients", "column": "Geography_ID"}, "to": {"table": "Geography", "column": "Geography_ID"}}
+    ]
+  },
+
+  "pages": [
+    {
+      "name": "ExecutiveDashboard",
+      "displayName": "Executive Dashboard",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 150, "height": 90}, "title": "Total Revenue", "data": {"values": ["Measures.Total Revenue"]}},
+        {"type": "card", "position": {"x": 320, "y": 90, "width": 150, "height": 90}, "title": "Net Price", "data": {"values": ["Measures.Total Net Price"]}},
+        {"type": "card", "position": {"x": 490, "y": 90, "width": 150, "height": 90}, "title": "Shipping Cost", "data": {"values": ["Measures.Total Shipping Cost"]}},
+        {"type": "card", "position": {"x": 660, "y": 90, "width": 150, "height": 90}, "title": "Achievement", "data": {"values": ["Measures.Revenue Achievement %"]}},
+        {"type": "area", "position": {"x": 830, "y": 90, "width": 400, "height": 180}, "title": "Revenue Trend", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Total Revenue"]}},
+        {"type": "matrix", "position": {"x": 150, "y": 200, "width": 580, "height": 260}, "title": "Revenue by Region", "data": {"rows": ["Geography.Region", "Geography.Country"], "values": ["Measures.Total Revenue", "Measures.Revenue Achievement %"]}},
+        {"type": "donut", "position": {"x": 750, "y": 290, "width": 230, "height": 170}, "title": "By Category", "data": {"category": ["SKU_Master.Category"], "values": ["Measures.Total Revenue"]}},
+        {"type": "donut", "position": {"x": 1000, "y": 290, "width": 230, "height": 170}, "title": "By Client Type", "data": {"category": ["Clients.Client_Type"], "values": ["Measures.Total Revenue"]}},
+        {"type": "clusteredBar", "position": {"x": 750, "y": 480, "width": 230, "height": 180}, "title": "Top Clients", "data": {"category": ["Clients.Client_Name"], "values": ["Measures.Total Revenue"], "topN": {"enabled": true, "count": 5}}},
+        {"type": "clusteredBar", "position": {"x": 1000, "y": 480, "width": 230, "height": 180}, "title": "Top Products", "data": {"category": ["SKU_Master.Product_Name"], "values": ["Measures.Total Net Price"], "topN": {"enabled": true, "count": 5}}},
+        {"type": "slicer", "position": {"x": 150, "y": 480, "width": 580, "height": 50}, "data": {"category": ["Date_Dimension.Date"]}}
+      ]
+    },
+    {
+      "name": "InventoryAnalytics",
+      "displayName": "Inventory",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 180, "height": 90}, "title": "Inventory Value", "data": {"values": ["Measures.Total Inventory Value"]}},
+        {"type": "card", "position": {"x": 350, "y": 90, "width": 180, "height": 90}, "title": "Records", "data": {"values": ["Measures.Total Inventory Records"]}},
+        {"type": "card", "position": {"x": 550, "y": 90, "width": 180, "height": 90}, "title": "Avg Stock", "data": {"values": ["Measures.Avg Stock Level"]}},
+        {"type": "clusteredColumn", "position": {"x": 150, "y": 200, "width": 400, "height": 250}, "title": "By Warehouse", "data": {"category": ["Inventory.Warehouse_Location"], "values": ["Measures.Total Inventory Value"]}},
+        {"type": "table", "position": {"x": 580, "y": 90, "width": 650, "height": 360}, "title": "Inventory Details", "data": {"category": ["SKU_Master.Product_Name", "Inventory.Warehouse_Location"], "values": ["Measures.Total Inventory Value", "Measures.Avg Stock Level"]}},
+        {"type": "donut", "position": {"x": 150, "y": 470, "width": 250, "height": 200}, "title": "By Category", "data": {"category": ["SKU_Master.Category"], "values": ["Measures.Total Inventory Value"]}},
+        {"type": "line", "position": {"x": 420, "y": 470, "width": 400, "height": 200}, "title": "Inventory Trend", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Total Inventory Value"]}}
+      ]
+    },
+    {
+      "name": "ShipmentPerformance",
+      "displayName": "Shipments",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 160, "height": 90}, "title": "Shipments", "data": {"values": ["Measures.Total Shipments"]}},
+        {"type": "card", "position": {"x": 330, "y": 90, "width": 160, "height": 90}, "title": "Shipping Cost", "data": {"values": ["Measures.Total Shipping Cost"]}},
+        {"type": "card", "position": {"x": 510, "y": 90, "width": 160, "height": 90}, "title": "Avg Rating", "data": {"values": ["Measures.Avg Delivery Rating"]}},
+        {"type": "card", "position": {"x": 690, "y": 90, "width": 160, "height": 90}, "title": "On-Time %", "data": {"values": ["Measures.On-Time Delivery %"]}},
+        {"type": "clusteredBar", "position": {"x": 150, "y": 200, "width": 350, "height": 250}, "title": "By Carrier", "data": {"category": ["Shipments.Carrier"], "values": ["Measures.Total Shipments"]}},
+        {"type": "area", "position": {"x": 520, "y": 200, "width": 450, "height": 250}, "title": "Cost Trend", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Total Shipping Cost"]}},
+        {"type": "donut", "position": {"x": 990, "y": 200, "width": 240, "height": 200}, "title": "Delivery Status", "data": {"category": ["Shipments.Delivery_Status"], "values": ["Measures.Total Shipments"]}},
+        {"type": "table", "position": {"x": 150, "y": 470, "width": 1080, "height": 200}, "title": "Shipment Details", "data": {"category": ["Shipments.Shipment_ID", "Shipments.Carrier", "Shipments.Delivery_Status"], "values": ["Measures.Total Shipping Cost", "Measures.Avg Delivery Rating"]}}
+      ]
+    },
+    {
+      "name": "ServiceAnalytics",
+      "displayName": "Service",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 180, "height": 90}, "title": "Service Records", "data": {"values": ["Measures.Total Service Records"]}},
+        {"type": "card", "position": {"x": 350, "y": 90, "width": 180, "height": 90}, "title": "Completion Rate", "data": {"values": ["Measures.Service Completion Rate"]}},
+        {"type": "card", "position": {"x": 550, "y": 90, "width": 180, "height": 90}, "title": "Avg Cost", "data": {"values": ["Measures.Avg Service Cost"]}},
+        {"type": "clusteredColumn", "position": {"x": 150, "y": 200, "width": 400, "height": 250}, "title": "By Type", "data": {"category": ["Service_Records.Service_Type"], "values": ["Measures.Total Service Records"]}},
+        {"type": "donut", "position": {"x": 580, "y": 200, "width": 250, "height": 200}, "title": "Service Status", "data": {"category": ["Service_Records.Service_Status"], "values": ["Measures.Total Service Records"]}},
+        {"type": "line", "position": {"x": 850, "y": 200, "width": 380, "height": 200}, "title": "Service Trend", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Total Service Records"]}},
+        {"type": "table", "position": {"x": 150, "y": 470, "width": 1080, "height": 200}, "title": "Service Details", "data": {"category": ["Service_Records.Service_ID", "Service_Records.Service_Type", "Service_Records.Service_Status"], "values": ["Measures.Avg Service Cost"]}}
+      ]
+    },
+    {
+      "name": "CustomerInsights",
+      "displayName": "Customers",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 180, "height": 90}, "title": "Total Clients", "data": {"values": ["Measures.Total Clients"]}},
+        {"type": "card", "position": {"x": 350, "y": 90, "width": 180, "height": 90}, "title": "Avg Satisfaction", "data": {"values": ["Measures.Avg Customer Satisfaction"]}},
+        {"type": "card", "position": {"x": 550, "y": 90, "width": 180, "height": 90}, "title": "Revenue", "data": {"values": ["Measures.Total Revenue"]}},
+        {"type": "clusteredColumn", "position": {"x": 150, "y": 200, "width": 350, "height": 250}, "title": "By Type", "data": {"category": ["Clients.Client_Type"], "values": ["Measures.Total Clients"]}},
+        {"type": "clusteredBar", "position": {"x": 520, "y": 200, "width": 350, "height": 250}, "title": "By Region", "data": {"category": ["Geography.Region"], "values": ["Measures.Total Clients"]}},
+        {"type": "table", "position": {"x": 890, "y": 90, "width": 340, "height": 360}, "title": "Top Clients", "data": {"category": ["Clients.Client_Name"], "values": ["Measures.Total Revenue", "Measures.Avg Customer Satisfaction"]}},
+        {"type": "line", "position": {"x": 150, "y": 470, "width": 500, "height": 200}, "title": "Satisfaction Trend", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Avg Customer Satisfaction"]}}
+      ]
+    },
+    {
+      "name": "JobsRevenue",
+      "displayName": "Jobs & Revenue",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 180, "height": 90}, "title": "Total Jobs", "data": {"values": ["Measures.Total Jobs"]}},
+        {"type": "card", "position": {"x": 350, "y": 90, "width": 180, "height": 90}, "title": "Revenue", "data": {"values": ["Measures.Total Revenue"]}},
+        {"type": "card", "position": {"x": 550, "y": 90, "width": 180, "height": 90}, "title": "vs Target", "data": {"values": ["Measures.Revenue vs Target"]}},
+        {"type": "clusteredColumn", "position": {"x": 150, "y": 200, "width": 400, "height": 250}, "title": "Jobs by Status", "data": {"category": ["Jobs.Job_Status"], "values": ["Measures.Total Jobs"]}},
+        {"type": "clusteredColumn", "position": {"x": 580, "y": 200, "width": 450, "height": 250}, "title": "Revenue vs Target", "data": {"category": ["Date_Dimension.Month"], "values": ["Measures.Total Revenue", "Measures.Total Target Revenue"]}},
+        {"type": "table", "position": {"x": 150, "y": 470, "width": 1080, "height": 200}, "title": "Job Details", "data": {"category": ["Jobs.Job_ID", "Jobs.Job_Type", "Jobs.Job_Status"], "values": ["Measures.Total Revenue"]}}
+      ]
+    },
+    {
+      "name": "PerformanceOverview",
+      "displayName": "Performance",
+      "visuals": [
+        {"type": "card", "position": {"x": 150, "y": 90, "width": 180, "height": 90}, "title": "Revenue", "data": {"values": ["Measures.Total Revenue"]}},
+        {"type": "card", "position": {"x": 350, "y": 90, "width": 180, "height": 90}, "title": "Achievement", "data": {"values": ["Measures.Revenue Achievement %"]}},
+        {"type": "matrix", "position": {"x": 150, "y": 200, "width": 580, "height": 280}, "title": "Performance by Period", "data": {"rows": ["Date_Dimension.Year", "Date_Dimension.Quarter", "Date_Dimension.Month"], "values": ["Measures.Total Revenue", "Measures.Revenue Achievement %"]}},
+        {"type": "area", "position": {"x": 750, "y": 90, "width": 480, "height": 200}, "title": "Revenue Over Time", "data": {"category": ["Date_Dimension.Date"], "values": ["Measures.Total Revenue"]}},
+        {"type": "clusteredBar", "position": {"x": 750, "y": 310, "width": 230, "height": 170}, "title": "By Region", "data": {"category": ["Geography.Region"], "values": ["Measures.Total Revenue"]}},
+        {"type": "clusteredBar", "position": {"x": 1000, "y": 310, "width": 230, "height": 170}, "title": "By Category", "data": {"category": ["SKU_Master.Category"], "values": ["Measures.Total Revenue"]}},
+        {"type": "table", "position": {"x": 150, "y": 500, "width": 1080, "height": 170}, "title": "Performance Details", "data": {"category": ["Date_Dimension.Month", "Geography.Region"], "values": ["Measures.Total Revenue", "Measures.Total Target Revenue", "Measures.Revenue Achievement %"]}}
+      ]
+    }
+  ]
+}

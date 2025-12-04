@@ -1,0 +1,2387 @@
+{
+  "name": "DotDesignPop Asset Intelligence Dashboard",
+  "tables": [
+    {
+      "name": "Date_Dimension",
+      "columns": [
+        {
+          "name": "Date",
+          "data_type": "DateTime",
+          "source_column": "Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Year",
+          "data_type": "Int64",
+          "source_column": "Year",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Quarter",
+          "data_type": "Int64",
+          "source_column": "Quarter",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month",
+          "data_type": "Int64",
+          "source_column": "Month",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month_Name",
+          "data_type": "String",
+          "source_column": "Month_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Week",
+          "data_type": "Int64",
+          "source_column": "Week",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Day",
+          "data_type": "Int64",
+          "source_column": "Day",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Day_Name",
+          "data_type": "String",
+          "source_column": "Day_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Day_of_Year",
+          "data_type": "Int64",
+          "source_column": "Day_of_Year",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Is_Weekend",
+          "data_type": "Int64",
+          "source_column": "Is_Weekend",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Fiscal_Year",
+          "data_type": "Int64",
+          "source_column": "Fiscal_Year",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Fiscal_Quarter",
+          "data_type": "Int64",
+          "source_column": "Fiscal_Quarter",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Month Name",
+          "expression": "DISTINCTCOUNT('Date_Dimension'[Month_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Day Name",
+          "expression": "DISTINCTCOUNT('Date_Dimension'[Day_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Date Dimension Records",
+          "expression": "COUNTROWS('Date_Dimension')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Geography",
+      "columns": [
+        {
+          "name": "Location_ID",
+          "data_type": "String",
+          "source_column": "Location_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "City",
+          "data_type": "String",
+          "source_column": "City",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "State",
+          "data_type": "String",
+          "source_column": "State",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "State_Code",
+          "data_type": "String",
+          "source_column": "State_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Region",
+          "data_type": "String",
+          "source_column": "Region",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Latitude",
+          "data_type": "Double",
+          "source_column": "Latitude",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Longitude",
+          "data_type": "Double",
+          "source_column": "Longitude",
+          "format_string": "#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Population",
+          "data_type": "Int64",
+          "source_column": "Population",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Market_Size",
+          "data_type": "String",
+          "source_column": "Market_Size",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Location Id",
+          "expression": "DISTINCTCOUNT('Geography'[Location_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of City",
+          "expression": "DISTINCTCOUNT('Geography'[City])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of State",
+          "expression": "DISTINCTCOUNT('Geography'[State])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of State Code",
+          "expression": "DISTINCTCOUNT('Geography'[State_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Region",
+          "expression": "DISTINCTCOUNT('Geography'[Region])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Latitude %",
+          "expression": "AVERAGE('Geography'[Latitude])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Count of Market Size",
+          "expression": "DISTINCTCOUNT('Geography'[Market_Size])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Geography Records",
+          "expression": "COUNTROWS('Geography')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "SKU_Master",
+      "columns": [
+        {
+          "name": "SKU_Code",
+          "data_type": "String",
+          "source_column": "SKU_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Product_Name",
+          "data_type": "String",
+          "source_column": "Product_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Category",
+          "data_type": "String",
+          "source_column": "Category",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Product_Line",
+          "data_type": "String",
+          "source_column": "Product_Line",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Unit_Cost",
+          "data_type": "Int64",
+          "source_column": "Unit_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Unit_Price",
+          "data_type": "Int64",
+          "source_column": "Unit_Price",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Margin_Percent",
+          "data_type": "Double",
+          "source_column": "Margin_Percent",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Warranty_Period_Days",
+          "data_type": "Int64",
+          "source_column": "Warranty_Period_Days",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Weight_KG",
+          "data_type": "Int64",
+          "source_column": "Weight_KG",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Dimensions_CM",
+          "data_type": "String",
+          "source_column": "Dimensions_CM",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Energy_Rating",
+          "data_type": "String",
+          "source_column": "Energy_Rating",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Sku Code",
+          "expression": "DISTINCTCOUNT('SKU_Master'[SKU_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Product Name",
+          "expression": "DISTINCTCOUNT('SKU_Master'[Product_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Category",
+          "expression": "DISTINCTCOUNT('SKU_Master'[Category])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Product Line",
+          "expression": "DISTINCTCOUNT('SKU_Master'[Product_Line])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Unit Cost",
+          "expression": "SUM('SKU_Master'[Unit_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Total Unit Price",
+          "expression": "SUM('SKU_Master'[Unit_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Avg Unit Price",
+          "expression": "AVERAGE('SKU_Master'[Unit_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Margin Percent %",
+          "expression": "AVERAGE('SKU_Master'[Margin_Percent])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Count of Dimensions Cm",
+          "expression": "DISTINCTCOUNT('SKU_Master'[Dimensions_CM])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Energy Rating",
+          "expression": "DISTINCTCOUNT('SKU_Master'[Energy_Rating])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Sku Master Records",
+          "expression": "COUNTROWS('SKU_Master')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Clients",
+      "columns": [
+        {
+          "name": "Client_ID",
+          "data_type": "String",
+          "source_column": "Client_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_Name",
+          "data_type": "String",
+          "source_column": "Client_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_Type",
+          "data_type": "String",
+          "source_column": "Client_Type",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Location_ID",
+          "data_type": "String",
+          "source_column": "Location_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Account_Manager",
+          "data_type": "String",
+          "source_column": "Account_Manager",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Credit_Limit",
+          "data_type": "Int64",
+          "source_column": "Credit_Limit",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Payment_Terms_Days",
+          "data_type": "Int64",
+          "source_column": "Payment_Terms_Days",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Customer_Since",
+          "data_type": "DateTime",
+          "source_column": "Customer_Since",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "VIP_Status",
+          "data_type": "String",
+          "source_column": "VIP_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Client Id",
+          "expression": "DISTINCTCOUNT('Clients'[Client_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Name",
+          "expression": "DISTINCTCOUNT('Clients'[Client_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Type",
+          "expression": "DISTINCTCOUNT('Clients'[Client_Type])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Location Id",
+          "expression": "DISTINCTCOUNT('Clients'[Location_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Account Manager",
+          "expression": "DISTINCTCOUNT('Clients'[Account_Manager])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Payment Terms Days",
+          "expression": "SUM('Clients'[Payment_Terms_Days])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Payment Terms Days YoY %",
+          "expression": "VAR CurrentValue = SUM('Clients'[Payment_Terms_Days])\nVAR PreviousValue = CALCULATE(SUM('Clients'[Payment_Terms_Days]), SAMEPERIODLASTYEAR('Clients'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Count of Vip Status",
+          "expression": "DISTINCTCOUNT('Clients'[VIP_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Clients Records",
+          "expression": "COUNTROWS('Clients')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Inventory",
+      "columns": [
+        {
+          "name": "Serial_Number",
+          "data_type": "String",
+          "source_column": "Serial_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "SKU_Code",
+          "data_type": "String",
+          "source_column": "SKU_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Received_Date",
+          "data_type": "DateTime",
+          "source_column": "Received_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Status",
+          "data_type": "String",
+          "source_column": "Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Outbound_Date",
+          "data_type": "DateTime",
+          "source_column": "Outbound_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Location",
+          "data_type": "String",
+          "source_column": "Location",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Location_ID",
+          "data_type": "String",
+          "source_column": "Location_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Job_Number",
+          "data_type": "String",
+          "source_column": "Job_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Condition",
+          "data_type": "String",
+          "source_column": "Condition",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Last_Maintenance",
+          "data_type": "DateTime",
+          "source_column": "Last_Maintenance",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Sku Code",
+          "expression": "DISTINCTCOUNT('Inventory'[SKU_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Status",
+          "expression": "DISTINCTCOUNT('Inventory'[Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Location",
+          "expression": "DISTINCTCOUNT('Inventory'[Location])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Location Id",
+          "expression": "DISTINCTCOUNT('Inventory'[Location_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Condition",
+          "expression": "DISTINCTCOUNT('Inventory'[Condition])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Inventory Records",
+          "expression": "COUNTROWS('Inventory')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Shipments",
+      "columns": [
+        {
+          "name": "Shipment_ID",
+          "data_type": "String",
+          "source_column": "Shipment_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Serial_Number",
+          "data_type": "String",
+          "source_column": "Serial_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "SKU_Code",
+          "data_type": "String",
+          "source_column": "SKU_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Job_Number",
+          "data_type": "String",
+          "source_column": "Job_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_ID",
+          "data_type": "String",
+          "source_column": "Client_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_Name",
+          "data_type": "String",
+          "source_column": "Client_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Location_ID",
+          "data_type": "String",
+          "source_column": "Location_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Ship_Date",
+          "data_type": "DateTime",
+          "source_column": "Ship_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Delivery_Date",
+          "data_type": "DateTime",
+          "source_column": "Delivery_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Shipment_Type",
+          "data_type": "String",
+          "source_column": "Shipment_Type",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Delivery_Status",
+          "data_type": "String",
+          "source_column": "Delivery_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Carrier",
+          "data_type": "String",
+          "source_column": "Carrier",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Tracking_Number",
+          "data_type": "String",
+          "source_column": "Tracking_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Shipping_Cost",
+          "data_type": "Double",
+          "source_column": "Shipping_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "POD_Received",
+          "data_type": "String",
+          "source_column": "POD_Received",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Delivery_Rating",
+          "data_type": "Double",
+          "source_column": "Delivery_Rating",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Sku Code",
+          "expression": "DISTINCTCOUNT('Shipments'[SKU_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Id",
+          "expression": "DISTINCTCOUNT('Shipments'[Client_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Name",
+          "expression": "DISTINCTCOUNT('Shipments'[Client_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Location Id",
+          "expression": "DISTINCTCOUNT('Shipments'[Location_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Shipment Type",
+          "expression": "DISTINCTCOUNT('Shipments'[Shipment_Type])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Delivery Status",
+          "expression": "DISTINCTCOUNT('Shipments'[Delivery_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Carrier",
+          "expression": "DISTINCTCOUNT('Shipments'[Carrier])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Tracking Number",
+          "expression": "DISTINCTCOUNT('Shipments'[Tracking_Number])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Shipping Cost",
+          "expression": "SUM('Shipments'[Shipping_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Shipping Cost YoY %",
+          "expression": "VAR CurrentValue = SUM('Shipments'[Shipping_Cost])\nVAR PreviousValue = CALCULATE(SUM('Shipments'[Shipping_Cost]), SAMEPERIODLASTYEAR('Shipments'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Count of Pod Received",
+          "expression": "DISTINCTCOUNT('Shipments'[POD_Received])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Avg Delivery Rating",
+          "expression": "AVERAGE('Shipments'[Delivery_Rating])",
+          "format_string": "#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Delivery Rating %",
+          "expression": "AVERAGE('Shipments'[Delivery_Rating])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Total Shipments Records",
+          "expression": "COUNTROWS('Shipments')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Service_Records",
+      "columns": [
+        {
+          "name": "Service_ID",
+          "data_type": "String",
+          "source_column": "Service_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Serial_Number",
+          "data_type": "String",
+          "source_column": "Serial_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "SKU_Code",
+          "data_type": "String",
+          "source_column": "SKU_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Service_Request_Date",
+          "data_type": "DateTime",
+          "source_column": "Service_Request_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Service_Status",
+          "data_type": "String",
+          "source_column": "Service_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Issue_Type",
+          "data_type": "String",
+          "source_column": "Issue_Type",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Priority",
+          "data_type": "String",
+          "source_column": "Priority",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Warranty_Status",
+          "data_type": "String",
+          "source_column": "Warranty_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Technician_Assigned",
+          "data_type": "String",
+          "source_column": "Technician_Assigned",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Scheduled_Date",
+          "data_type": "DateTime",
+          "source_column": "Scheduled_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Completed_Date",
+          "data_type": "DateTime",
+          "source_column": "Completed_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Labor_Hours",
+          "data_type": "Double",
+          "source_column": "Labor_Hours",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Labor_Cost",
+          "data_type": "Double",
+          "source_column": "Labor_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Parts_Cost",
+          "data_type": "Int64",
+          "source_column": "Parts_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Total_Cost",
+          "data_type": "Double",
+          "source_column": "Total_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Escalated_to_DDP",
+          "data_type": "String",
+          "source_column": "Escalated_to_DDP",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Customer_Satisfaction",
+          "data_type": "Double",
+          "source_column": "Customer_Satisfaction",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Service Id",
+          "expression": "DISTINCTCOUNT('Service_Records'[Service_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Serial Number",
+          "expression": "DISTINCTCOUNT('Service_Records'[Serial_Number])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Sku Code",
+          "expression": "DISTINCTCOUNT('Service_Records'[SKU_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Service Status",
+          "expression": "DISTINCTCOUNT('Service_Records'[Service_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Issue Type",
+          "expression": "DISTINCTCOUNT('Service_Records'[Issue_Type])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Priority",
+          "expression": "DISTINCTCOUNT('Service_Records'[Priority])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Warranty Status",
+          "expression": "DISTINCTCOUNT('Service_Records'[Warranty_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Technician Assigned",
+          "expression": "DISTINCTCOUNT('Service_Records'[Technician_Assigned])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Labor Hours %",
+          "expression": "AVERAGE('Service_Records'[Labor_Hours])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Total Labor Cost",
+          "expression": "SUM('Service_Records'[Labor_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Labor Cost YoY %",
+          "expression": "VAR CurrentValue = SUM('Service_Records'[Labor_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Labor_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Total Parts Cost",
+          "expression": "SUM('Service_Records'[Parts_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Parts Cost YoY %",
+          "expression": "VAR CurrentValue = SUM('Service_Records'[Parts_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Parts_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Total Total Cost",
+          "expression": "SUM('Service_Records'[Total_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Total Cost YoY %",
+          "expression": "VAR CurrentValue = SUM('Service_Records'[Total_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Total_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Count of Escalated To Ddp",
+          "expression": "DISTINCTCOUNT('Service_Records'[Escalated_to_DDP])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Customer Satisfaction %",
+          "expression": "AVERAGE('Service_Records'[Customer_Satisfaction])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Total Service Records Records",
+          "expression": "COUNTROWS('Service_Records')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Jobs",
+      "columns": [
+        {
+          "name": "Job_Number",
+          "data_type": "String",
+          "source_column": "Job_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_ID",
+          "data_type": "String",
+          "source_column": "Client_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_Name",
+          "data_type": "String",
+          "source_column": "Client_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Location_ID",
+          "data_type": "String",
+          "source_column": "Location_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Job_Description",
+          "data_type": "String",
+          "source_column": "Job_Description",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Units_Ordered",
+          "data_type": "Int64",
+          "source_column": "Units_Ordered",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Order_Date",
+          "data_type": "DateTime",
+          "source_column": "Order_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Target_Delivery",
+          "data_type": "DateTime",
+          "source_column": "Target_Delivery",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Actual_Delivery",
+          "data_type": "DateTime",
+          "source_column": "Actual_Delivery",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Job_Status",
+          "data_type": "String",
+          "source_column": "Job_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Project_Manager",
+          "data_type": "String",
+          "source_column": "Project_Manager",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Job_Value",
+          "data_type": "Int64",
+          "source_column": "Job_Value",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Payment_Status",
+          "data_type": "String",
+          "source_column": "Payment_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Job Number",
+          "expression": "DISTINCTCOUNT('Jobs'[Job_Number])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Id",
+          "expression": "DISTINCTCOUNT('Jobs'[Client_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Name",
+          "expression": "DISTINCTCOUNT('Jobs'[Client_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Location Id",
+          "expression": "DISTINCTCOUNT('Jobs'[Location_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Job Description",
+          "expression": "DISTINCTCOUNT('Jobs'[Job_Description])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Job Status",
+          "expression": "DISTINCTCOUNT('Jobs'[Job_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Project Manager",
+          "expression": "DISTINCTCOUNT('Jobs'[Project_Manager])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Job Value",
+          "expression": "SUM('Jobs'[Job_Value])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Job Value YoY %",
+          "expression": "VAR CurrentValue = SUM('Jobs'[Job_Value])\nVAR PreviousValue = CALCULATE(SUM('Jobs'[Job_Value]), SAMEPERIODLASTYEAR('Jobs'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Count of Payment Status",
+          "expression": "DISTINCTCOUNT('Jobs'[Payment_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Jobs Records",
+          "expression": "COUNTROWS('Jobs')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Budget_Targets",
+      "columns": [
+        {
+          "name": "Year",
+          "data_type": "Int64",
+          "source_column": "Year",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month",
+          "data_type": "Int64",
+          "source_column": "Month",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month_Name",
+          "data_type": "String",
+          "source_column": "Month_Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Target_Shipments",
+          "data_type": "Int64",
+          "source_column": "Target_Shipments",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Target_Revenue",
+          "data_type": "Int64",
+          "source_column": "Target_Revenue",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Target_Service_Completion_Rate",
+          "data_type": "Double",
+          "source_column": "Target_Service_Completion_Rate",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "average"
+        },
+        {
+          "name": "Target_Customer_Satisfaction",
+          "data_type": "Double",
+          "source_column": "Target_Customer_Satisfaction",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Budget_Shipping_Cost",
+          "data_type": "Int64",
+          "source_column": "Budget_Shipping_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Budget_Service_Cost",
+          "data_type": "Int64",
+          "source_column": "Budget_Service_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Month Name",
+          "expression": "DISTINCTCOUNT('Budget_Targets'[Month_Name])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Target Revenue",
+          "expression": "SUM('Budget_Targets'[Target_Revenue])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Avg Target Service Completion Rate",
+          "expression": "AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])",
+          "format_string": "#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Target Service Completion Rate %",
+          "expression": "AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Target Customer Satisfaction %",
+          "expression": "AVERAGE('Budget_Targets'[Target_Customer_Satisfaction])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Total Budget Shipping Cost",
+          "expression": "SUM('Budget_Targets'[Budget_Shipping_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Total Budget Service Cost",
+          "expression": "SUM('Budget_Targets'[Budget_Service_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Total Budget Targets Records",
+          "expression": "COUNTROWS('Budget_Targets')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Sales_Transactions",
+      "columns": [
+        {
+          "name": "Transaction_ID",
+          "data_type": "String",
+          "source_column": "Transaction_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Shipment_ID",
+          "data_type": "String",
+          "source_column": "Shipment_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Serial_Number",
+          "data_type": "String",
+          "source_column": "Serial_Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "SKU_Code",
+          "data_type": "String",
+          "source_column": "SKU_Code",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Client_ID",
+          "data_type": "String",
+          "source_column": "Client_ID",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Transaction_Date",
+          "data_type": "DateTime",
+          "source_column": "Transaction_Date",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Unit_Price",
+          "data_type": "Int64",
+          "source_column": "Unit_Price",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Discount",
+          "data_type": "Double",
+          "source_column": "Discount",
+          "format_string": "#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Net_Price",
+          "data_type": "Double",
+          "source_column": "Net_Price",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Unit_Cost",
+          "data_type": "Int64",
+          "source_column": "Unit_Cost",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        },
+        {
+          "name": "Gross_Profit",
+          "data_type": "Double",
+          "source_column": "Gross_Profit",
+          "format_string": "#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Profit_Margin_Percent",
+          "data_type": "Double",
+          "source_column": "Profit_Margin_Percent",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Payment_Method",
+          "data_type": "String",
+          "source_column": "Payment_Method",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Invoice_Status",
+          "data_type": "String",
+          "source_column": "Invoice_Status",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Count of Transaction Id",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Transaction_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Shipment Id",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Shipment_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Serial Number",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Serial_Number])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Sku Code",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[SKU_Code])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Client Id",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Client_ID])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Unit Price",
+          "expression": "SUM('Sales_Transactions'[Unit_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Unit Price YoY %",
+          "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Unit_Price])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Avg Unit Price",
+          "expression": "AVERAGE('Sales_Transactions'[Unit_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Total Discount",
+          "expression": "SUM('Sales_Transactions'[Discount])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Discount YoY %",
+          "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Discount])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Discount]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Total Net Price",
+          "expression": "SUM('Sales_Transactions'[Net_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Net Price YoY %",
+          "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Net_Price])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Net_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Avg Net Price",
+          "expression": "AVERAGE('Sales_Transactions'[Net_Price])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Total Unit Cost",
+          "expression": "SUM('Sales_Transactions'[Unit_Cost])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Unit Cost YoY %",
+          "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Unit_Cost])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Cost]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Profit Margin Percent %",
+          "expression": "AVERAGE('Sales_Transactions'[Profit_Margin_Percent])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Count of Payment Method",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Payment_Method])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Count of Invoice Status",
+          "expression": "DISTINCTCOUNT('Sales_Transactions'[Invoice_Status])",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        },
+        {
+          "name": "Total Sales Transactions Records",
+          "expression": "COUNTROWS('Sales_Transactions')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "Performance_Over_Time",
+      "columns": [
+        {
+          "name": "Week_Ending",
+          "data_type": "DateTime",
+          "source_column": "Week_Ending",
+          "format_string": "yyyy-MM-dd",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Units_Shipped",
+          "data_type": "Int64",
+          "source_column": "Units_Shipped",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Units_Delivered",
+          "data_type": "Int64",
+          "source_column": "Units_Delivered",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Average_Delivery_Days",
+          "data_type": "Double",
+          "source_column": "Average_Delivery_Days",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Service_Requests",
+          "data_type": "Int64",
+          "source_column": "Service_Requests",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Service_Completion_Rate",
+          "data_type": "Double",
+          "source_column": "Service_Completion_Rate",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "average"
+        },
+        {
+          "name": "Average_Service_Days",
+          "data_type": "Double",
+          "source_column": "Average_Service_Days",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Customer_Satisfaction",
+          "data_type": "Double",
+          "source_column": "Customer_Satisfaction",
+          "format_string": "0.0%",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Warranty_Claims",
+          "data_type": "Int64",
+          "source_column": "Warranty_Claims",
+          "format_string": "#,##0",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Revenue",
+          "data_type": "Int64",
+          "source_column": "Revenue",
+          "format_string": "$#,##0.00",
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "sum"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Average Delivery Days %",
+          "expression": "AVERAGE('Performance_Over_Time'[Average_Delivery_Days])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Avg Service Completion Rate",
+          "expression": "AVERAGE('Performance_Over_Time'[Service_Completion_Rate])",
+          "format_string": "#,##0.00",
+          "description": null,
+          "display_folder": "Averages"
+        },
+        {
+          "name": "Service Completion Rate %",
+          "expression": "AVERAGE('Performance_Over_Time'[Service_Completion_Rate])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Average Service Days %",
+          "expression": "AVERAGE('Performance_Over_Time'[Average_Service_Days])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Customer Satisfaction %",
+          "expression": "AVERAGE('Performance_Over_Time'[Customer_Satisfaction])",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Percentages"
+        },
+        {
+          "name": "Total Revenue",
+          "expression": "SUM('Performance_Over_Time'[Revenue])",
+          "format_string": "$#,##0.00",
+          "description": null,
+          "display_folder": "Totals"
+        },
+        {
+          "name": "Revenue YoY %",
+          "expression": "VAR CurrentValue = SUM('Performance_Over_Time'[Revenue])\nVAR PreviousValue = CALCULATE(SUM('Performance_Over_Time'[Revenue]), SAMEPERIODLASTYEAR('Performance_Over_Time'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+          "format_string": "0.0%",
+          "description": null,
+          "display_folder": "Year-over-Year"
+        },
+        {
+          "name": "Total Performance Over Time Records",
+          "expression": "COUNTROWS('Performance_Over_Time')",
+          "format_string": "#,##0",
+          "description": null,
+          "display_folder": "Counts"
+        }
+      ],
+      "sourceType": "Excel",
+      "sourcePath": ""
+    },
+    {
+      "name": "DateTable",
+      "columns": [
+        {
+          "name": "Date",
+          "data_type": "DateTime",
+          "source_column": "Date",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Year",
+          "data_type": "Int64",
+          "source_column": "Year",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month",
+          "data_type": "Int64",
+          "source_column": "Month",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Month Name",
+          "data_type": "String",
+          "source_column": "Month Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Quarter",
+          "data_type": "String",
+          "source_column": "Quarter",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Day",
+          "data_type": "Int64",
+          "source_column": "Day",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Day Name",
+          "data_type": "String",
+          "source_column": "Day Name",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Week Number",
+          "data_type": "Int64",
+          "source_column": "Week Number",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Is Weekend",
+          "data_type": "Boolean",
+          "source_column": "Is Weekend",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        },
+        {
+          "name": "Year-Month",
+          "data_type": "String",
+          "source_column": "Year-Month",
+          "format_string": null,
+          "is_hidden": false,
+          "sort_by_column": null,
+          "summarize_by": "none"
+        }
+      ],
+      "measures": [],
+      "sourceType": "Calculated",
+      "sourcePath": ""
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "Clients",
+      "from_column": "Location_ID",
+      "to_table": "Geography",
+      "to_column": "Location_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Inventory",
+      "from_column": "Location",
+      "to_table": "Geography",
+      "to_column": "Location_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Inventory",
+      "from_column": "Location_ID",
+      "to_table": "Geography",
+      "to_column": "Location_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Shipments",
+      "from_column": "Location_ID",
+      "to_table": "Geography",
+      "to_column": "Location_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Jobs",
+      "from_column": "Location_ID",
+      "to_table": "Geography",
+      "to_column": "Location_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Inventory",
+      "from_column": "SKU_Code",
+      "to_table": "SKU_Master",
+      "to_column": "SKU_Code",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Shipments",
+      "from_column": "SKU_Code",
+      "to_table": "SKU_Master",
+      "to_column": "SKU_Code",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Service_Records",
+      "from_column": "SKU_Code",
+      "to_table": "SKU_Master",
+      "to_column": "SKU_Code",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "SKU_Code",
+      "to_table": "SKU_Master",
+      "to_column": "SKU_Code",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Unit_Cost",
+      "to_table": "SKU_Master",
+      "to_column": "Unit_Cost",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Unit_Price",
+      "to_table": "SKU_Master",
+      "to_column": "Unit_Price",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Shipments",
+      "from_column": "Client_ID",
+      "to_table": "Clients",
+      "to_column": "Client_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Shipments",
+      "from_column": "Client_Name",
+      "to_table": "Clients",
+      "to_column": "Client_Name",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Jobs",
+      "from_column": "Client_ID",
+      "to_table": "Clients",
+      "to_column": "Client_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Jobs",
+      "from_column": "Client_Name",
+      "to_table": "Clients",
+      "to_column": "Client_Name",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Client_ID",
+      "to_table": "Clients",
+      "to_column": "Client_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Shipments",
+      "from_column": "Serial_Number",
+      "to_table": "Inventory",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Inventory",
+      "from_column": "Job_Number",
+      "to_table": "Shipments",
+      "to_column": "Job_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Service_Records",
+      "from_column": "Serial_Number",
+      "to_table": "Inventory",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Inventory",
+      "from_column": "Job_Number",
+      "to_table": "Jobs",
+      "to_column": "Job_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Serial_Number",
+      "to_table": "Inventory",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Service_Records",
+      "from_column": "Serial_Number",
+      "to_table": "Shipments",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Jobs",
+      "from_column": "Job_Number",
+      "to_table": "Shipments",
+      "to_column": "Job_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Shipment_ID",
+      "to_table": "Shipments",
+      "to_column": "Shipment_ID",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Serial_Number",
+      "to_table": "Shipments",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    },
+    {
+      "from_table": "Sales_Transactions",
+      "from_column": "Serial_Number",
+      "to_table": "Service_Records",
+      "to_column": "Serial_Number",
+      "cross_filter_behavior": "oneDirection",
+      "is_active": true
+    }
+  ]
+}

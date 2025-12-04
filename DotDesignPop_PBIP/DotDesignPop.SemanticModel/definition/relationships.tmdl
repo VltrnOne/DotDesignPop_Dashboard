@@ -1,0 +1,31 @@
+relationship r1
+	fromColumn: Clients.Location_ID
+	toColumn: Geography.Location_ID
+
+relationship r2
+	fromColumn: Inventory.SKU_Code
+	toColumn: SKU_Master.SKU_Code
+
+relationship r3
+	fromColumn: Shipments.SKU_Code
+	toColumn: SKU_Master.SKU_Code
+
+relationship r4
+	fromColumn: Shipments.Client_ID
+	toColumn: Clients.Client_ID
+
+relationship r5
+	fromColumn: Sales_Transactions.SKU_Code
+	toColumn: SKU_Master.SKU_Code
+
+relationship r6
+	fromColumn: Sales_Transactions.Client_ID
+	toColumn: Clients.Client_ID
+
+relationship r7
+	fromColumn: Jobs.Client_ID
+	toColumn: Clients.Client_ID
+
+relationship r8
+	fromColumn: Service_Records.SKU_Code
+	toColumn: SKU_Master.SKU_Code

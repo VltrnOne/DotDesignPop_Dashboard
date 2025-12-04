@@ -1,0 +1,2073 @@
+{
+  "name": "DotDesignPop Asset Intelligence Dashboard",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Date_Dimension",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "datetime",
+            "sourceColumn": "Date",
+            "isHidden": false
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "isHidden": false
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "isHidden": false
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "isHidden": false
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "sourceColumn": "Month_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Week",
+            "dataType": "int64",
+            "sourceColumn": "Week",
+            "isHidden": false
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "isHidden": false
+          },
+          {
+            "name": "Day_Name",
+            "dataType": "string",
+            "sourceColumn": "Day_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Day_of_Year",
+            "dataType": "int64",
+            "sourceColumn": "Day_of_Year",
+            "isHidden": false
+          },
+          {
+            "name": "Is_Weekend",
+            "dataType": "int64",
+            "sourceColumn": "Is_Weekend",
+            "isHidden": false
+          },
+          {
+            "name": "Fiscal_Year",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal_Year",
+            "isHidden": false
+          },
+          {
+            "name": "Fiscal_Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal_Quarter",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Month Name",
+            "expression": "DISTINCTCOUNT('Date_Dimension'[Month_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Day Name",
+            "expression": "DISTINCTCOUNT('Date_Dimension'[Day_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Date Dimension Records",
+            "expression": "COUNTROWS('Date_Dimension')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date_Dimension",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Date_Dimension_Sheet = Source{[Item=\"Date_Dimension\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Date_Dimension_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Geography",
+        "columns": [
+          {
+            "name": "Location_ID",
+            "dataType": "string",
+            "sourceColumn": "Location_ID",
+            "isHidden": false
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "isHidden": false
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "isHidden": false
+          },
+          {
+            "name": "State_Code",
+            "dataType": "string",
+            "sourceColumn": "State_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "isHidden": false
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude",
+            "isHidden": false
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude",
+            "isHidden": false
+          },
+          {
+            "name": "Population",
+            "dataType": "int64",
+            "sourceColumn": "Population",
+            "isHidden": false
+          },
+          {
+            "name": "Market_Size",
+            "dataType": "string",
+            "sourceColumn": "Market_Size",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Location Id",
+            "expression": "DISTINCTCOUNT('Geography'[Location_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of City",
+            "expression": "DISTINCTCOUNT('Geography'[City])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of State",
+            "expression": "DISTINCTCOUNT('Geography'[State])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of State Code",
+            "expression": "DISTINCTCOUNT('Geography'[State_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Region",
+            "expression": "DISTINCTCOUNT('Geography'[Region])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Latitude %",
+            "expression": "AVERAGE('Geography'[Latitude])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Count of Market Size",
+            "expression": "DISTINCTCOUNT('Geography'[Market_Size])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Geography Records",
+            "expression": "COUNTROWS('Geography')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Geography",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Geography_Sheet = Source{[Item=\"Geography\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Geography_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "SKU_Master",
+        "columns": [
+          {
+            "name": "SKU_Code",
+            "dataType": "string",
+            "sourceColumn": "SKU_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Product_Name",
+            "dataType": "string",
+            "sourceColumn": "Product_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "isHidden": false
+          },
+          {
+            "name": "Product_Line",
+            "dataType": "string",
+            "sourceColumn": "Product_Line",
+            "isHidden": false
+          },
+          {
+            "name": "Unit_Cost",
+            "dataType": "int64",
+            "sourceColumn": "Unit_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Unit_Price",
+            "dataType": "int64",
+            "sourceColumn": "Unit_Price",
+            "isHidden": false
+          },
+          {
+            "name": "Margin_Percent",
+            "dataType": "double",
+            "sourceColumn": "Margin_Percent",
+            "isHidden": false
+          },
+          {
+            "name": "Warranty_Period_Days",
+            "dataType": "int64",
+            "sourceColumn": "Warranty_Period_Days",
+            "isHidden": false
+          },
+          {
+            "name": "Weight_KG",
+            "dataType": "int64",
+            "sourceColumn": "Weight_KG",
+            "isHidden": false
+          },
+          {
+            "name": "Dimensions_CM",
+            "dataType": "string",
+            "sourceColumn": "Dimensions_CM",
+            "isHidden": false
+          },
+          {
+            "name": "Energy_Rating",
+            "dataType": "string",
+            "sourceColumn": "Energy_Rating",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Sku Code",
+            "expression": "DISTINCTCOUNT('SKU_Master'[SKU_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Product Name",
+            "expression": "DISTINCTCOUNT('SKU_Master'[Product_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Category",
+            "expression": "DISTINCTCOUNT('SKU_Master'[Category])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Product Line",
+            "expression": "DISTINCTCOUNT('SKU_Master'[Product_Line])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Unit Cost",
+            "expression": "SUM('SKU_Master'[Unit_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Total Unit Price",
+            "expression": "SUM('SKU_Master'[Unit_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Avg Unit Price",
+            "expression": "AVERAGE('SKU_Master'[Unit_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Margin Percent %",
+            "expression": "AVERAGE('SKU_Master'[Margin_Percent])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Count of Dimensions Cm",
+            "expression": "DISTINCTCOUNT('SKU_Master'[Dimensions_CM])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Energy Rating",
+            "expression": "DISTINCTCOUNT('SKU_Master'[Energy_Rating])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Sku Master Records",
+            "expression": "COUNTROWS('SKU_Master')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "SKU_Master",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    SKU_Master_Sheet = Source{[Item=\"SKU_Master\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(SKU_Master_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Clients",
+        "columns": [
+          {
+            "name": "Client_ID",
+            "dataType": "string",
+            "sourceColumn": "Client_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Client_Name",
+            "dataType": "string",
+            "sourceColumn": "Client_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Client_Type",
+            "dataType": "string",
+            "sourceColumn": "Client_Type",
+            "isHidden": false
+          },
+          {
+            "name": "Location_ID",
+            "dataType": "string",
+            "sourceColumn": "Location_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Account_Manager",
+            "dataType": "string",
+            "sourceColumn": "Account_Manager",
+            "isHidden": false
+          },
+          {
+            "name": "Credit_Limit",
+            "dataType": "int64",
+            "sourceColumn": "Credit_Limit",
+            "isHidden": false
+          },
+          {
+            "name": "Payment_Terms_Days",
+            "dataType": "int64",
+            "sourceColumn": "Payment_Terms_Days",
+            "isHidden": false
+          },
+          {
+            "name": "Customer_Since",
+            "dataType": "datetime",
+            "sourceColumn": "Customer_Since",
+            "isHidden": false
+          },
+          {
+            "name": "VIP_Status",
+            "dataType": "string",
+            "sourceColumn": "VIP_Status",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Client Id",
+            "expression": "DISTINCTCOUNT('Clients'[Client_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Name",
+            "expression": "DISTINCTCOUNT('Clients'[Client_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Type",
+            "expression": "DISTINCTCOUNT('Clients'[Client_Type])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Location Id",
+            "expression": "DISTINCTCOUNT('Clients'[Location_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Account Manager",
+            "expression": "DISTINCTCOUNT('Clients'[Account_Manager])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Payment Terms Days",
+            "expression": "SUM('Clients'[Payment_Terms_Days])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Payment Terms Days YoY %",
+            "expression": "VAR CurrentValue = SUM('Clients'[Payment_Terms_Days])\nVAR PreviousValue = CALCULATE(SUM('Clients'[Payment_Terms_Days]), SAMEPERIODLASTYEAR('Clients'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Count of Vip Status",
+            "expression": "DISTINCTCOUNT('Clients'[VIP_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Clients Records",
+            "expression": "COUNTROWS('Clients')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clients",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Clients_Sheet = Source{[Item=\"Clients\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Clients_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Inventory",
+        "columns": [
+          {
+            "name": "Serial_Number",
+            "dataType": "string",
+            "sourceColumn": "Serial_Number",
+            "isHidden": false
+          },
+          {
+            "name": "SKU_Code",
+            "dataType": "string",
+            "sourceColumn": "SKU_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Received_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Received_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "isHidden": false
+          },
+          {
+            "name": "Outbound_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Outbound_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "sourceColumn": "Location",
+            "isHidden": false
+          },
+          {
+            "name": "Location_ID",
+            "dataType": "string",
+            "sourceColumn": "Location_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Job_Number",
+            "dataType": "string",
+            "sourceColumn": "Job_Number",
+            "isHidden": false
+          },
+          {
+            "name": "Condition",
+            "dataType": "string",
+            "sourceColumn": "Condition",
+            "isHidden": false
+          },
+          {
+            "name": "Last_Maintenance",
+            "dataType": "datetime",
+            "sourceColumn": "Last_Maintenance",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Sku Code",
+            "expression": "DISTINCTCOUNT('Inventory'[SKU_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Status",
+            "expression": "DISTINCTCOUNT('Inventory'[Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Location",
+            "expression": "DISTINCTCOUNT('Inventory'[Location])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Location Id",
+            "expression": "DISTINCTCOUNT('Inventory'[Location_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Condition",
+            "expression": "DISTINCTCOUNT('Inventory'[Condition])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Inventory Records",
+            "expression": "COUNTROWS('Inventory')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Inventory",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Inventory_Sheet = Source{[Item=\"Inventory\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Inventory_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Shipments",
+        "columns": [
+          {
+            "name": "Shipment_ID",
+            "dataType": "string",
+            "sourceColumn": "Shipment_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Serial_Number",
+            "dataType": "string",
+            "sourceColumn": "Serial_Number",
+            "isHidden": false
+          },
+          {
+            "name": "SKU_Code",
+            "dataType": "string",
+            "sourceColumn": "SKU_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Job_Number",
+            "dataType": "string",
+            "sourceColumn": "Job_Number",
+            "isHidden": false
+          },
+          {
+            "name": "Client_ID",
+            "dataType": "string",
+            "sourceColumn": "Client_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Client_Name",
+            "dataType": "string",
+            "sourceColumn": "Client_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Location_ID",
+            "dataType": "string",
+            "sourceColumn": "Location_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Ship_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Ship_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Delivery_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Delivery_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Shipment_Type",
+            "dataType": "string",
+            "sourceColumn": "Shipment_Type",
+            "isHidden": false
+          },
+          {
+            "name": "Delivery_Status",
+            "dataType": "string",
+            "sourceColumn": "Delivery_Status",
+            "isHidden": false
+          },
+          {
+            "name": "Carrier",
+            "dataType": "string",
+            "sourceColumn": "Carrier",
+            "isHidden": false
+          },
+          {
+            "name": "Tracking_Number",
+            "dataType": "string",
+            "sourceColumn": "Tracking_Number",
+            "isHidden": false
+          },
+          {
+            "name": "Shipping_Cost",
+            "dataType": "double",
+            "sourceColumn": "Shipping_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "POD_Received",
+            "dataType": "string",
+            "sourceColumn": "POD_Received",
+            "isHidden": false
+          },
+          {
+            "name": "Delivery_Rating",
+            "dataType": "double",
+            "sourceColumn": "Delivery_Rating",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Sku Code",
+            "expression": "DISTINCTCOUNT('Shipments'[SKU_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Id",
+            "expression": "DISTINCTCOUNT('Shipments'[Client_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Name",
+            "expression": "DISTINCTCOUNT('Shipments'[Client_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Location Id",
+            "expression": "DISTINCTCOUNT('Shipments'[Location_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Shipment Type",
+            "expression": "DISTINCTCOUNT('Shipments'[Shipment_Type])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Delivery Status",
+            "expression": "DISTINCTCOUNT('Shipments'[Delivery_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Carrier",
+            "expression": "DISTINCTCOUNT('Shipments'[Carrier])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Tracking Number",
+            "expression": "DISTINCTCOUNT('Shipments'[Tracking_Number])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Shipping Cost",
+            "expression": "SUM('Shipments'[Shipping_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Shipping Cost YoY %",
+            "expression": "VAR CurrentValue = SUM('Shipments'[Shipping_Cost])\nVAR PreviousValue = CALCULATE(SUM('Shipments'[Shipping_Cost]), SAMEPERIODLASTYEAR('Shipments'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Count of Pod Received",
+            "expression": "DISTINCTCOUNT('Shipments'[POD_Received])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Avg Delivery Rating",
+            "expression": "AVERAGE('Shipments'[Delivery_Rating])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Delivery Rating %",
+            "expression": "AVERAGE('Shipments'[Delivery_Rating])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Total Shipments Records",
+            "expression": "COUNTROWS('Shipments')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Shipments",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Shipments_Sheet = Source{[Item=\"Shipments\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Shipments_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Service_Records",
+        "columns": [
+          {
+            "name": "Service_ID",
+            "dataType": "string",
+            "sourceColumn": "Service_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Serial_Number",
+            "dataType": "string",
+            "sourceColumn": "Serial_Number",
+            "isHidden": false
+          },
+          {
+            "name": "SKU_Code",
+            "dataType": "string",
+            "sourceColumn": "SKU_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Service_Request_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Service_Request_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Service_Status",
+            "dataType": "string",
+            "sourceColumn": "Service_Status",
+            "isHidden": false
+          },
+          {
+            "name": "Issue_Type",
+            "dataType": "string",
+            "sourceColumn": "Issue_Type",
+            "isHidden": false
+          },
+          {
+            "name": "Priority",
+            "dataType": "string",
+            "sourceColumn": "Priority",
+            "isHidden": false
+          },
+          {
+            "name": "Warranty_Status",
+            "dataType": "string",
+            "sourceColumn": "Warranty_Status",
+            "isHidden": false
+          },
+          {
+            "name": "Technician_Assigned",
+            "dataType": "string",
+            "sourceColumn": "Technician_Assigned",
+            "isHidden": false
+          },
+          {
+            "name": "Scheduled_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Scheduled_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Completed_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Completed_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Labor_Hours",
+            "dataType": "double",
+            "sourceColumn": "Labor_Hours",
+            "isHidden": false
+          },
+          {
+            "name": "Labor_Cost",
+            "dataType": "double",
+            "sourceColumn": "Labor_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Parts_Cost",
+            "dataType": "int64",
+            "sourceColumn": "Parts_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Total_Cost",
+            "dataType": "double",
+            "sourceColumn": "Total_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Escalated_to_DDP",
+            "dataType": "string",
+            "sourceColumn": "Escalated_to_DDP",
+            "isHidden": false
+          },
+          {
+            "name": "Customer_Satisfaction",
+            "dataType": "double",
+            "sourceColumn": "Customer_Satisfaction",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Service Id",
+            "expression": "DISTINCTCOUNT('Service_Records'[Service_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Serial Number",
+            "expression": "DISTINCTCOUNT('Service_Records'[Serial_Number])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Sku Code",
+            "expression": "DISTINCTCOUNT('Service_Records'[SKU_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Service Status",
+            "expression": "DISTINCTCOUNT('Service_Records'[Service_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Issue Type",
+            "expression": "DISTINCTCOUNT('Service_Records'[Issue_Type])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Priority",
+            "expression": "DISTINCTCOUNT('Service_Records'[Priority])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Warranty Status",
+            "expression": "DISTINCTCOUNT('Service_Records'[Warranty_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Technician Assigned",
+            "expression": "DISTINCTCOUNT('Service_Records'[Technician_Assigned])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Labor Hours %",
+            "expression": "AVERAGE('Service_Records'[Labor_Hours])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Total Labor Cost",
+            "expression": "SUM('Service_Records'[Labor_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Labor Cost YoY %",
+            "expression": "VAR CurrentValue = SUM('Service_Records'[Labor_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Labor_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Total Parts Cost",
+            "expression": "SUM('Service_Records'[Parts_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Parts Cost YoY %",
+            "expression": "VAR CurrentValue = SUM('Service_Records'[Parts_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Parts_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Total Total Cost",
+            "expression": "SUM('Service_Records'[Total_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Total Cost YoY %",
+            "expression": "VAR CurrentValue = SUM('Service_Records'[Total_Cost])\nVAR PreviousValue = CALCULATE(SUM('Service_Records'[Total_Cost]), SAMEPERIODLASTYEAR('Service_Records'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Count of Escalated To Ddp",
+            "expression": "DISTINCTCOUNT('Service_Records'[Escalated_to_DDP])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Customer Satisfaction %",
+            "expression": "AVERAGE('Service_Records'[Customer_Satisfaction])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Total Service Records Records",
+            "expression": "COUNTROWS('Service_Records')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Service_Records",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Service_Records_Sheet = Source{[Item=\"Service_Records\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Service_Records_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Jobs",
+        "columns": [
+          {
+            "name": "Job_Number",
+            "dataType": "string",
+            "sourceColumn": "Job_Number",
+            "isHidden": false
+          },
+          {
+            "name": "Client_ID",
+            "dataType": "string",
+            "sourceColumn": "Client_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Client_Name",
+            "dataType": "string",
+            "sourceColumn": "Client_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Location_ID",
+            "dataType": "string",
+            "sourceColumn": "Location_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Job_Description",
+            "dataType": "string",
+            "sourceColumn": "Job_Description",
+            "isHidden": false
+          },
+          {
+            "name": "Units_Ordered",
+            "dataType": "int64",
+            "sourceColumn": "Units_Ordered",
+            "isHidden": false
+          },
+          {
+            "name": "Order_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Order_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Target_Delivery",
+            "dataType": "datetime",
+            "sourceColumn": "Target_Delivery",
+            "isHidden": false
+          },
+          {
+            "name": "Actual_Delivery",
+            "dataType": "datetime",
+            "sourceColumn": "Actual_Delivery",
+            "isHidden": false
+          },
+          {
+            "name": "Job_Status",
+            "dataType": "string",
+            "sourceColumn": "Job_Status",
+            "isHidden": false
+          },
+          {
+            "name": "Project_Manager",
+            "dataType": "string",
+            "sourceColumn": "Project_Manager",
+            "isHidden": false
+          },
+          {
+            "name": "Job_Value",
+            "dataType": "int64",
+            "sourceColumn": "Job_Value",
+            "isHidden": false
+          },
+          {
+            "name": "Payment_Status",
+            "dataType": "string",
+            "sourceColumn": "Payment_Status",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Job Number",
+            "expression": "DISTINCTCOUNT('Jobs'[Job_Number])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Id",
+            "expression": "DISTINCTCOUNT('Jobs'[Client_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Name",
+            "expression": "DISTINCTCOUNT('Jobs'[Client_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Location Id",
+            "expression": "DISTINCTCOUNT('Jobs'[Location_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Job Description",
+            "expression": "DISTINCTCOUNT('Jobs'[Job_Description])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Job Status",
+            "expression": "DISTINCTCOUNT('Jobs'[Job_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Project Manager",
+            "expression": "DISTINCTCOUNT('Jobs'[Project_Manager])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Job Value",
+            "expression": "SUM('Jobs'[Job_Value])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Job Value YoY %",
+            "expression": "VAR CurrentValue = SUM('Jobs'[Job_Value])\nVAR PreviousValue = CALCULATE(SUM('Jobs'[Job_Value]), SAMEPERIODLASTYEAR('Jobs'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Count of Payment Status",
+            "expression": "DISTINCTCOUNT('Jobs'[Payment_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Jobs Records",
+            "expression": "COUNTROWS('Jobs')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Jobs",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Jobs_Sheet = Source{[Item=\"Jobs\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Jobs_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Budget_Targets",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "isHidden": false
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "isHidden": false
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "sourceColumn": "Month_Name",
+            "isHidden": false
+          },
+          {
+            "name": "Target_Shipments",
+            "dataType": "int64",
+            "sourceColumn": "Target_Shipments",
+            "isHidden": false
+          },
+          {
+            "name": "Target_Revenue",
+            "dataType": "int64",
+            "sourceColumn": "Target_Revenue",
+            "isHidden": false
+          },
+          {
+            "name": "Target_Service_Completion_Rate",
+            "dataType": "double",
+            "sourceColumn": "Target_Service_Completion_Rate",
+            "isHidden": false
+          },
+          {
+            "name": "Target_Customer_Satisfaction",
+            "dataType": "double",
+            "sourceColumn": "Target_Customer_Satisfaction",
+            "isHidden": false
+          },
+          {
+            "name": "Budget_Shipping_Cost",
+            "dataType": "int64",
+            "sourceColumn": "Budget_Shipping_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Budget_Service_Cost",
+            "dataType": "int64",
+            "sourceColumn": "Budget_Service_Cost",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Month Name",
+            "expression": "DISTINCTCOUNT('Budget_Targets'[Month_Name])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Target Revenue",
+            "expression": "SUM('Budget_Targets'[Target_Revenue])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Avg Target Service Completion Rate",
+            "expression": "AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Target Service Completion Rate %",
+            "expression": "AVERAGE('Budget_Targets'[Target_Service_Completion_Rate])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Target Customer Satisfaction %",
+            "expression": "AVERAGE('Budget_Targets'[Target_Customer_Satisfaction])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Total Budget Shipping Cost",
+            "expression": "SUM('Budget_Targets'[Budget_Shipping_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Total Budget Service Cost",
+            "expression": "SUM('Budget_Targets'[Budget_Service_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Total Budget Targets Records",
+            "expression": "COUNTROWS('Budget_Targets')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Budget_Targets",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Budget_Targets_Sheet = Source{[Item=\"Budget_Targets\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Budget_Targets_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sales_Transactions",
+        "columns": [
+          {
+            "name": "Transaction_ID",
+            "dataType": "string",
+            "sourceColumn": "Transaction_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Shipment_ID",
+            "dataType": "string",
+            "sourceColumn": "Shipment_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Serial_Number",
+            "dataType": "string",
+            "sourceColumn": "Serial_Number",
+            "isHidden": false
+          },
+          {
+            "name": "SKU_Code",
+            "dataType": "string",
+            "sourceColumn": "SKU_Code",
+            "isHidden": false
+          },
+          {
+            "name": "Client_ID",
+            "dataType": "string",
+            "sourceColumn": "Client_ID",
+            "isHidden": false
+          },
+          {
+            "name": "Transaction_Date",
+            "dataType": "datetime",
+            "sourceColumn": "Transaction_Date",
+            "isHidden": false
+          },
+          {
+            "name": "Unit_Price",
+            "dataType": "int64",
+            "sourceColumn": "Unit_Price",
+            "isHidden": false
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "sourceColumn": "Discount",
+            "isHidden": false
+          },
+          {
+            "name": "Net_Price",
+            "dataType": "double",
+            "sourceColumn": "Net_Price",
+            "isHidden": false
+          },
+          {
+            "name": "Unit_Cost",
+            "dataType": "int64",
+            "sourceColumn": "Unit_Cost",
+            "isHidden": false
+          },
+          {
+            "name": "Gross_Profit",
+            "dataType": "double",
+            "sourceColumn": "Gross_Profit",
+            "isHidden": false
+          },
+          {
+            "name": "Profit_Margin_Percent",
+            "dataType": "double",
+            "sourceColumn": "Profit_Margin_Percent",
+            "isHidden": false
+          },
+          {
+            "name": "Payment_Method",
+            "dataType": "string",
+            "sourceColumn": "Payment_Method",
+            "isHidden": false
+          },
+          {
+            "name": "Invoice_Status",
+            "dataType": "string",
+            "sourceColumn": "Invoice_Status",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Count of Transaction Id",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Transaction_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Shipment Id",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Shipment_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Serial Number",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Serial_Number])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Sku Code",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[SKU_Code])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Client Id",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Client_ID])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Unit Price",
+            "expression": "SUM('Sales_Transactions'[Unit_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Unit Price YoY %",
+            "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Unit_Price])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Avg Unit Price",
+            "expression": "AVERAGE('Sales_Transactions'[Unit_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Total Discount",
+            "expression": "SUM('Sales_Transactions'[Discount])",
+            "formatString": "#,##0",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Discount YoY %",
+            "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Discount])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Discount]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Total Net Price",
+            "expression": "SUM('Sales_Transactions'[Net_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Net Price YoY %",
+            "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Net_Price])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Net_Price]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Avg Net Price",
+            "expression": "AVERAGE('Sales_Transactions'[Net_Price])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Total Unit Cost",
+            "expression": "SUM('Sales_Transactions'[Unit_Cost])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Unit Cost YoY %",
+            "expression": "VAR CurrentValue = SUM('Sales_Transactions'[Unit_Cost])\nVAR PreviousValue = CALCULATE(SUM('Sales_Transactions'[Unit_Cost]), SAMEPERIODLASTYEAR('Sales_Transactions'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Profit Margin Percent %",
+            "expression": "AVERAGE('Sales_Transactions'[Profit_Margin_Percent])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Count of Payment Method",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Payment_Method])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Count of Invoice Status",
+            "expression": "DISTINCTCOUNT('Sales_Transactions'[Invoice_Status])",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          },
+          {
+            "name": "Total Sales Transactions Records",
+            "expression": "COUNTROWS('Sales_Transactions')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales_Transactions",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Sales_Transactions_Sheet = Source{[Item=\"Sales_Transactions\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Sales_Transactions_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Performance_Over_Time",
+        "columns": [
+          {
+            "name": "Week_Ending",
+            "dataType": "datetime",
+            "sourceColumn": "Week_Ending",
+            "isHidden": false
+          },
+          {
+            "name": "Units_Shipped",
+            "dataType": "int64",
+            "sourceColumn": "Units_Shipped",
+            "isHidden": false
+          },
+          {
+            "name": "Units_Delivered",
+            "dataType": "int64",
+            "sourceColumn": "Units_Delivered",
+            "isHidden": false
+          },
+          {
+            "name": "Average_Delivery_Days",
+            "dataType": "double",
+            "sourceColumn": "Average_Delivery_Days",
+            "isHidden": false
+          },
+          {
+            "name": "Service_Requests",
+            "dataType": "int64",
+            "sourceColumn": "Service_Requests",
+            "isHidden": false
+          },
+          {
+            "name": "Service_Completion_Rate",
+            "dataType": "double",
+            "sourceColumn": "Service_Completion_Rate",
+            "isHidden": false
+          },
+          {
+            "name": "Average_Service_Days",
+            "dataType": "double",
+            "sourceColumn": "Average_Service_Days",
+            "isHidden": false
+          },
+          {
+            "name": "Customer_Satisfaction",
+            "dataType": "double",
+            "sourceColumn": "Customer_Satisfaction",
+            "isHidden": false
+          },
+          {
+            "name": "Warranty_Claims",
+            "dataType": "int64",
+            "sourceColumn": "Warranty_Claims",
+            "isHidden": false
+          },
+          {
+            "name": "Revenue",
+            "dataType": "int64",
+            "sourceColumn": "Revenue",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Average Delivery Days %",
+            "expression": "AVERAGE('Performance_Over_Time'[Average_Delivery_Days])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Avg Service Completion Rate",
+            "expression": "AVERAGE('Performance_Over_Time'[Service_Completion_Rate])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Averages"
+          },
+          {
+            "name": "Service Completion Rate %",
+            "expression": "AVERAGE('Performance_Over_Time'[Service_Completion_Rate])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Average Service Days %",
+            "expression": "AVERAGE('Performance_Over_Time'[Average_Service_Days])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Customer Satisfaction %",
+            "expression": "AVERAGE('Performance_Over_Time'[Customer_Satisfaction])",
+            "formatString": "0.0%",
+            "displayFolder": "Percentages"
+          },
+          {
+            "name": "Total Revenue",
+            "expression": "SUM('Performance_Over_Time'[Revenue])",
+            "formatString": "$#,##0.00",
+            "displayFolder": "Totals"
+          },
+          {
+            "name": "Revenue YoY %",
+            "expression": "VAR CurrentValue = SUM('Performance_Over_Time'[Revenue])\nVAR PreviousValue = CALCULATE(SUM('Performance_Over_Time'[Revenue]), SAMEPERIODLASTYEAR('Performance_Over_Time'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue, 0)",
+            "formatString": "0.0%",
+            "displayFolder": "Year-over-Year"
+          },
+          {
+            "name": "Total Performance Over Time Records",
+            "expression": "COUNTROWS('Performance_Over_Time')",
+            "formatString": "#,##0",
+            "displayFolder": "Counts"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Performance_Over_Time",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"[Source File Path]\"), null, true),",
+                "    Performance_Over_Time_Sheet = Source{[Item=\"Performance_Over_Time\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Performance_Over_Time_Sheet, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTable",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "datetime",
+            "sourceColumn": "Date",
+            "isHidden": false
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "isHidden": false
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "isHidden": false
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "sourceColumn": "Month Name",
+            "isHidden": false
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "isHidden": false
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "isHidden": false
+          },
+          {
+            "name": "Day Name",
+            "dataType": "string",
+            "sourceColumn": "Day Name",
+            "isHidden": false
+          },
+          {
+            "name": "Week Number",
+            "dataType": "int64",
+            "sourceColumn": "Week Number",
+            "isHidden": false
+          },
+          {
+            "name": "Is Weekend",
+            "dataType": "boolean",
+            "sourceColumn": "Is Weekend",
+            "isHidden": false
+          },
+          {
+            "name": "Year-Month",
+            "dataType": "string",
+            "sourceColumn": "Year-Month",
+            "isHidden": false
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "DateTable",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    StartDate = #date(2020, 1, 1),",
+                "    EndDate = #date(2030, 12, 31),",
+                "    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,",
+                "    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),",
+                "    #\"Converted to Table\" = Table.FromList(DateList, Splitter.SplitByNothing(), {\"Date\"}, null, ExtraValues.Error),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Converted to Table\", {\"Date\", type date}),",
+                "    #\"Added Year\" = Table.AddColumn(#\"Changed Type\", \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    #\"Added Month\" = Table.AddColumn(#\"Added Year\", \"Month\", each Date.Month([Date]), Int64.Type),",
+                "    #\"Added Month Name\" = Table.AddColumn(#\"Added Month\", \"Month Name\", each Date.MonthName([Date]), type text),",
+                "    #\"Added Quarter\" = Table.AddColumn(#\"Added Month Name\", \"Quarter\", each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    #\"Added Day\" = Table.AddColumn(#\"Added Quarter\", \"Day\", each Date.Day([Date]), Int64.Type),",
+                "    #\"Added Day Name\" = Table.AddColumn(#\"Added Day\", \"Day Name\", each Date.DayOfWeekName([Date]), type text),",
+                "    #\"Added Week Number\" = Table.AddColumn(#\"Added Day Name\", \"Week Number\", each Date.WeekOfYear([Date]), Int64.Type),",
+                "    #\"Added Is Weekend\" = Table.AddColumn(#\"Added Week Number\", \"Is Weekend\", each Date.DayOfWeek([Date]) >= 5, type logical),",
+                "    #\"Added Year-Month\" = Table.AddColumn(#\"Added Is Weekend\", \"Year-Month\", each Text.From([Year]) & \"-\" & Text.PadStart(Text.From([Month]), 2, \"0\"), type text)",
+                "in",
+                "    #\"Added Year-Month\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Clients_Geography",
+        "fromTable": "Clients",
+        "fromColumn": "Location_ID",
+        "toTable": "Geography",
+        "toColumn": "Location_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Inventory_Geography",
+        "fromTable": "Inventory",
+        "fromColumn": "Location",
+        "toTable": "Geography",
+        "toColumn": "Location_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Inventory_Geography",
+        "fromTable": "Inventory",
+        "fromColumn": "Location_ID",
+        "toTable": "Geography",
+        "toColumn": "Location_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Shipments_Geography",
+        "fromTable": "Shipments",
+        "fromColumn": "Location_ID",
+        "toTable": "Geography",
+        "toColumn": "Location_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Jobs_Geography",
+        "fromTable": "Jobs",
+        "fromColumn": "Location_ID",
+        "toTable": "Geography",
+        "toColumn": "Location_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Inventory_SKU_Master",
+        "fromTable": "Inventory",
+        "fromColumn": "SKU_Code",
+        "toTable": "SKU_Master",
+        "toColumn": "SKU_Code",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Shipments_SKU_Master",
+        "fromTable": "Shipments",
+        "fromColumn": "SKU_Code",
+        "toTable": "SKU_Master",
+        "toColumn": "SKU_Code",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Service_Records_SKU_Master",
+        "fromTable": "Service_Records",
+        "fromColumn": "SKU_Code",
+        "toTable": "SKU_Master",
+        "toColumn": "SKU_Code",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_SKU_Master",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "SKU_Code",
+        "toTable": "SKU_Master",
+        "toColumn": "SKU_Code",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_SKU_Master",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Unit_Cost",
+        "toTable": "SKU_Master",
+        "toColumn": "Unit_Cost",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_SKU_Master",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Unit_Price",
+        "toTable": "SKU_Master",
+        "toColumn": "Unit_Price",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Shipments_Clients",
+        "fromTable": "Shipments",
+        "fromColumn": "Client_ID",
+        "toTable": "Clients",
+        "toColumn": "Client_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Shipments_Clients",
+        "fromTable": "Shipments",
+        "fromColumn": "Client_Name",
+        "toTable": "Clients",
+        "toColumn": "Client_Name",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Jobs_Clients",
+        "fromTable": "Jobs",
+        "fromColumn": "Client_ID",
+        "toTable": "Clients",
+        "toColumn": "Client_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Jobs_Clients",
+        "fromTable": "Jobs",
+        "fromColumn": "Client_Name",
+        "toTable": "Clients",
+        "toColumn": "Client_Name",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_Clients",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Client_ID",
+        "toTable": "Clients",
+        "toColumn": "Client_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Shipments_Inventory",
+        "fromTable": "Shipments",
+        "fromColumn": "Serial_Number",
+        "toTable": "Inventory",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Inventory_Shipments",
+        "fromTable": "Inventory",
+        "fromColumn": "Job_Number",
+        "toTable": "Shipments",
+        "toColumn": "Job_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Service_Records_Inventory",
+        "fromTable": "Service_Records",
+        "fromColumn": "Serial_Number",
+        "toTable": "Inventory",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Inventory_Jobs",
+        "fromTable": "Inventory",
+        "fromColumn": "Job_Number",
+        "toTable": "Jobs",
+        "toColumn": "Job_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_Inventory",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Serial_Number",
+        "toTable": "Inventory",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Service_Records_Shipments",
+        "fromTable": "Service_Records",
+        "fromColumn": "Serial_Number",
+        "toTable": "Shipments",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Jobs_Shipments",
+        "fromTable": "Jobs",
+        "fromColumn": "Job_Number",
+        "toTable": "Shipments",
+        "toColumn": "Job_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_Shipments",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Shipment_ID",
+        "toTable": "Shipments",
+        "toColumn": "Shipment_ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_Shipments",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Serial_Number",
+        "toTable": "Shipments",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "Sales_Transactions_Service_Records",
+        "fromTable": "Sales_Transactions",
+        "fromColumn": "Serial_Number",
+        "toTable": "Service_Records",
+        "toColumn": "Serial_Number",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ]
+  }
+}

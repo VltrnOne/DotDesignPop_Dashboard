@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DotDesignPop Executive Dashboard - Preview</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00A1E4;
+            --primary-light: #33B4EA;
+            --primary-lighter: #66C7F0;
+            --background: #131515;
+            --surface: #FFFFFF;
+            --text-primary: #131515;
+            --text-secondary: #666666;
+            --good: #A1EF8B;
+            --neutral: #FFD400;
+            --bad: #DB2B39;
+            --navy: #152860;
+            --teal: #104547;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .preview-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .preview-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .preview-header p {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .dashboard-container {
+            width: 1280px;
+            height: 720px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: flex;
+            position: relative;
+        }
+        
+        /* Navigation Panel */
+        .nav-panel {
+            width: 120px;
+            height: 100%;
+            background: var(--background);
+            display: flex;
+            flex-direction: column;
+            padding: 15px 0;
+        }
+        
+        .nav-item {
+            padding: 12px 15px;
+            color: #888;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            background: rgba(0,161,228,0.1);
+        }
+        
+        .nav-logo {
+            margin-top: auto;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .nav-logo img {
+            width: 80px;
+            opacity: 0.8;
+        }
+        
+        .nav-logo-text {
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Visual Cards */
+        .visual {
+            position: absolute;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .visual-header {
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .visual-content {
+            padding: 12px;
+            height: calc(100% - 35px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* KPI Card */
+        .kpi-card .visual-content {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px;
+        }
+        
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .kpi-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+        
+        /* Chart placeholders */
+        .chart-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 10px;
+        }
+        
+        .bar {
+            width: 12%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 3px 3px 0 0;
+            animation: growBar 1s ease-out forwards;
+        }
+        
+        @keyframes growBar {
+            from { height: 0; }
+        }
+        
+        /* Area Chart */
+        .area-chart {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .area-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .area-fill {
+            fill: url(#areaGradient);
+            opacity: 0.3;
+        }
+        
+        .area-line {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2;
+        }
+        
+        /* Donut Chart */
+        .donut-chart {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .donut-chart svg {
+            width: 80%;
+            height: 80%;
+        }
+        
+        /* Matrix/Table */
+        .matrix-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            font-size: 10px;
+        }
+        
+        .matrix-header {
+            display: flex;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .matrix-header div, .matrix-row div {
+            flex: 1;
+            padding: 8px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .matrix-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .matrix-row:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .matrix-row div {
+            border-right: 1px solid #eee;
+        }
+        
+        /* Slicer */
+        .slicer-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px;
+        }
+        
+        .slicer-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        
+        .slicer-input {
+            flex: 1;
+            height: 30px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 0 10px;
+            font-size: 11px;
+        }
+        
+        /* Page tabs */
+        .page-tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .page-tab {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            color: #888;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .page-tab:hover {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+        
+        .page-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #888;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-header">
+        <h1>🎯 DotDesignPop Executive Dashboard</h1>
+        <p>Interactive Preview • 7 Pages • 18 Measures • Click tabs below to navigate</p>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- Navigation Panel -->
+        <div class="nav-panel">
+            <div class="nav-item active" data-page="executive">Executive</div>
+            <div class="nav-item" data-page="inventory">Inventory</div>
+            <div class="nav-item" data-page="shipments">Shipments</div>
+            <div class="nav-item" data-page="service">Service</div>
+            <div class="nav-item" data-page="customers">Customers</div>
+            <div class="nav-item" data-page="jobs">Jobs & Revenue</div>
+            <div class="nav-item" data-page="performance">Performance</div>
+            <div class="nav-logo">
+                <div class="nav-logo-text">DOT DESIGN POP</div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- SVG Definitions -->
+            <svg width="0" height="0">
+                <defs>
+                    <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00A1E4;stop-opacity:0.4" />
+                        <stop offset="100%" style="stop-color:#00A1E4;stop-opacity:0.05" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            
+            <!-- Page 1: Executive Dashboard -->
+            <div class="page active" id="executive">
+                <!-- KPI Cards Row -->
+                <div class="visual kpi-card" style="left:30px;top:10px;width:140px;height:80px;">
+                    <div class="visual-header">Total Revenue</div>
+                    <div class="visual-content">
+                        <div class="kpi-value">$2.4M</div>
+                    </div>
+                </div>
+                <div class="visual kpi-card" style="left:180px;top:10px;width:140px;height:80px;">
+                    <div class="visual-header">Net Price</div>
+                    <div class="visual-content">
+                        <div class="kpi-value">$1.8M</div>
+                    </div>
+                </div>
+                <div class="visual kpi-card" style="left:330px;top:10px;width:140px;height:80px;">
+                    <div class="visual-header">Shipping Cost</div>
+                    <div class="visual-content">
+                        <div class="kpi-value">$245K</div>
+                    </div>
+                </div>
+                <div class="visual kpi-card" style="left:480px;top:10px;width:140px;height:80px;">
+                    <div class="visual-header">Achievement</div>
+                    <div class="visual-content">
+                        <div class="kpi-value" style="color:#A1EF8B;">94.2%</div>
+                    </div>
+                </div>
+                
+                <!-- Revenue Trend Chart -->
+                <div class="visual" style="left:640px;top:10px;width:480px;height:160px;">
+                    <div class="visual-header">Revenue Trend</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,80 Q50,60 100,65 T200,45 T300,55 T400,30 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,80 Q50,60 100,65 T200,45 T300,55 T400,30"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Matrix -->
+                <div class="visual" style="left:30px;top:100px;width:560px;height:240px;">
+                    <div class="visual-header">Revenue by Region</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Region</div>
+                                <div>Country</div>
+                                <div>Revenue</div>
+                                <div>Achievement</div>
+                            </div>
+                            <div class="matrix-row"><div>North America</div><div>USA</div><div>$892,450</div><div style="color:#A1EF8B;">96.2%</div></div>
+                            <div class="matrix-row"><div>North America</div><div>Canada</div><div>$234,120</div><div style="color:#A1EF8B;">92.1%</div></div>
+                            <div class="matrix-row"><div>Europe</div><div>UK</div><div>$445,890</div><div style="color:#FFD400;">88.4%</div></div>
+                            <div class="matrix-row"><div>Europe</div><div>Germany</div><div>$367,200</div><div style="color:#A1EF8B;">95.3%</div></div>
+                            <div class="matrix-row"><div>Asia Pacific</div><div>Australia</div><div>$289,340</div><div style="color:#A1EF8B;">91.7%</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Donut Charts -->
+                <div class="visual" style="left:610px;top:180px;width:210px;height:160px;">
+                    <div class="visual-header">By Category</div>
+                    <div class="visual-content">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#00A1E4" stroke-width="15" stroke-dasharray="100 151" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#131515" stroke-width="15" stroke-dasharray="60 191" stroke-dashoffset="-100" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD400" stroke-width="15" stroke-dasharray="50 201" stroke-dashoffset="-160" transform="rotate(-90 50 50)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual" style="left:830px;top:180px;width:210px;height:160px;">
+                    <div class="visual-header">By Client Type</div>
+                    <div class="visual-content">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#00A1E4" stroke-width="15" stroke-dasharray="120 131" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#A1EF8B" stroke-width="15" stroke-dasharray="80 171" stroke-dashoffset="-120" transform="rotate(-90 50 50)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bar Charts -->
+                <div class="visual" style="left:610px;top:350px;width:210px;height:160px;">
+                    <div class="visual-header">Top Clients</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">Acme Corp</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:90%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">TechFlow</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:75%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">DataSys</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:60%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">CloudNet</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:45%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual" style="left:830px;top:350px;width:210px;height:160px;">
+                    <div class="visual-header">Top Products</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">Widget Pro</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:85%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">DataPack</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:70%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">CloudKit</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:55%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:60px;">SyncTool</span><div style="flex:1;height:12px;background:var(--primary);border-radius:2px;width:40%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Date Slicer -->
+                <div class="visual" style="left:30px;top:350px;width:560px;height:45px;">
+                    <div class="visual-content" style="height:100%;">
+                        <div class="slicer-placeholder">
+                            <span class="slicer-label">Date Range:</span>
+                            <input type="text" class="slicer-input" value="Jan 2024 - Dec 2024" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 2: Inventory -->
+            <div class="page" id="inventory">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Inventory Value</div>
+                    <div class="visual-content"><div class="kpi-value">$1.2M</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:210px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Records</div>
+                    <div class="visual-content"><div class="kpi-value">8,432</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:390px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Avg Stock</div>
+                    <div class="visual-content"><div class="kpi-value">245</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:380px;height:230px;">
+                    <div class="visual-header">By Warehouse</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder">
+                            <div class="bar" style="height:85%;"></div>
+                            <div class="bar" style="height:65%;"></div>
+                            <div class="bar" style="height:75%;"></div>
+                            <div class="bar" style="height:55%;"></div>
+                            <div class="bar" style="height:45%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:430px;top:10px;width:620px;height:320px;">
+                    <div class="visual-header">Inventory Details</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Product</div>
+                                <div>Warehouse</div>
+                                <div>Value</div>
+                                <div>Stock</div>
+                            </div>
+                            <div class="matrix-row"><div>Widget Pro</div><div>Warehouse A</div><div>$125,400</div><div>320</div></div>
+                            <div class="matrix-row"><div>DataPack</div><div>Warehouse B</div><div>$98,200</div><div>245</div></div>
+                            <div class="matrix-row"><div>CloudKit</div><div>Warehouse A</div><div>$87,650</div><div>189</div></div>
+                            <div class="matrix-row"><div>SyncTool</div><div>Warehouse C</div><div>$76,300</div><div>156</div></div>
+                            <div class="matrix-row"><div>NetHub</div><div>Warehouse B</div><div>$65,800</div><div>134</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:340px;width:230px;height:180px;">
+                    <div class="visual-header">By Category</div>
+                    <div class="visual-content">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#00A1E4" stroke-width="15" stroke-dasharray="90 161" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD400" stroke-width="15" stroke-dasharray="70 181" stroke-dashoffset="-90" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#A1EF8B" stroke-width="15" stroke-dasharray="60 191" stroke-dashoffset="-160" transform="rotate(-90 50 50)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:270px;top:340px;width:380px;height:180px;">
+                    <div class="visual-header">Inventory Trend</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,70 Q50,50 100,55 T200,40 T300,50 T400,35 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,70 Q50,50 100,55 T200,40 T300,50 T400,35"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 3: Shipments -->
+            <div class="page" id="shipments">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:150px;height:80px;">
+                    <div class="visual-header">Shipments</div>
+                    <div class="visual-content"><div class="kpi-value">3,247</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:190px;top:10px;width:150px;height:80px;">
+                    <div class="visual-header">Shipping Cost</div>
+                    <div class="visual-content"><div class="kpi-value">$245K</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:350px;top:10px;width:150px;height:80px;">
+                    <div class="visual-header">Avg Rating</div>
+                    <div class="visual-content"><div class="kpi-value">4.6</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:510px;top:10px;width:150px;height:80px;">
+                    <div class="visual-header">On-Time %</div>
+                    <div class="visual-content"><div class="kpi-value" style="color:#A1EF8B;">92.3%</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:330px;height:230px;">
+                    <div class="visual-header">By Carrier</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:10px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">FedEx</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:90%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">UPS</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:75%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">DHL</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:60%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">USPS</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:40%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:380px;top:100px;width:430px;height:230px;">
+                    <div class="visual-header">Cost Trend</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,75 Q50,65 100,70 T200,50 T300,60 T400,40 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,75 Q50,65 100,70 T200,50 T300,60 T400,40"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:830px;top:100px;width:220px;height:180px;">
+                    <div class="visual-header">Delivery Status</div>
+                    <div class="visual-content">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#A1EF8B" stroke-width="15" stroke-dasharray="150 101" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD400" stroke-width="15" stroke-dasharray="50 201" stroke-dashoffset="-150" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#DB2B39" stroke-width="15" stroke-dasharray="20 231" stroke-dashoffset="-200" transform="rotate(-90 50 50)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:340px;width:1020px;height:180px;">
+                    <div class="visual-header">Shipment Details</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Shipment ID</div>
+                                <div>Carrier</div>
+                                <div>Status</div>
+                                <div>Cost</div>
+                                <div>Rating</div>
+                            </div>
+                            <div class="matrix-row"><div>SHP-001</div><div>FedEx</div><div style="color:#A1EF8B;">On-Time</div><div>$125</div><div>4.8</div></div>
+                            <div class="matrix-row"><div>SHP-002</div><div>UPS</div><div style="color:#A1EF8B;">On-Time</div><div>$98</div><div>4.5</div></div>
+                            <div class="matrix-row"><div>SHP-003</div><div>DHL</div><div style="color:#FFD400;">Delayed</div><div>$156</div><div>3.9</div></div>
+                            <div class="matrix-row"><div>SHP-004</div><div>FedEx</div><div style="color:#A1EF8B;">On-Time</div><div>$89</div><div>4.7</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 4: Service -->
+            <div class="page" id="service">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Service Records</div>
+                    <div class="visual-content"><div class="kpi-value">1,892</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:210px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Completion Rate</div>
+                    <div class="visual-content"><div class="kpi-value" style="color:#A1EF8B;">96.4%</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:390px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Avg Cost</div>
+                    <div class="visual-content"><div class="kpi-value">$342</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:380px;height:230px;">
+                    <div class="visual-header">By Type</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder">
+                            <div class="bar" style="height:90%;"></div>
+                            <div class="bar" style="height:70%;"></div>
+                            <div class="bar" style="height:55%;"></div>
+                            <div class="bar" style="height:40%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:430px;top:100px;width:230px;height:180px;">
+                    <div class="visual-header">Service Status</div>
+                    <div class="visual-content">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#A1EF8B" stroke-width="15" stroke-dasharray="170 81" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD400" stroke-width="15" stroke-dasharray="40 211" stroke-dashoffset="-170" transform="rotate(-90 50 50)"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#00A1E4" stroke-width="15" stroke-dasharray="30 221" stroke-dashoffset="-210" transform="rotate(-90 50 50)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:680px;top:100px;width:370px;height:180px;">
+                    <div class="visual-header">Service Trend</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,60 Q50,70 100,55 T200,45 T300,50 T400,35 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,60 Q50,70 100,55 T200,45 T300,50 T400,35"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:340px;width:1020px;height:180px;">
+                    <div class="visual-header">Service Details</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Service ID</div>
+                                <div>Type</div>
+                                <div>Status</div>
+                                <div>Cost</div>
+                            </div>
+                            <div class="matrix-row"><div>SVC-001</div><div>Maintenance</div><div style="color:#A1EF8B;">Completed</div><div>$450</div></div>
+                            <div class="matrix-row"><div>SVC-002</div><div>Repair</div><div style="color:#A1EF8B;">Completed</div><div>$280</div></div>
+                            <div class="matrix-row"><div>SVC-003</div><div>Installation</div><div style="color:#FFD400;">In Progress</div><div>$620</div></div>
+                            <div class="matrix-row"><div>SVC-004</div><div>Support</div><div style="color:#A1EF8B;">Completed</div><div>$150</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 5: Customers -->
+            <div class="page" id="customers">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Total Clients</div>
+                    <div class="visual-content"><div class="kpi-value">248</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:210px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Avg Satisfaction</div>
+                    <div class="visual-content"><div class="kpi-value" style="color:#A1EF8B;">4.7</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:390px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Revenue</div>
+                    <div class="visual-content"><div class="kpi-value">$2.4M</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:330px;height:230px;">
+                    <div class="visual-header">By Type</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder">
+                            <div class="bar" style="height:85%;"></div>
+                            <div class="bar" style="height:60%;"></div>
+                            <div class="bar" style="height:45%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:380px;top:100px;width:330px;height:230px;">
+                    <div class="visual-header">By Region</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:12px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:80px;">North America</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:90%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:80px;">Europe</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:70%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:80px;">Asia Pacific</span><div style="flex:1;height:16px;background:var(--primary);border-radius:2px;width:50%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:730px;top:10px;width:320px;height:320px;">
+                    <div class="visual-header">Top Clients</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Client</div>
+                                <div>Revenue</div>
+                                <div>Rating</div>
+                            </div>
+                            <div class="matrix-row"><div>Acme Corp</div><div>$342,500</div><div>4.9</div></div>
+                            <div class="matrix-row"><div>TechFlow</div><div>$287,300</div><div>4.8</div></div>
+                            <div class="matrix-row"><div>DataSys</div><div>$234,100</div><div>4.7</div></div>
+                            <div class="matrix-row"><div>CloudNet</div><div>$198,400</div><div>4.6</div></div>
+                            <div class="matrix-row"><div>NetPro</div><div>$167,200</div><div>4.5</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:340px;width:480px;height:180px;">
+                    <div class="visual-header">Satisfaction Trend</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,50 Q50,45 100,40 T200,35 T300,30 T400,25 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,50 Q50,45 100,40 T200,35 T300,30 T400,25"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 6: Jobs & Revenue -->
+            <div class="page" id="jobs">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Total Jobs</div>
+                    <div class="visual-content"><div class="kpi-value">1,456</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:210px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Revenue</div>
+                    <div class="visual-content"><div class="kpi-value">$2.4M</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:390px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">vs Target</div>
+                    <div class="visual-content"><div class="kpi-value" style="color:#A1EF8B;">+$145K</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:380px;height:230px;">
+                    <div class="visual-header">Jobs by Status</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder">
+                            <div class="bar" style="height:80%;background:linear-gradient(180deg, #A1EF8B 0%, #7BC86C 100%);"></div>
+                            <div class="bar" style="height:55%;background:linear-gradient(180deg, #FFD400 0%, #E6BF00 100%);"></div>
+                            <div class="bar" style="height:25%;background:linear-gradient(180deg, #00A1E4 0%, #0080B5 100%);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:430px;top:100px;width:430px;height:230px;">
+                    <div class="visual-header">Revenue vs Target</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder">
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                                <div class="bar" style="height:75%;width:25px;"></div>
+                                <div style="width:25px;height:70%;background:#131515;border-radius:3px;margin-top:-70%;opacity:0.3;"></div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                                <div class="bar" style="height:85%;width:25px;"></div>
+                                <div style="width:25px;height:80%;background:#131515;border-radius:3px;margin-top:-80%;opacity:0.3;"></div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                                <div class="bar" style="height:90%;width:25px;"></div>
+                                <div style="width:25px;height:85%;background:#131515;border-radius:3px;margin-top:-85%;opacity:0.3;"></div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                                <div class="bar" style="height:95%;width:25px;"></div>
+                                <div style="width:25px;height:90%;background:#131515;border-radius:3px;margin-top:-90%;opacity:0.3;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:340px;width:1020px;height:180px;">
+                    <div class="visual-header">Job Details</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Job ID</div>
+                                <div>Type</div>
+                                <div>Status</div>
+                                <div>Revenue</div>
+                            </div>
+                            <div class="matrix-row"><div>JOB-001</div><div>Project</div><div style="color:#A1EF8B;">Completed</div><div>$45,200</div></div>
+                            <div class="matrix-row"><div>JOB-002</div><div>Support</div><div style="color:#FFD400;">In Progress</div><div>$12,800</div></div>
+                            <div class="matrix-row"><div>JOB-003</div><div>Consulting</div><div style="color:#A1EF8B;">Completed</div><div>$28,500</div></div>
+                            <div class="matrix-row"><div>JOB-004</div><div>Project</div><div style="color:#00A1E4;">Planned</div><div>$62,000</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page 7: Performance -->
+            <div class="page" id="performance">
+                <div class="visual kpi-card" style="left:30px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Revenue</div>
+                    <div class="visual-content"><div class="kpi-value">$2.4M</div></div>
+                </div>
+                <div class="visual kpi-card" style="left:210px;top:10px;width:170px;height:80px;">
+                    <div class="visual-header">Achievement</div>
+                    <div class="visual-content"><div class="kpi-value" style="color:#A1EF8B;">94.2%</div></div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:100px;width:560px;height:260px;">
+                    <div class="visual-header">Performance by Period</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Year</div>
+                                <div>Quarter</div>
+                                <div>Month</div>
+                                <div>Revenue</div>
+                                <div>Achievement</div>
+                            </div>
+                            <div class="matrix-row"><div>2024</div><div>Q1</div><div>January</div><div>$198,400</div><div style="color:#A1EF8B;">96.2%</div></div>
+                            <div class="matrix-row"><div>2024</div><div>Q1</div><div>February</div><div>$187,600</div><div style="color:#A1EF8B;">92.8%</div></div>
+                            <div class="matrix-row"><div>2024</div><div>Q1</div><div>March</div><div>$215,300</div><div style="color:#A1EF8B;">98.4%</div></div>
+                            <div class="matrix-row"><div>2024</div><div>Q2</div><div>April</div><div>$203,100</div><div style="color:#A1EF8B;">94.1%</div></div>
+                            <div class="matrix-row"><div>2024</div><div>Q2</div><div>May</div><div>$221,800</div><div style="color:#A1EF8B;">97.6%</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:610px;top:10px;width:450px;height:180px;">
+                    <div class="visual-header">Revenue Over Time</div>
+                    <div class="visual-content">
+                        <div class="area-chart">
+                            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                                <path class="area-fill" d="M0,80 Q30,70 60,75 T120,60 T180,55 T240,45 T300,50 T360,35 T400,30 L400,100 L0,100 Z"/>
+                                <path class="area-line" d="M0,80 Q30,70 60,75 T120,60 T180,55 T240,45 T300,50 T360,35 T400,30"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:610px;top:200px;width:210px;height:160px;">
+                    <div class="visual-header">By Region</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">NA</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:90%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">Europe</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:70%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">APAC</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:50%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:830px;top:200px;width:210px;height:160px;">
+                    <div class="visual-header">By Category</div>
+                    <div class="visual-content">
+                        <div class="chart-placeholder" style="flex-direction:column;align-items:stretch;justify-content:center;gap:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">Tech</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:85%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">Services</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:65%;"></div></div>
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:9px;width:50px;">Products</span><div style="flex:1;height:14px;background:var(--primary);border-radius:2px;width:45%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visual" style="left:30px;top:370px;width:1020px;height:150px;">
+                    <div class="visual-header">Performance Details</div>
+                    <div class="visual-content" style="padding:0;">
+                        <div class="matrix-placeholder">
+                            <div class="matrix-header">
+                                <div>Month</div>
+                                <div>Region</div>
+                                <div>Revenue</div>
+                                <div>Target</div>
+                                <div>Achievement</div>
+                            </div>
+                            <div class="matrix-row"><div>January</div><div>North America</div><div>$145,200</div><div>$150,000</div><div style="color:#A1EF8B;">96.8%</div></div>
+                            <div class="matrix-row"><div>January</div><div>Europe</div><div>$53,200</div><div>$55,000</div><div style="color:#A1EF8B;">96.7%</div></div>
+                            <div class="matrix-row"><div>February</div><div>North America</div><div>$138,600</div><div>$145,000</div><div style="color:#A1EF8B;">95.6%</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page Tabs -->
+    <div class="page-tabs">
+        <button class="page-tab active" data-page="executive">Executive</button>
+        <button class="page-tab" data-page="inventory">Inventory</button>
+        <button class="page-tab" data-page="shipments">Shipments</button>
+        <button class="page-tab" data-page="service">Service</button>
+        <button class="page-tab" data-page="customers">Customers</button>
+        <button class="page-tab" data-page="jobs">Jobs & Revenue</button>
+        <button class="page-tab" data-page="performance">Performance</button>
+    </div>
+    
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background:#00A1E4;"></div>Primary</div>
+        <div class="legend-item"><div class="legend-color" style="background:#131515;"></div>Secondary</div>
+        <div class="legend-item"><div class="legend-color" style="background:#A1EF8B;"></div>Good</div>
+        <div class="legend-item"><div class="legend-color" style="background:#FFD400;"></div>Neutral</div>
+        <div class="legend-item"><div class="legend-color" style="background:#DB2B39;"></div>Bad</div>
+    </div>
+    
+    <script>
+        // Page navigation
+        document.querySelectorAll('.nav-item, .page-tab').forEach(item => {
+            item.addEventListener('click', function() {
+                const page = this.dataset.page;
+                
+                // Update nav items
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+                
+                // Update tabs
+                document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector(`.page-tab[data-page="${page}"]`).classList.add('active');
+                
+                // Show page
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(page).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

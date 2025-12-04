@@ -1,0 +1,82 @@
+table Jobs
+	lineageTag: b8c9d0e1-8888-8888-8888-888888888888
+
+	column Job_Number
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-888888888889
+		summarizeBy: none
+		sourceColumn: Job_Number
+
+	column Client_ID
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888a
+		summarizeBy: none
+		sourceColumn: Client_ID
+
+	column Client_Name
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888b
+		summarizeBy: none
+		sourceColumn: Client_Name
+
+	column Location_ID
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888c
+		summarizeBy: none
+		sourceColumn: Location_ID
+
+	column Job_Description
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888d
+		summarizeBy: none
+		sourceColumn: Job_Description
+
+	column Units_Ordered
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888e
+		summarizeBy: sum
+		sourceColumn: Units_Ordered
+
+	column Order_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b8c9d0e1-8888-8888-8888-88888888888f
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+	column Target_Delivery
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b8c9d0e1-8888-8888-8888-888888888890
+		summarizeBy: none
+		sourceColumn: Target_Delivery
+
+	column Job_Status
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-888888888891
+		summarizeBy: none
+		sourceColumn: Job_Status
+
+	column Job_Value
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: b8c9d0e1-8888-8888-8888-888888888892
+		summarizeBy: sum
+		sourceColumn: Job_Value
+
+	column Project_Manager
+		dataType: string
+		lineageTag: b8c9d0e1-8888-8888-8888-888888888893
+		summarizeBy: none
+		sourceColumn: Project_Manager
+
+	partition Jobs = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Jobs_Sheet = Source{[Item="Jobs",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Jobs_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

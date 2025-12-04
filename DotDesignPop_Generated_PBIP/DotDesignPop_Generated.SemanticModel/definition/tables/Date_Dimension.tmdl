@@ -1,0 +1,12 @@
+table 'Date_Dimension'
+  lineageTag: 77362f97-9b8a-4dc9-9afb-213af3fb1964
+
+  partition 'Date_Dimension' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Date_Dimension_Sheet = Source{[Item="Date_Dimension",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Date_Dimension_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

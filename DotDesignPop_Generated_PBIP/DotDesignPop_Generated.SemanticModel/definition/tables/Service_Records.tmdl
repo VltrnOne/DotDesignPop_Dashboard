@@ -1,0 +1,12 @@
+table 'Service_Records'
+  lineageTag: dee5ba31-ec2f-4ab8-9506-cfca7e28f9bb
+
+  partition 'Service_Records' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("C:\\Users\\vltrn\\Documents\\my-project\\DotDesignPop_Dashboard\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Service_Records_Sheet = Source{[Item="Service_Records",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Service_Records_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

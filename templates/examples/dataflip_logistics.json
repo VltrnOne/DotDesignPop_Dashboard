@@ -1,0 +1,543 @@
+{
+  "$schema": "../schema/dashboard.schema.json",
+  "name": "Transportation_Logistics",
+  "version": "1.0.0",
+  "description": "DataFlip-style Transportation and Logistics Analysis Dashboard",
+
+  "theme": {
+    "name": "DataFlip Purple",
+    "colors": {
+      "primary": "#5B4B8A",
+      "primaryLight": "#7B68A6",
+      "primaryLighter": "#9D8EC2",
+      "background": "#1E1E3F",
+      "surface": "#FFFFFF",
+      "textPrimary": "#333333",
+      "textSecondary": "#666666",
+      "good": "#4CAF50",
+      "neutral": "#FFC107",
+      "bad": "#E57373"
+    },
+    "dataColors": ["#5B4B8A", "#7B68A6", "#9D8EC2", "#4CAF50", "#FFC107", "#E57373"],
+    "typography": {
+      "titleFont": "Segoe UI Semibold",
+      "bodyFont": "Segoe UI",
+      "titleSize": 20,
+      "bodySize": 11
+    }
+  },
+
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "gridSize": 10
+  },
+
+  "navigation": {
+    "show": true,
+    "width": 120,
+    "position": "left",
+    "style": {
+      "background": "#1E1E3F",
+      "activeColor": "#5B4B8A",
+      "textColor": "#FFFFFF"
+    },
+    "logo": {
+      "position": "bottom"
+    }
+  },
+
+  "dataModel": {
+    "tables": [
+      {
+        "name": "Bookings",
+        "columns": [
+          {"name": "Booking_ID", "type": "int64"},
+          {"name": "Booking_Date", "type": "dateTime"},
+          {"name": "Customer_ID", "type": "int64"},
+          {"name": "Driver_ID", "type": "int64"},
+          {"name": "Route_ID", "type": "int64"},
+          {"name": "Status", "type": "string"},
+          {"name": "Distance", "type": "double"},
+          {"name": "Trip_Days", "type": "double"},
+          {"name": "ETA_Days", "type": "double"}
+        ]
+      },
+      {
+        "name": "Routes",
+        "columns": [
+          {"name": "Route_ID", "type": "int64"},
+          {"name": "Origin_City", "type": "string"},
+          {"name": "Destination_City", "type": "string"},
+          {"name": "Route_Type", "type": "string"},
+          {"name": "State_Route", "type": "string"}
+        ]
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {"name": "Customer_ID", "type": "int64"},
+          {"name": "Customer_Name", "type": "string"},
+          {"name": "Customer_Type", "type": "string"}
+        ]
+      },
+      {
+        "name": "Drivers",
+        "columns": [
+          {"name": "Driver_ID", "type": "int64"},
+          {"name": "Driver_Name", "type": "string"},
+          {"name": "Supplier_Name", "type": "string"}
+        ]
+      },
+      {
+        "name": "Calendar",
+        "isDateTable": true,
+        "columns": [
+          {"name": "Date", "type": "dateTime"},
+          {"name": "Month", "type": "string"},
+          {"name": "Year", "type": "int64"},
+          {"name": "DayType", "type": "string"},
+          {"name": "AM_PM", "type": "string"}
+        ]
+      }
+    ],
+
+    "measures": [
+      {
+        "name": "Total Bookings",
+        "expression": "COUNTROWS('Bookings')",
+        "displayFolder": "Counts"
+      },
+      {
+        "name": "Avg Trip Lead Hours",
+        "expression": "AVERAGE('Bookings'[Trip_Days]) * 24",
+        "formatString": "0.00",
+        "displayFolder": "Averages"
+      },
+      {
+        "name": "Avg Distance",
+        "expression": "AVERAGE('Bookings'[Distance])",
+        "formatString": "0.00",
+        "displayFolder": "Averages"
+      },
+      {
+        "name": "Avg ETA Days",
+        "expression": "AVERAGE('Bookings'[ETA_Days])",
+        "formatString": "0.00",
+        "displayFolder": "Averages"
+      },
+      {
+        "name": "Avg Net Trip Days",
+        "expression": "AVERAGE('Bookings'[Trip_Days])",
+        "formatString": "0.00",
+        "displayFolder": "Averages"
+      },
+      {
+        "name": "Delays",
+        "expression": "COUNTROWS(FILTER('Bookings', 'Bookings'[Status] = \"Delayed\"))",
+        "displayFolder": "Counts"
+      },
+      {
+        "name": "Delay Rate",
+        "expression": "DIVIDE([Delays], [Total Bookings], 0)",
+        "formatString": "0.0%",
+        "displayFolder": "Rates"
+      },
+      {
+        "name": "Ontime",
+        "expression": "COUNTROWS(FILTER('Bookings', 'Bookings'[Status] = \"On-Time\"))",
+        "displayFolder": "Counts"
+      },
+      {
+        "name": "Ontime Delivery %",
+        "expression": "DIVIDE([Ontime], [Total Bookings], 0)",
+        "formatString": "0.0%",
+        "displayFolder": "Rates"
+      }
+    ],
+
+    "relationships": [
+      {
+        "from": {"table": "Bookings", "column": "Route_ID"},
+        "to": {"table": "Routes", "column": "Route_ID"}
+      },
+      {
+        "from": {"table": "Bookings", "column": "Customer_ID"},
+        "to": {"table": "Customers", "column": "Customer_ID"}
+      },
+      {
+        "from": {"table": "Bookings", "column": "Driver_ID"},
+        "to": {"table": "Drivers", "column": "Driver_ID"}
+      },
+      {
+        "from": {"table": "Bookings", "column": "Booking_Date"},
+        "to": {"table": "Calendar", "column": "Date"}
+      }
+    ]
+  },
+
+  "pages": [
+    {
+      "name": "Overall",
+      "displayName": "Overall",
+      "visuals": [
+        {
+          "id": "kpi_bookings",
+          "type": "card",
+          "position": {"x": 150, "y": 90, "width": 140, "height": 90},
+          "title": "Total Booking",
+          "data": {
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "kpi_ontime",
+          "type": "card",
+          "position": {"x": 310, "y": 90, "width": 140, "height": 90},
+          "title": "Ontime Delivery",
+          "data": {
+            "values": ["Measures.Ontime"]
+          }
+        },
+        {
+          "id": "kpi_delay",
+          "type": "card",
+          "position": {"x": 470, "y": 90, "width": 140, "height": 90},
+          "title": "Delay Delivery",
+          "data": {
+            "values": ["Measures.Delays"]
+          }
+        },
+        {
+          "id": "kpi_ontime_pct",
+          "type": "donut",
+          "position": {"x": 250, "y": 90, "width": 100, "height": 90},
+          "showTitle": false,
+          "data": {
+            "category": ["Bookings.Status"],
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "kpi_delay_pct",
+          "type": "donut",
+          "position": {"x": 550, "y": 90, "width": 100, "height": 90},
+          "showTitle": false,
+          "data": {
+            "category": ["Bookings.Status"],
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "kpi_distance",
+          "type": "card",
+          "position": {"x": 150, "y": 190, "width": 140, "height": 70},
+          "title": "Ontime delivery %",
+          "data": {
+            "values": ["Measures.Ontime Delivery %"]
+          }
+        },
+        {
+          "id": "kpi_lead",
+          "type": "card",
+          "position": {"x": 310, "y": 190, "width": 140, "height": 70},
+          "title": "Avg Trip Lead Hours",
+          "data": {
+            "values": ["Measures.Avg Trip Lead Hours"]
+          }
+        },
+        {
+          "id": "kpi_avg_dist",
+          "type": "card",
+          "position": {"x": 470, "y": 190, "width": 140, "height": 70},
+          "title": "Avg Distance Per Trip",
+          "data": {
+            "values": ["Measures.Avg Distance"]
+          }
+        },
+        {
+          "id": "trend_chart",
+          "type": "area",
+          "position": {"x": 700, "y": 90, "width": 530, "height": 200},
+          "title": "Monthly Booking Trend",
+          "data": {
+            "category": ["Calendar.Month"],
+            "values": ["Measures.Total Bookings"]
+          },
+          "formatting": {
+            "legend": {"show": false}
+          }
+        },
+        {
+          "id": "heatmap",
+          "type": "matrix",
+          "position": {"x": 150, "y": 280, "width": 530, "height": 300},
+          "title": "Transportation and Logistics Analysis",
+          "data": {
+            "rows": ["Calendar.DayType"],
+            "columns": ["Calendar.AM_PM"],
+            "values": ["Measures.Total Bookings"]
+          },
+          "formatting": {
+            "conditionalFormatting": [
+              {
+                "field": "Measures.Total Bookings",
+                "type": "colorScale"
+              }
+            ]
+          }
+        },
+        {
+          "id": "day_type_donut",
+          "type": "donut",
+          "position": {"x": 700, "y": 310, "width": 250, "height": 180},
+          "title": "Total Booking by Day Type",
+          "data": {
+            "category": ["Calendar.DayType"],
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "route_type_donut",
+          "type": "donut",
+          "position": {"x": 970, "y": 310, "width": 250, "height": 180},
+          "title": "Total Booking by Route Type",
+          "data": {
+            "category": ["Routes.Route_Type"],
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "top_drivers",
+          "type": "clusteredBar",
+          "position": {"x": 700, "y": 510, "width": 250, "height": 180},
+          "title": "Top 6 Most Booked Drivers",
+          "data": {
+            "category": ["Drivers.Driver_Name"],
+            "values": ["Measures.Total Bookings"],
+            "topN": {"enabled": true, "count": 6, "by": "Measures.Total Bookings"}
+          }
+        },
+        {
+          "id": "top_destinations",
+          "type": "clusteredBar",
+          "position": {"x": 970, "y": 510, "width": 250, "height": 180},
+          "title": "Top 6 Destinations",
+          "data": {
+            "category": ["Routes.Destination_City"],
+            "values": ["Measures.Total Bookings"],
+            "topN": {"enabled": true, "count": 6, "by": "Measures.Total Bookings"}
+          }
+        },
+        {
+          "id": "am_pm_slicer",
+          "type": "slicer",
+          "position": {"x": 150, "y": 600, "width": 150, "height": 80},
+          "title": "AM OR PM",
+          "data": {
+            "category": ["Calendar.AM_PM"]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Route",
+      "displayName": "Route",
+      "visuals": [
+        {
+          "id": "route_kpi_bookings",
+          "type": "card",
+          "position": {"x": 150, "y": 90, "width": 160, "height": 90},
+          "title": "Booking Count",
+          "data": {
+            "values": ["Measures.Total Bookings"]
+          }
+        },
+        {
+          "id": "route_kpi_lead",
+          "type": "card",
+          "position": {"x": 330, "y": 90, "width": 160, "height": 90},
+          "title": "Avg Trip Lead Hrs",
+          "data": {
+            "values": ["Measures.Avg Trip Lead Hours"]
+          }
+        },
+        {
+          "id": "supplier_chart",
+          "type": "clusteredColumn",
+          "position": {"x": 150, "y": 200, "width": 350, "height": 250},
+          "title": "Top Suppliers with by Bookings",
+          "data": {
+            "category": ["Drivers.Supplier_Name"],
+            "values": ["Measures.Total Bookings"],
+            "legend": "Bookings.Status"
+          }
+        },
+        {
+          "id": "route_table",
+          "type": "table",
+          "position": {"x": 530, "y": 90, "width": 700, "height": 360},
+          "title": "Top State/City Routes Across Several KPI's",
+          "data": {
+            "category": ["Routes.State_Route"],
+            "values": [
+              "Measures.Total Bookings",
+              "Measures.Avg Distance",
+              "Measures.Avg Trip Lead Hours",
+              "Measures.Avg ETA Days",
+              "Measures.Avg Net Trip Days"
+            ]
+          },
+          "formatting": {
+            "conditionalFormatting": [
+              {"field": "Measures.Avg Distance", "type": "colorScale"},
+              {"field": "Measures.Avg Net Trip Days", "type": "colorScale"}
+            ]
+          }
+        },
+        {
+          "id": "route_trend",
+          "type": "clusteredColumn",
+          "position": {"x": 150, "y": 470, "width": 350, "height": 200},
+          "title": "Avg Net Trip Days by Month",
+          "data": {
+            "category": ["Calendar.Month"],
+            "values": ["Measures.Avg Net Trip Days"]
+          }
+        },
+        {
+          "id": "route_detail_table",
+          "type": "table",
+          "position": {"x": 530, "y": 470, "width": 700, "height": 200},
+          "title": "Transportation and Logistics Analysis",
+          "data": {
+            "category": ["Drivers.Driver_Name"],
+            "values": [
+              "Measures.Total Bookings",
+              "Measures.Avg Distance",
+              "Measures.Ontime",
+              "Measures.Delays",
+              "Measures.Ontime Delivery %",
+              "Measures.Delay Rate"
+            ]
+          }
+        },
+        {
+          "id": "route_type_slicer",
+          "type": "slicer",
+          "position": {"x": 530, "y": 90, "width": 200, "height": 40},
+          "data": {
+            "category": ["Routes.Route_Type"]
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Delay",
+      "displayName": "Delay",
+      "visuals": [
+        {
+          "id": "delay_kpi_count",
+          "type": "card",
+          "position": {"x": 150, "y": 90, "width": 180, "height": 90},
+          "title": "Delays",
+          "data": {
+            "values": ["Measures.Delays"]
+          }
+        },
+        {
+          "id": "delay_kpi_rate",
+          "type": "card",
+          "position": {"x": 350, "y": 90, "width": 180, "height": 90},
+          "title": "Delay Rate",
+          "data": {
+            "values": ["Measures.Delay Rate"]
+          }
+        },
+        {
+          "id": "delay_kpi_ontime",
+          "type": "card",
+          "position": {"x": 550, "y": 90, "width": 180, "height": 90},
+          "title": "Ontime",
+          "data": {
+            "values": ["Measures.Ontime"]
+          }
+        },
+        {
+          "id": "delay_by_daytype",
+          "type": "donut",
+          "position": {"x": 800, "y": 90, "width": 200, "height": 150},
+          "title": "Delays by Day Type",
+          "data": {
+            "category": ["Calendar.DayType"],
+            "values": ["Measures.Delays"]
+          }
+        },
+        {
+          "id": "delay_by_month",
+          "type": "clusteredColumn",
+          "position": {"x": 1020, "y": 90, "width": 210, "height": 150},
+          "title": "Delays by Month",
+          "data": {
+            "category": ["Calendar.Month"],
+            "values": ["Measures.Delays"]
+          }
+        },
+        {
+          "id": "delay_by_ampm",
+          "type": "donut",
+          "position": {"x": 800, "y": 250, "width": 200, "height": 150},
+          "title": "Delays by AM to PM",
+          "data": {
+            "category": ["Calendar.AM_PM"],
+            "values": ["Measures.Delays"]
+          }
+        },
+        {
+          "id": "delay_table",
+          "type": "table",
+          "position": {"x": 150, "y": 200, "width": 620, "height": 350},
+          "title": "Transportation and Logistics Analysis",
+          "data": {
+            "category": ["Routes.State_Route"],
+            "values": [
+              "Measures.Delays",
+              "Measures.Delay Rate",
+              "Measures.Avg ETA Days",
+              "Measures.Avg Net Trip Days",
+              "Measures.Avg Distance"
+            ]
+          },
+          "formatting": {
+            "conditionalFormatting": [
+              {"field": "Measures.Delay Rate", "type": "colorScale"},
+              {"field": "Measures.Avg ETA Days", "type": "colorScale"},
+              {"field": "Measures.Avg Net Trip Days", "type": "colorScale"}
+            ]
+          }
+        },
+        {
+          "id": "top_delay_customers",
+          "type": "clusteredBar",
+          "position": {"x": 800, "y": 420, "width": 430, "height": 250},
+          "title": "Top Delay by Customer",
+          "data": {
+            "category": ["Customers.Customer_Name"],
+            "values": ["Measures.Delays"],
+            "topN": {"enabled": true, "count": 5, "by": "Measures.Delays"}
+          }
+        },
+        {
+          "id": "entity_slicer",
+          "type": "slicer",
+          "position": {"x": 800, "y": 380, "width": 430, "height": 35},
+          "data": {
+            "category": ["Customers.Customer_Type"]
+          }
+        }
+      ]
+    }
+  ]
+}

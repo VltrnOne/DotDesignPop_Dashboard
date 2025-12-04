@@ -1,0 +1,60 @@
+relationship 8f6f5bd1
+  fromColumn: 'Sales_Transactions'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship a30d9086
+  fromColumn: 'Sales_Transactions'.'Client_ID'
+  toColumn: 'Clients'.'Client_ID'
+
+relationship 86d12731
+  fromColumn: 'Sales_Transactions'.'SKU_ID'
+  toColumn: 'SKU_Master'.'SKU_ID'
+
+relationship 37d9a59b
+  fromColumn: 'Sales_Transactions'.'Geography_ID'
+  toColumn: 'Geography'.'Geography_ID'
+
+relationship 65251d4a
+  fromColumn: 'Inventory'.'SKU_ID'
+  toColumn: 'SKU_Master'.'SKU_ID'
+
+relationship afc4f977
+  fromColumn: 'Inventory'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship 7b68093b
+  fromColumn: 'Shipments'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship b75da4ae
+  fromColumn: 'Shipments'.'Client_ID'
+  toColumn: 'Clients'.'Client_ID'
+
+relationship a34ac30f
+  fromColumn: 'Service_Records'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship 00c47be3
+  fromColumn: 'Service_Records'.'Client_ID'
+  toColumn: 'Clients'.'Client_ID'
+
+relationship 208a54ae
+  fromColumn: 'Jobs'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship 9f43f464
+  fromColumn: 'Jobs'.'Client_ID'
+  toColumn: 'Clients'.'Client_ID'
+
+relationship 4fec6ecd
+  fromColumn: 'Budget_Targets'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship 95f5fd2a
+  fromColumn: 'Performance_Over_Time'.'Date_ID'
+  toColumn: 'Date_Dimension'.'Date_ID'
+
+relationship 6dc1d879
+  fromColumn: 'Clients'.'Geography_ID'
+  toColumn: 'Geography'.'Geography_ID'
+

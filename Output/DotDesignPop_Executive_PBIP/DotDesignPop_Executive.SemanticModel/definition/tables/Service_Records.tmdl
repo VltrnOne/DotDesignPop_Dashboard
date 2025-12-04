@@ -1,0 +1,48 @@
+table 'Service_Records'
+  lineageTag: 898e3483-ac4b-4f6e-8138-c3ee2e7c5a82
+
+  column 'Service_ID'
+    dataType: int64
+    lineageTag: 8665e20f-031e-4d9a-8ea7-e81552a8266b
+    summarizeBy: none
+    sourceColumn: Service_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: bed044c0-50a1-49d4-ae8e-af623791de6d
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Client_ID'
+    dataType: int64
+    lineageTag: 31018e50-04f1-4242-9b63-feca91155102
+    summarizeBy: none
+    sourceColumn: Client_ID
+
+  column 'Service_Type'
+    dataType: string
+    lineageTag: 69bc29a4-ee4e-4a4f-855f-8187bf142a30
+    summarizeBy: none
+    sourceColumn: Service_Type
+
+  column 'Service_Status'
+    dataType: string
+    lineageTag: 9cad03fb-3029-45dd-a513-005013dc5757
+    summarizeBy: none
+    sourceColumn: Service_Status
+
+  column 'Service_Cost'
+    dataType: double
+    lineageTag: 8a4a0d0a-5227-43e2-a0fa-1653b011f193
+    summarizeBy: none
+    sourceColumn: Service_Cost
+
+  partition 'Service_Records' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Service_Records_Sheet = Source{[Item="Service_Records",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Service_Records_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

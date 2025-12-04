@@ -1,0 +1,94 @@
+table Shipments
+	lineageTag: f6a7b8c9-6666-6666-6666-666666666666
+
+	column Shipment_ID
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666667
+		summarizeBy: none
+		sourceColumn: Shipment_ID
+
+	column Serial_Number
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666668
+		summarizeBy: none
+		sourceColumn: Serial_Number
+
+	column SKU_Code
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666669
+		summarizeBy: none
+		sourceColumn: SKU_Code
+
+	column Job_Number
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666a
+		summarizeBy: none
+		sourceColumn: Job_Number
+
+	column Client_ID
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666b
+		summarizeBy: none
+		sourceColumn: Client_ID
+
+	column Client_Name
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666c
+		summarizeBy: none
+		sourceColumn: Client_Name
+
+	column Location_ID
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666d
+		summarizeBy: none
+		sourceColumn: Location_ID
+
+	column Ship_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666e
+		summarizeBy: none
+		sourceColumn: Ship_Date
+
+	column Delivery_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f6a7b8c9-6666-6666-6666-66666666666f
+		summarizeBy: none
+		sourceColumn: Delivery_Date
+
+	column Carrier
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666670
+		summarizeBy: none
+		sourceColumn: Carrier
+
+	column Shipping_Cost
+		dataType: double
+		formatString: \$#,##0.00
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666671
+		summarizeBy: sum
+		sourceColumn: Shipping_Cost
+
+	column Delivery_Status
+		dataType: string
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666672
+		summarizeBy: none
+		sourceColumn: Delivery_Status
+
+	column Delivery_Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: f6a7b8c9-6666-6666-6666-666666666673
+		summarizeBy: average
+		sourceColumn: Delivery_Rating
+
+	partition Shipments = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Shipments_Sheet = Source{[Item="Shipments",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Shipments_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"

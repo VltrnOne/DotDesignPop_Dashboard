@@ -1,0 +1,42 @@
+table 'Jobs'
+  lineageTag: 96891c57-f83a-4e12-8ff6-4e1b5247e617
+
+  column 'Job_ID'
+    dataType: int64
+    lineageTag: 409df3cf-c4e4-41e8-b80d-c164cdd943fa
+    summarizeBy: none
+    sourceColumn: Job_ID
+
+  column 'Date_ID'
+    dataType: int64
+    lineageTag: 7ffec92f-ebef-46fa-818f-ca3da43a2d19
+    summarizeBy: none
+    sourceColumn: Date_ID
+
+  column 'Client_ID'
+    dataType: int64
+    lineageTag: 3dac0e0e-2c04-4ae4-8508-cf517ba33fdf
+    summarizeBy: none
+    sourceColumn: Client_ID
+
+  column 'Job_Type'
+    dataType: string
+    lineageTag: a66f60b3-0071-449c-8140-80490dac7a3d
+    summarizeBy: none
+    sourceColumn: Job_Type
+
+  column 'Job_Status'
+    dataType: string
+    lineageTag: ae94ae35-6100-42c4-b58f-a2d6a80049c0
+    summarizeBy: none
+    sourceColumn: Job_Status
+
+  partition 'Jobs' = m
+    mode: import
+    source =
+      let
+        Source = Excel.Workbook(File.Contents("..\\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+        Jobs_Sheet = Source{[Item="Jobs",Kind="Sheet"]}[Data],
+        #"Promoted Headers" = Table.PromoteHeaders(Jobs_Sheet, [PromoteAllScalars=true])
+      in
+        #"Promoted Headers"

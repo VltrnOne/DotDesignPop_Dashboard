@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Power BI temporary files
+*.pbix.tmp
+*.pbit.tmp
+
+# Large data files (optional - uncomment if you don't want to track)
+# *.xlsx
+# *.csv
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.local
+

@@ -1,0 +1,68 @@
+table Inventory
+	lineageTag: e5f6a7b8-5555-5555-5555-555555555555
+
+	column Serial_Number
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-555555555556
+		summarizeBy: none
+		sourceColumn: Serial_Number
+
+	column SKU_Code
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-555555555557
+		summarizeBy: none
+		sourceColumn: SKU_Code
+
+	column Received_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e5f6a7b8-5555-5555-5555-555555555558
+		summarizeBy: none
+		sourceColumn: Received_Date
+
+	column Status
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-555555555559
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Condition
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-55555555555a
+		summarizeBy: none
+		sourceColumn: Condition
+
+	column Outbound_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e5f6a7b8-5555-5555-5555-55555555555b
+		summarizeBy: none
+		sourceColumn: Outbound_Date
+
+	column Location
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-55555555555c
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Location_ID
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-55555555555d
+		summarizeBy: none
+		sourceColumn: Location_ID
+
+	column Job_Number
+		dataType: string
+		lineageTag: e5f6a7b8-5555-5555-5555-55555555555e
+		summarizeBy: none
+		sourceColumn: Job_Number
+
+	partition Inventory = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents("C:\Users\vltrn\Documents\my-project\DotDesignPop_Dashboard\DotDesignPop_Ultimate_PowerBI_Dataset.xlsx"), null, true),
+			    Inventory_Sheet = Source{[Item="Inventory",Kind="Sheet"]}[Data],
+			    #"Promoted Headers" = Table.PromoteHeaders(Inventory_Sheet, [PromoteAllScalars=true])
+			in
+			    #"Promoted Headers"
